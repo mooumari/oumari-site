@@ -15,10 +15,10 @@ function subscribe(onChange: () => void) {
 }
 
 const getSnapshot = () =>
-  document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 
-/** Light is the default, so that is what the server renders. */
-const getServerSnapshot = () => 'light' as const
+/** Dark is the default, so that is what the server renders. */
+const getServerSnapshot = () => 'dark' as const
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)

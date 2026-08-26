@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* ── Tokens ───────────────────────────────────────────────────────────────
-   Light is the ground state and dark is the inversion; `data-theme` is set on
-   <html> before first paint. One accent hue carries links, status and every
+   Light is the ground state of the cascade and dark is the inversion, but the
+   document ships with data-theme="dark" on <html>, so dark is what a visitor
+   who has never touched the toggle sees. `data-theme` is set before paint. One accent hue carries links, status and every
    emphasis on the page — the artwork supplies all the other colour, which is
    why the chrome stays this quiet.
    ------------------------------------------------------------------------ */
