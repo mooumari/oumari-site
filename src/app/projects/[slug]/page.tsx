@@ -4,11 +4,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/json-ld'
-import { MediaGrid, PhoneStrip } from '@/components/media'
+import { HeroClip, MediaGrid, PhoneStrip } from '@/components/media'
 import { Chip, SectionHead, StatusDot } from '@/components/ui'
 import store from '@/data/appstore.json'
 import { getProject, getProjects } from '@/lib/projects'
 import { breadcrumbSchema, projectSchema } from '@/lib/schema'
+import { pickPortraitMedia } from '@/lib/showcase'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -45,8 +46,16 @@ export default async function ProjectPage({ params }: Params) {
   const iconSrc = project.icon ?? storeApp?.icon
   // App Store listings bring their own screenshots; everything else declares
   // them in frontmatter. Both render as the same strip.
-  const shots = storeApp?.screenshots ?? project.screenshots ?? []
+  const allShots = storeApp?.screenshots ?? project.screenshots ?? []
   const shotSource = storeApp ? 'App Store' : 'Google Play'
+
+  // The page leads with the best thing there is to look at, so whatever ends up
+  // in the header is taken out of the strip and the grid below it — the same
+  // image twice reads as a mistake rather than as emphasis.
+  const hero = pickPortraitMedia(project)
+  const heroSrc = hero.kind === 'mark' ? undefined : hero.src
+  const shots = allShots.filter((src) => src !== heroSrc)
+  const gallery = (project.gallery ?? []).filter((item) => item.src !== heroSrc)
 
   const links = [
     ...(storeApp ? [{ label: 'App Store', href: storeApp.url }] : []),
@@ -54,7 +63,7 @@ export default async function ProjectPage({ params }: Params) {
   ]
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
+    <article className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
       {projectSchema(project).map((node, i) => (
         <JsonLd key={i} data={node} />
       ))}
@@ -71,7 +80,41 @@ export default async function ProjectPage({ params }: Params) {
         ← All projects
       </Link>
 
-      <header className="mt-6 border-b border-rule pb-8">
+      <header
+        className={`mt-6 grid gap-7 border-b border-rule pb-9 ${
+          hero.kind === 'mark'
+            ? ''
+            : `lg:items-center lg:gap-10 ${
+                // A 4:5 clip and a 9:19.5 phone screenshot want different
+                // widths to end up roughly the same height beside the title.
+                hero.kind === 'video'
+                  ? 'lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]'
+                  : 'lg:grid-cols-[minmax(0,248px)_minmax(0,1fr)]'
+              }`
+        }`}
+      >
+        {hero.kind !== 'mark' && (
+          <div className="overflow-hidden rounded-lg border border-rule bg-sunken">
+            {hero.kind === 'video' ? (
+              <HeroClip
+                src={hero.src}
+                poster={hero.poster}
+                alt={`${project.title} gameplay`}
+              />
+            ) : (
+              <Image
+                src={hero.src}
+                alt={`${project.title} screenshot`}
+                width={900}
+                height={1950}
+                className="w-full"
+                unoptimized
+              />
+            )}
+          </div>
+        )}
+
+        <div className="min-w-0 max-w-3xl">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <StatusDot status={project.status} />
           <span className="text-micro text-faint">{project.kind}</span>
@@ -128,6 +171,7 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </div>
         )}
+        </div>
       </header>
 
       {project.feature && (
@@ -138,13 +182,17 @@ export default async function ProjectPage({ params }: Params) {
           alt={`${project.title} store banner`}
           width={1000}
           height={500}
-          className="mt-8 w-full border border-rule bg-raised"
+          className="mt-8 w-full max-w-3xl border border-rule bg-raised"
           unoptimized
         />
       )}
 
       {project.metrics && project.metrics.length > 0 && (
-        <div className="grid gap-px border-x border-b border-rule bg-rule sm:grid-cols-3">
+        <div
+          className={`grid max-w-3xl gap-px border-x border-b border-rule bg-rule sm:grid-cols-3 ${
+            project.feature ? '' : 'mt-8 border-t'
+          }`}
+        >
           {project.metrics.map((metric) => (
             <div key={metric.label} className="bg-raised px-4 py-4">
               <p className="text-micro tracking-[0.1em] uppercase text-faint">
@@ -184,14 +232,14 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {project.gallery && project.gallery.length > 0 && (
+      {gallery.length > 0 && (
         <section className="mt-12">
           <SectionHead label={shots.length > 0 ? 'More' : 'Demo'} />
-          <MediaGrid items={project.gallery} />
+          <MediaGrid items={gallery} />
         </section>
       )}
 
-      <div className="prose-terminal mt-12">
+      <div className="prose-terminal mt-12 max-w-3xl">
         <MDXRemote source={project.body} />
       </div>
 

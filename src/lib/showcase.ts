@@ -1,5 +1,5 @@
 import { getProjectCards } from './projects'
-import type { Kind, ProjectCardData, Status } from './project-types'
+import type { Kind, ProjectMeta, Status } from './project-types'
 import store from '@/data/appstore.json'
 
 /**
@@ -34,7 +34,7 @@ export type Tile = {
  * point, a phone screenshot loses its edges but stays readable, and a 2:1
  * store banner is cropped so hard it becomes a texture, so it comes last.
  */
-function pickMedia(project: ProjectCardData): TileMedia {
+function pickMedia(project: ProjectMeta): TileMedia {
   const clip = project.gallery?.find((g) => g.src.endsWith('.mp4') && g.poster)
   if (clip) return { kind: 'video', src: clip.src, poster: clip.poster! }
 
@@ -49,6 +49,18 @@ function pickMedia(project: ProjectCardData): TileMedia {
 
   if (project.feature) return { kind: 'image', src: project.feature }
   return { kind: 'mark' }
+}
+
+/**
+ * What a project page leads with. Same order of preference as a tile, minus
+ * the store banner: a 2:1 banner in a portrait frame is cropped past the point
+ * of being an image of anything, and it already has a home further down the
+ * page at its own shape.
+ */
+export function pickPortraitMedia(project: ProjectMeta): TileMedia {
+  const media = pickMedia(project)
+  if (media.kind === 'image' && media.src === project.feature) return { kind: 'mark' }
+  return media
 }
 
 export async function getTiles(): Promise<Tile[]> {

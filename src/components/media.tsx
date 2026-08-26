@@ -52,6 +52,43 @@ export function DemoVideo({
   )
 }
 
+/**
+ * The clip a project page leads with: the same silent loop it shipped with in
+ * the store listing, no controls, nothing to press. Under reduced motion the
+ * poster stands in and no video is requested at all.
+ */
+export function HeroClip({
+  src,
+  poster,
+  alt,
+}: {
+  src: string
+  poster: string
+  alt: string
+}) {
+  const reduced = useReducedMotion()
+
+  if (reduced) {
+    return (
+      <Image src={poster} alt={alt} width={540} height={676} className="w-full" unoptimized />
+    )
+  }
+
+  return (
+    <video
+      src={src}
+      poster={poster}
+      aria-label={alt}
+      className="w-full"
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+    />
+  )
+}
+
 export type MediaItem = {
   src: string
   alt: string
