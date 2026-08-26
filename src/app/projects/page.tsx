@@ -8,7 +8,7 @@ import { getTiles } from '@/lib/showcase'
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Games, apps, engines, and tools — from a Rust game engine to Arabic party games shipped on the App Store.',
+    'Every project, with the artwork it shipped with — 38 Unity games, apps on the App Store, a game engine in Rust, and the tools underneath.',
   alternates: { canonical: '/projects' },
 }
 

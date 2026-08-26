@@ -5,7 +5,8 @@ import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: site.description,
+  description:
+    'Mohammad Oumari — game and app developer in Vienna. In-house game dev, then fourteen hyper-casual Unity titles, now Arabic-first games, German exam prep, and engines written in Rust.',
   alternates: { canonical: '/about' },
 }
 
@@ -54,8 +55,9 @@ export default function AboutPage() {
 
       <div className="prose-terminal mt-8">
         <p>
-          I&rsquo;m Mohammad Oumari. I build games and apps in Vienna, and lately the engines
-          underneath them. {store.live} of my apps are live on the App Store right now.
+          I&rsquo;m Mohammad Oumari, a game and app developer in Vienna. Thirty-eight games,
+          almost all of them Unity, and {store.live} apps live on the App Store right now.
+          Lately I have been building engines and tools from scratch alongside them.
         </p>
         <p>
           I started as a game developer working in-house for several companies, which is

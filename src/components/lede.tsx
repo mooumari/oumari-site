@@ -15,12 +15,12 @@ export function Lede({ compact = false }: { compact?: boolean }) {
           compact ? 'sm:text-4xl lg:text-5xl' : 'sm:text-4xl lg:text-[3.4rem]'
         }`}
       >
-        I make games and apps, and the engines underneath them.
+        I make games in Unity, apps for the App Store, and engines from scratch.
       </h1>
       <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted sm:text-base">
-        {store.live} apps are live on the App Store. 34 games went out on Google Play
-        during one long run of prototypes. Everything I have shipped is on this page, with
-        the footage it shipped with.
+        {store.live} apps are live on the App Store, and 38 games have gone out — 36 of
+        them built in Unity, most during one long run of prototypes on Google Play.
+        Everything I have shipped is on this page, with the footage it shipped with.
       </p>
       <div className="mt-6 flex flex-wrap gap-2.5">
         <Link

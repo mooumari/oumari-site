@@ -10,7 +10,7 @@ import { appListSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'Apps',
-  description: `${store.live} apps live on the App Store — Arabic party games, German exam prep, and productivity tools.`,
+  description: `${store.live} apps live on the App Store, built in Unity, Flutter and React Native — Arabic party games, German and Austrian exam prep, and productivity tools.`,
   alternates: { canonical: '/apps' },
 }
 
