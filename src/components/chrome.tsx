@@ -5,7 +5,12 @@ import { ThemeToggle } from './theme-toggle'
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-sm">
-      <div className="mx-auto flex h-12 max-w-5xl items-center gap-4 px-5 sm:gap-6 sm:px-8">
+      {/*
+        The full handle plus four nav items does not fit one line on a small
+        phone, so the row wraps below sm rather than pushing the theme toggle
+        off-screen. Fixed height only returns once there is room for it.
+      */}
+      <div className="mx-auto flex min-h-12 max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-5 py-1.5 sm:h-12 sm:flex-nowrap sm:gap-6 sm:px-8 sm:py-0">
         <Link
           href="/"
           className="group flex items-center gap-1.5 text-[0.8125rem] font-medium tracking-tight"

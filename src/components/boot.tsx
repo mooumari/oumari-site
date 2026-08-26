@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { site } from '@/lib/site'
 
 /**
  * The site's one signature moment: a `whoami` that types itself out.
@@ -13,7 +14,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 const COMMAND = 'whoami'
 
 const LINES = [
-  { text: 'Mo Oumari — game & app developer, Vienna.', tone: 'ink' },
+  { text: 'Mohammad Oumari — game & app developer, Vienna.', tone: 'ink' },
   { text: '23 apps live on the App Store.', tone: 'accent' },
   { text: 'Arabic party games, German exam prep,', tone: 'muted' },
   { text: 'and the engines underneath them.', tone: 'muted' },
@@ -73,7 +74,7 @@ export function BootSequence() {
   return (
     <div className="border border-rule bg-raised p-5 sm:p-7" aria-label="Introduction">
       <p className="text-[0.8125rem] text-muted sm:text-sm">
-        <span className="text-faint">mo@oumari</span>
+        <span className="text-faint">{site.handle}</span>
         <span className="text-faint"> ~ % </span>
         <span className="text-ink">{COMMAND.slice(0, typed)}</span>
         {!finished && (
@@ -103,7 +104,7 @@ export function BootSequence() {
         }`}
         aria-hidden
       >
-        <span>mo@oumari ~ % </span>
+        <span>{site.handle} ~ % </span>
         <span className="animate-blink text-accent">▋</span>
       </p>
     </div>

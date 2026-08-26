@@ -1,9 +1,10 @@
 import { OG_CONTENT_TYPE, OG_SIZE, renderOg } from '@/lib/og'
+import { site } from '@/lib/site'
 import { getProjectCards } from '@/lib/projects'
 
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
-export const alt = 'Projects — Mo Oumari'
+export const alt = `Projects — ${site.name}`
 
 export default async function Image() {
   const cards = await getProjectCards()

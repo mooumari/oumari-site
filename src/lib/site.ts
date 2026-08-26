@@ -1,6 +1,6 @@
 export const site = {
-  name: 'Mo Oumari',
-  handle: 'mo@oumari',
+  name: 'Mohammad Oumari',
+  handle: 'mohammad@oumari',
   role: 'Game & app developer',
   location: 'Vienna, Austria',
   email: 'mooumari@gmail.com',

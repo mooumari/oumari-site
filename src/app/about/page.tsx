@@ -56,7 +56,7 @@ export default function AboutPage() {
 
       <div className="prose-terminal mt-8">
         <p>
-          I&rsquo;m Mo Oumari. I build games and apps in Vienna, and lately the engines
+          I&rsquo;m Mohammad Oumari. I build games and apps in Vienna, and lately the engines
           underneath them. {store.live} of my apps are live on the App Store right now.
         </p>
         <p>

@@ -3,6 +3,7 @@ import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import type { ReactElement } from 'react'
 import { ogText } from './og-text'
+import { site } from './site'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
@@ -47,6 +48,39 @@ const STATUS_STYLE: Record<string, { color: string; fill: boolean }> = {
   archived: { color: FAINT, fill: false },
 }
 
+/**
+ * JetBrains Mono is monospaced, so line breaks can be computed rather than
+ * guessed: every glyph advances exactly 0.6em. That matters because the card is
+ * a fixed 630px — a two-line title next to a long tagline used to run straight
+ * through the footer rule, and a character-count threshold missed it (the title
+ * that broke it was 25 characters, under the old limit of 26).
+ */
+const ADVANCE = 0.6
+
+/** Greedy word wrap, returning the lines the renderer will actually produce. */
+function wrap(text: string, fontSize: number, width: number): string[] {
+  const perLine = Math.max(1, Math.floor(width / (fontSize * ADVANCE)))
+  const lines: string[] = []
+  let line = ''
+  for (const word of text.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word
+    if (next.length <= perLine) line = next
+    else {
+      if (line) lines.push(line)
+      line = word
+    }
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
+/** Cut to at most `max` lines, marking the cut so it does not read as the end. */
+function clamp(text: string, fontSize: number, width: number, max: number) {
+  const lines = wrap(text, fontSize, width)
+  if (lines.length <= max) return text
+  return lines.slice(0, max).join(' ').replace(/[\s,;:—-]+$/, '') + '…'
+}
+
 export type OgCard = {
   /** The command echoed in the prompt line, e.g. `cat about.md`. */
   command: string
@@ -86,6 +120,14 @@ function frame({
 }: OgCard): ReactElement {
   const dot = status ? STATUS_STYLE[status] : undefined
 
+  // 960px of text column, less the icon when there is one.
+  const titleWidth = icon ? 960 - 120 : 960
+  const titleSize = wrap(title, 76, titleWidth).length > 1 ? 60 : 76
+  const titleLines = wrap(title, titleSize, titleWidth).length
+  // The card is 630px tall and the footer is fixed, so every title line the
+  // subtitle has to share with costs it one of its own.
+  const subtitle_ = clamp(subtitle, 29, 960, titleLines >= 2 ? 2 : 4)
+
   return (
     <div
       style={{
@@ -109,7 +151,7 @@ function frame({
         }}
       >
         <div style={{ display: 'flex', fontSize: 24, color: FAINT }}>
-          <span>mo@oumari</span>
+          <span>{site.handle}</span>
           <span style={{ margin: '0 12px' }}>~ %</span>
           <span style={{ color: INK }}>{command}</span>
           <span style={{ color: ACCENT, marginLeft: 10 }}>▋</span>
@@ -129,7 +171,7 @@ function frame({
           <div
             style={{
               display: 'flex',
-              fontSize: title.length > 26 ? 60 : 76,
+              fontSize: titleSize,
               fontWeight: 700,
               color: INK,
               lineHeight: 1.05,
@@ -149,7 +191,7 @@ function frame({
             maxWidth: 960,
           }}
         >
-          {subtitle}
+          {subtitle_}
         </div>
 
         <div style={{ display: 'flex', flex: 1 }} />
