@@ -298,6 +298,36 @@ body {
   flex: 0 0 auto;
 }
 
+/* A rail on a phone, where swiping is the natural gesture; a full row of the
+   column on a desktop, where it is not. Both gutters end up equal either way. */
+.rail-contained {
+  margin-inline: var(--edge);
+  padding-inline: 0;
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .rail-contained {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .rail-contained > * {
+    width: auto;
+    max-width: none;
+  }
+
+  /* The rest of the shelf lives behind "See all" rather than behind a scroll
+     nobody performs with a mouse. */
+  .rail-contained > :nth-child(n + 6) {
+    display: none;
+  }
+}
+
 /* A project with no artwork yet. The hatch says "slot", not "card" — a flat
    fill read as a design choice nobody made. */
 .slot {

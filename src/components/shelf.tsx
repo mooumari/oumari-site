@@ -23,7 +23,7 @@ export function Shelf({ shelf }: { shelf: ShelfData }) {
         </Link>
       </div>
 
-      <ul className="rail px-[var(--edge)] pb-1">
+      <ul className="rail rail-contained pb-1">
         {shelf.tiles.map((tile) => (
           <li key={tile.slug} className="w-[46vw] max-w-[220px] sm:w-[220px]">
             <Tile tile={tile} />

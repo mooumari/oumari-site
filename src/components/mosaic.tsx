@@ -1,10 +1,11 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import type { Tile as TileData } from '@/lib/showcase'
 import { Tile } from './tile'
 import { useReducedMotion } from './motion'
+
+const SIDE_FADE = 'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent)'
 
 const CONCURRENT = 6
 const ROTATE_MS = 5200
@@ -65,12 +66,13 @@ export function Mosaic({
         // would otherwise leave a stepped gap along each edge. Starting them
         // above the frame hides that, and the mask dissolves the other three
         // sides so the wall reads as continuing rather than as cropped.
+        // The vertical stop has to reach transparent well before the element
+        // ends, or the wall is guillotined mid-tile at the section edge —
+        // which reads as a broken image, not as a boundary.
         style={{
-          maskImage:
-            'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, #000 78%, transparent)',
+          maskImage: `${SIDE_FADE}, linear-gradient(to bottom, #000 38%, transparent 94%)`,
           maskComposite: 'intersect',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, #000 78%, transparent)',
+          WebkitMaskImage: `${SIDE_FADE}, linear-gradient(to bottom, #000 38%, transparent 94%)`,
           WebkitMaskComposite: 'source-in',
         }}
       >
@@ -96,18 +98,15 @@ export function Mosaic({
           whatever colour happens to be playing behind it. */}
       <div className="pointer-events-none absolute inset-0 bg-paper/25" />
 
+      {/* The wall settles into the page rather than stopping at a line, so the
+          shelves below read as the same surface continuing. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-b from-paper/0 to-paper" />
+
       <div className="relative z-10 flex min-h-[calc(100svh-3.5rem)] items-center justify-center px-5 py-20">
         <div className="pointer-events-auto w-full max-w-xl rounded-2xl bg-paper p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] ring-1 ring-rule sm:p-10">
           {children}
         </div>
       </div>
-
-      <Link
-        href="#work"
-        className="absolute inset-x-0 bottom-4 z-10 mx-auto w-fit rounded-full bg-paper/85 px-4 py-1.5 label text-muted ring-1 ring-rule backdrop-blur transition-colors hover:text-accent"
-      >
-        See the work ↓
-      </Link>
     </section>
   )
 }
