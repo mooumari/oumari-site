@@ -1,69 +1,91 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { AppGrid } from '@/components/app-grid'
+import { BootSequence } from '@/components/boot'
+import { ProjectCard } from '@/components/project-card'
+import { CommandLink, SectionHead, StatusDot } from '@/components/ui'
+import store from '@/data/appstore.json'
+import { getFeatured, getProjects } from '@/lib/projects'
+import { site } from '@/lib/site'
 
-export default function Home() {
+const STATS = [
+  { value: String(store.live), label: 'apps live on the App Store' },
+  { value: '5', label: 'languages shipped in production' },
+  { value: '3', label: 'engines written from scratch' },
+]
+
+export default async function Home() {
+  const featured = await getFeatured()
+  const projects = await getProjects()
+  const building = projects.filter((p) => p.status === 'building').slice(0, 4)
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-16">
+      <section>
+        <BootSequence />
+
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <CommandLink href="/projects">see the work</CommandLink>
+          <CommandLink href={`mailto:${site.email}`} external>
+            get in touch
+          </CommandLink>
+        </div>
+      </section>
+
+      <section className="mt-14 grid gap-px border border-rule bg-rule sm:grid-cols-3">
+        {STATS.map((stat) => (
+          <div key={stat.label} className="bg-raised px-4 py-5">
+            <p className="text-2xl tabular-nums text-accent">{stat.value}</p>
+            <p className="mt-1 text-micro leading-relaxed text-faint">{stat.label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mt-16">
+        <SectionHead label="selected work" aside={<Link href="/projects" className="hover:text-accent">all projects →</Link>} />
+        <div className="grid gap-2 sm:grid-cols-2">
+          {featured.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} index={i} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <SectionHead
+          label="currently building"
+          aside={<Link href="/now" className="hover:text-accent">/now →</Link>}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <ul className="border border-rule bg-raised">
+          {building.map((project) => (
+            <li key={project.slug} className="border-b border-rule last:border-b-0">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="group flex items-baseline gap-3 px-4 py-3 transition-colors hover:bg-accent-soft"
+              >
+                <StatusDot status={project.status} label={false} />
+                <span className="text-[0.8125rem] transition-colors group-hover:text-accent">
+                  {project.title}
+                </span>
+                <span className="hidden flex-1 truncate text-micro text-faint sm:block">
+                  {project.tagline}
+                </span>
+                <span className="ml-auto text-micro text-faint">{project.kind}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16">
+        <SectionHead
+          label="on the app store"
+          aside={
+            <Link href="/apps" className="hover:text-accent">
+              all {store.live} →
+            </Link>
+          }
+        />
+        <AppGrid apps={store.apps.slice(0, 6)} />
+      </section>
     </div>
-  );
+  )
 }

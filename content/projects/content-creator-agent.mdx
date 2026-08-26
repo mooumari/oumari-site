@@ -1,0 +1,40 @@
+---
+title: content-creator-agent
+tagline: Short-form videos authored through a conversation, rendered with Remotion. No GUI.
+kind: tools
+status: building
+year: "2026"
+source: private
+role: Solo
+stack: ["TypeScript", "Remotion", "Node.js", "Azure Neural TTS", "fal.ai"]
+metrics:
+  - { label: "Interface", value: "Conversation" }
+  - { label: "Output", value: "TikTok · Shorts · Reels" }
+---
+
+Vertical short-form videos for TikTok, YouTube Shorts, and Instagram Reels, written in
+Remotion and authored through Claude Code. There is no GUI — the interface is a
+conversation.
+
+```bash
+npm run list               # what channels and videos exist
+npm run video german perfekt
+```
+
+## Not a template tool
+
+This is the design decision worth defending. Almost every video-generation tool is a
+form: pick a template, fill three fields, get a video that looks like everyone else's.
+
+This is an authoring kit for an agent instead. You describe the video you want; Claude
+hand-writes a bespoke Remotion component for it, renders it, and hands back the file.
+The output isn't drawn from a template library, so two videos about different subjects
+can be genuinely different rather than the same motion with different text in it.
+
+Video is code here, which means videos are diffable, reviewable, and re-renderable — and
+a channel is a directory rather than a folder of exported MP4s nobody can edit again.
+
+## Channels
+
+Videos are organised by channel, and the same machinery drives the German-teaching
+videos for GetBereit and the Arabic videos for Kashafnak.

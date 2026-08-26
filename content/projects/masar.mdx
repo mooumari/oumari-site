@@ -1,0 +1,33 @@
+---
+title: Masar
+tagline: مسار — a CV builder for the Arabic-speaking job market.
+kind: apps
+status: shipped
+year: "2026"
+appStoreId: "6794662726"
+source: private
+role: Solo
+stack: ["Flutter", "Dart", "RTL"]
+metrics:
+  - { label: "Category", value: "Business" }
+  - { label: "Layout", value: "RTL-native" }
+---
+
+A résumé builder built for Arabic, in Arabic.
+
+## Why RTL makes this non-trivial
+
+CV builders are a crowded category in English and close to empty in Arabic, for a
+reason that isn't obvious until you try: a résumé is a *typographic* document, and every
+template on the market is laid out left-to-right. Mirroring it isn't enough. Dates,
+Latin-script company names, and phone numbers stay LTR inside an RTL line, so a
+bidirectional layout has to be correct at the level of individual runs of text, not the
+page.
+
+Getting that wrong produces a document that looks subtly broken to a recruiter and
+perfectly fine to a developer who doesn't read Arabic — which is exactly why the
+category stayed empty.
+
+## Shipped
+
+Live on the App Store.

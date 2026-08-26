@@ -1,26 +1,264 @@
 @import "tailwindcss";
 
+/* ── Paper terminal ───────────────────────────────────────────────────────
+   Light is the ground state: warm paper, near-black ink, hairline rules.
+   Dark is the phosphor inversion. One accent hue carries status and links.
+   ------------------------------------------------------------------------ */
+
+@theme {
+  --font-mono: var(--font-mono-stack);
+  --font-sans: var(--font-sans-stack);
+
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+
+  --text-micro: 0.6875rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f6f2;
+  --raised: #fffefb;
+  --ink: #14150f;
+  --muted: #55564d;
+  --faint: #8b8c82;
+  --rule: #dedcd2;
+  --accent: #0f8a4f;
+  --accent-soft: #e2f2e7;
+  --warn: #a8631a;
+
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="dark"] {
+  --paper: #0b0d0b;
+  --raised: #12150f;
+  --ink: #dfe6d8;
+  --muted: #8e9a86;
+  --faint: #5d685a;
+  --rule: #23281f;
+  --accent: #35e08a;
+  --accent-soft: #102117;
+  --warn: #d9a441;
+
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--rule);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-feature-settings: "ss01", "cv05";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Faint scanline wash — present but never legible as texture. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.014) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+:root[data-theme="dark"] body::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(53 224 138 / 0.022) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Prose: sans for long-form reading, mono for everything structural ──── */
+
+.prose-terminal {
+  font-family: var(--font-sans-stack);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.prose-terminal > * + * {
+  margin-top: 1.15em;
+}
+
+.prose-terminal h2 {
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 2.75em;
+  padding-top: 1.15em;
+  border-top: 1px solid var(--rule);
+}
+
+.prose-terminal h3 {
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  color: var(--ink);
+  margin-top: 2em;
+}
+
+.prose-terminal h2::before {
+  content: "## ";
+  color: var(--accent);
+}
+
+.prose-terminal h3::before {
+  content: "### ";
+  color: var(--faint);
+}
+
+.prose-terminal strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose-terminal a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.prose-terminal code {
+  font-family: var(--font-mono-stack);
+  font-size: 0.85em;
+  background: var(--accent-soft);
+  color: var(--ink);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+.prose-terminal pre {
+  font-family: var(--font-mono-stack);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.prose-terminal pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose-terminal ul,
+.prose-terminal ol {
+  padding-left: 1.35rem;
+}
+
+.prose-terminal li {
+  margin-top: 0.4em;
+}
+
+.prose-terminal ul > li {
+  list-style: none;
+  position: relative;
+}
+
+.prose-terminal ul > li::before {
+  content: "─";
+  position: absolute;
+  left: -1.35rem;
+  color: var(--accent);
+}
+
+.prose-terminal ol > li {
+  list-style: decimal;
+}
+
+.prose-terminal blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+.prose-terminal table {
+  width: 100%;
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  border-collapse: collapse;
+}
+
+.prose-terminal th {
+  text-align: left;
+  color: var(--faint);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--text-micro);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose-terminal td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-blink {
+  animation: blink 1.05s steps(1) infinite;
+}
+
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

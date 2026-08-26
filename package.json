@@ -6,10 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:appstore": "node scripts/sync-appstore.mjs"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
     "next": "16.3.3",
+    "next-mdx-remote": "^6.0.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

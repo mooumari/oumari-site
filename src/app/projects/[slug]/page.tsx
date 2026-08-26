@@ -1,0 +1,175 @@
+import type { Metadata } from 'next'
+import { MDXRemote } from 'next-mdx-remote/rsc'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { Chip, SectionHead, StatusDot } from '@/components/ui'
+import store from '@/data/appstore.json'
+import { getProject, getProjects } from '@/lib/projects'
+
+type Params = { params: Promise<{ slug: string }> }
+
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }))
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params
+  const project = await getProject(slug)
+  if (!project) return {}
+  return {
+    title: project.title,
+    description: project.tagline,
+    openGraph: { title: project.title, description: project.tagline },
+  }
+}
+
+export default async function ProjectPage({ params }: Params) {
+  const { slug } = await params
+  const project = await getProject(slug)
+  if (!project) notFound()
+
+  const projects = await getProjects()
+  const index = projects.findIndex((p) => p.slug === slug)
+  const next = projects[(index + 1) % projects.length]
+
+  const storeApp = project.appStoreId
+    ? store.apps.find((a) => a.id === project.appStoreId)
+    : undefined
+
+  const links = [
+    ...(storeApp ? [{ label: 'App Store', href: storeApp.url }] : []),
+    ...(project.links ?? []),
+  ]
+
+  return (
+    <article className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
+      <Link
+        href="/projects"
+        className="text-micro text-faint transition-colors hover:text-accent"
+      >
+        ❮ cd ../projects
+      </Link>
+
+      <header className="mt-6 border-b border-rule pb-8">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <StatusDot status={project.status} />
+          <span className="text-micro text-faint">{project.kind}</span>
+          <span className="text-micro text-faint tabular-nums">{project.year}</span>
+          {project.source === 'private' && (
+            <span className="text-micro text-faint">source · private</span>
+          )}
+        </div>
+
+        <div className="mt-4 flex items-start gap-4">
+          {storeApp && (
+            <Image
+              src={storeApp.icon}
+              alt=""
+              width={64}
+              height={64}
+              className="size-16 shrink-0 rounded-[14px] border border-rule"
+              unoptimized
+            />
+          )}
+          <div className="min-w-0">
+            <h1 className="text-2xl leading-tight sm:text-3xl">{project.title}</h1>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+              {project.tagline}
+            </p>
+          </div>
+        </div>
+
+        {project.role && (
+          <p className="mt-5 text-micro text-faint">
+            <span className="text-accent">❯</span> role · {project.role}
+          </p>
+        )}
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.stack.map((s) => (
+            <Chip key={s}>{s}</Chip>
+          ))}
+        </div>
+
+        {links.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-1.5 border border-rule bg-raised px-3 py-1.5 text-[0.8125rem] transition-colors hover:border-accent hover:text-accent"
+              >
+                <span className="text-accent">❯</span>
+                {link.label}
+                <span className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {project.metrics && project.metrics.length > 0 && (
+        <div className="grid gap-px border-x border-b border-rule bg-rule sm:grid-cols-3">
+          {project.metrics.map((metric) => (
+            <div key={metric.label} className="bg-raised px-4 py-4">
+              <p className="text-micro tracking-[0.1em] uppercase text-faint">
+                {metric.label}
+              </p>
+              <p className="mt-1.5 text-[0.9375rem] text-accent">{metric.value}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {storeApp && (
+        <p className="mt-4 text-micro text-faint">
+          Live since {storeApp.released} · v{storeApp.version} · updated{' '}
+          {storeApp.updated}
+          {storeApp.rating
+            ? ` · ${storeApp.rating.toFixed(1)} ★ (${storeApp.ratingCount})`
+            : ''}
+        </p>
+      )}
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="mt-12">
+          <SectionHead label="screens" />
+          <div className="grid gap-2 sm:grid-cols-2">
+            {project.gallery.map((shot) => (
+              <Image
+                key={shot.src}
+                src={shot.src}
+                alt={shot.alt}
+                width={1200}
+                height={800}
+                className="w-full border border-rule bg-raised"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="prose-terminal mt-12">
+        <MDXRemote source={project.body} />
+      </div>
+
+      <nav className="mt-20 border-t border-rule pt-5">
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group flex items-baseline gap-3 text-[0.8125rem]"
+        >
+          <span className="text-micro text-faint">next</span>
+          <span className="transition-colors group-hover:text-accent">{next.title}</span>
+          <span className="ml-auto text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
+            →
+          </span>
+        </Link>
+      </nav>
+    </article>
+  )
+}

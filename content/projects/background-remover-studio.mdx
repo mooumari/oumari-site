@@ -1,0 +1,33 @@
+---
+title: Background Remover Studio
+tagline: Remove image backgrounds on your Mac — green-screen, solid-colour, or AI — then recolour, compose, and touch up.
+kind: tools
+status: building
+year: "2025"
+source: public
+role: Solo
+stack: ["Flutter", "Dart", "Python", "macOS"]
+links:
+  - { label: "GitHub", href: "https://github.com/mooumari/background-remover-studio" }
+metrics:
+  - { label: "Runs", value: "Fully local" }
+  - { label: "Uploads", value: "None" }
+---
+
+A native macOS app over a shared Python engine. Three removal paths — green-screen,
+solid colour, and AI segmentation — then recolouring, composition, and manual touch-up
+on top.
+
+## Local by construction
+
+No subscriptions and no uploads: everything runs on the machine. That is a privacy
+position, but it's also a workflow one. The images people run through a background
+remover are product shots, client work, and personal photos, and the round trip to
+someone's server is both the slowest part of the process and the part you can't audit.
+
+## The split
+
+Flutter renders the interface; a Python engine does the image work. It's an unusual pair
+and a deliberate one — the mature image-processing and segmentation ecosystem lives in
+Python, and reimplementing it in Dart to keep the stack tidy would be a large amount of
+work in exchange for a worse result.

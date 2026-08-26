@@ -1,0 +1,393 @@
+{
+  "syncedAt": "2026-08-26",
+  "live": 23,
+  "apps": [
+    {
+      "id": "6799288055",
+      "name": "Shadda: Tarneeb & Baloot",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/23/40/4f2340b7-057d-a26e-ea5b-c22861dcf5d7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/shadda-tarneeb-baloot/id6799288055?uo=4",
+      "released": "2026-08-20",
+      "updated": "2026-08-20",
+      "version": "1.0.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6794662726",
+      "name": "مسار: منشئ السيرة الذاتية",
+      "genre": "Business",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/10/7a/5e107a39-e606-4512-ec23-d9e9d604faf4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%85%D8%B3%D8%A7%D8%B1-%D9%85%D9%86%D8%B4%D8%A6-%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9/id6794662726?uo=4",
+      "released": "2026-07-29",
+      "updated": "2026-07-29",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "AR",
+        "EN",
+        "FR"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6762272269",
+      "name": "Kurdish Trivia: Zanist",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/32/fc/4b32fc4f-3902-38f9-66d9-7b4fdc7011a8/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/kurdish-trivia-zanist/id6762272269?uo=4",
+      "released": "2026-07-27",
+      "updated": "2026-07-27",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6785677364",
+      "name": "كشفناك ألعاب - سهرات وتحدي",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/1f/19/7c1f19c1-3a1d-8610-120e-67f6acd8ef16/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%83%D8%B4%D9%81%D9%86%D8%A7%D9%83-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D8%B3%D9%87%D8%B1%D8%A7%D8%AA-%D9%88%D8%AA%D8%AD%D8%AF%D9%8A/id6785677364?uo=4",
+      "released": "2026-07-03",
+      "updated": "2026-07-04",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6776383216",
+      "name": "بديهة: تحدي العقل اليومي",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/21/99/b6/2199b6d6-76b9-4855-b53f-13207305b088/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D8%A8%D8%AF%D9%8A%D9%87%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%84-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A/id6776383216?uo=4",
+      "released": "2026-06-03",
+      "updated": "2026-06-04",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6761651078",
+      "name": "ÖIF-ÖSD Vorbereitung GetBereit",
+      "genre": "Education",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b7/a4/91/b7a491f1-3fa3-443f-3c4a-09968bfe1ffd/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%C3%B6if-%C3%B6sd-vorbereitung-getbereit/id6761651078?uo=4",
+      "released": "2026-04-07",
+      "updated": "2026-08-08",
+      "version": "v3.2",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6761079302",
+      "name": "SYSTEM — Habit Tracker",
+      "genre": "Health & Fitness",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/e2/7e/72e27e4e-aeb4-14eb-284f-eade3c93c23d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/system-habit-tracker/id6761079302?uo=4",
+      "released": "2026-03-29",
+      "updated": "2026-03-29",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6760243489",
+      "name": "Staatsbürgerschaft Test AT",
+      "genre": "Education",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/a6/ce/63a6cead-24b7-3f75-cfe7-7c58469a5ab3/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/staatsb%C3%BCrgerschaft-test-at/id6760243489?uo=4",
+      "released": "2026-03-10",
+      "updated": "2026-03-20",
+      "version": "v2",
+      "rating": 3,
+      "ratingCount": 2,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6759992521",
+      "name": "جذور: لغز الكلمات العربية",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/a0/21/9fa021ae-052b-b1d2-0482-55386f600b0f/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D8%AC%D8%B0%D9%88%D8%B1-%D9%84%D8%BA%D8%B2-%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/id6759992521?uo=4",
+      "released": "2026-03-04",
+      "updated": "2026-03-05",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6756543845",
+      "name": "مدير الجمعية: تنظيم الأدوار",
+      "genre": "Utilities",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/da/91/0ada91d2-4662-7e3e-84a5-702d2921ff3f/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%85%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%B1/id6756543845?uo=4",
+      "released": "2026-01-08",
+      "updated": "2026-01-09",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6757167766",
+      "name": "طلاقة: تحدث الإنجليزية بثقة",
+      "genre": "Education",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/b0/63/b4b06348-6e2a-a69d-034e-b9b826e7360b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D8%B7%D9%84%D8%A7%D9%82%D8%A9-%D8%AA%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D8%A8%D8%AB%D9%82%D8%A9/id6757167766?uo=4",
+      "released": "2025-12-31",
+      "updated": "2025-12-31",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6757132991",
+      "name": "قيد: حاسبة بلوت وطرنيب",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/36/b0/3736b021-db58-5185-0437-0077b01d1b5e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%82%D9%8A%D8%AF-%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%A8%D9%84%D9%88%D8%AA-%D9%88%D8%B7%D8%B1%D9%86%D9%8A%D8%A8/id6757132991?uo=4",
+      "released": "2025-12-31",
+      "updated": "2026-07-24",
+      "version": "v3",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6756815423",
+      "name": "جاب العيد: لعبة تحديات جماعية",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/72/7f/46727fdb-9246-ead2-1c3b-613328ddcd63/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D8%AC%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%8A%D8%AF-%D9%84%D8%B9%D8%A8%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%A7%D8%AA-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/id6756815423?uo=4",
+      "released": "2025-12-24",
+      "updated": "2025-12-24",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6756278057",
+      "name": "Bureaucracy Buddy: German Mail",
+      "genre": "Productivity",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/d3/20/6ed3201f-eaa2-71bb-74b0-42694f4e1e9c/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/bureaucracy-buddy-german-mail/id6756278057?uo=4",
+      "released": "2025-12-15",
+      "updated": "2025-12-17",
+      "version": "v2",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6756328679",
+      "name": "ورطة: لعبة تحقيق ومواقف",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/4c/7c/414c7ce3-e5cd-20ee-741d-5bed50a1e757/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%88%D8%B1%D8%B7%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%88%D9%85%D9%88%D8%A7%D9%82%D9%81/id6756328679?uo=4",
+      "released": "2025-12-10",
+      "updated": "2025-12-10",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6755980670",
+      "name": "سودوكو: تحدي الأرقام",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4c/87/61/4c876141-3106-a808-89f7-7ff63417bea7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D8%B3%D9%88%D8%AF%D9%88%D9%83%D9%88-%D8%AA%D8%AD%D8%AF%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85/id6755980670?uo=4",
+      "released": "2025-12-03",
+      "updated": "2025-12-08",
+      "version": "v2",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6755543011",
+      "name": "كشفناك - لعبة الجاسوس الجماعية",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/8e/b3/b68eb369-5c94-b98c-601e-04466f5cca4b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%83%D8%B4%D9%81%D9%86%D8%A7%D9%83-%D9%84%D8%B9%D8%A8%D8%A9-%D8%A7%D9%84%D8%AC%D8%A7%D8%B3%D9%88%D8%B3-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/id6755543011?uo=4",
+      "released": "2025-11-21",
+      "updated": "2026-08-10",
+      "version": "v10.3",
+      "rating": 5,
+      "ratingCount": 3,
+      "languages": [
+        "AR",
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6752295947",
+      "name": "كلام دويتش",
+      "genre": "Productivity",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6d/12/43/6d1243c0-7fab-9c56-d9b5-fa70f26aba7a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%83%D9%84%D8%A7%D9%85-%D8%AF%D9%88%D9%8A%D8%AA%D8%B4/id6752295947?uo=4",
+      "released": "2025-09-11",
+      "updated": "2025-09-11",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6751974676",
+      "name": "يلا نلعب جماعة",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/8b/95/cc8b95ec-f844-2f43-ab18-8735c8b317fe/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/%D9%8A%D9%84%D8%A7-%D9%86%D9%84%D8%B9%D8%A8-%D8%AC%D9%85%D8%A7%D8%B9%D8%A9/id6751974676?uo=4",
+      "released": "2025-09-06",
+      "updated": "2025-09-06",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6751185005",
+      "name": "Make Assumptions",
+      "genre": "Entertainment",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a4/0b/30a40b27-25b3-03b7-d74e-cb2bbb1e4ac6/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/make-assumptions/id6751185005?uo=4",
+      "released": "2025-08-20",
+      "updated": "2025-08-21",
+      "version": "1.0",
+      "rating": null,
+      "ratingCount": 0,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6751113675",
+      "name": "Roast Characters",
+      "genre": "Entertainment",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2f/04/b8/2f04b880-7090-d144-b6ca-fed10f005495/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/roast-characters/id6751113675?uo=4",
+      "released": "2025-08-20",
+      "updated": "2025-08-20",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 1,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "6747983683",
+      "name": "Hundeführschein Wien",
+      "genre": "Education",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d8/cb/a0/d8cba06f-4f1a-af52-81ba-fed681837ccc/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/hundef%C3%BChrschein-wien/id6747983683?uo=4",
+      "released": "2025-07-02",
+      "updated": "2025-07-02",
+      "version": "1.0",
+      "rating": 5,
+      "ratingCount": 2,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    },
+    {
+      "id": "1482034787",
+      "name": "Brain Work!",
+      "genre": "Games",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/a1/ea/dea1ea22-c81e-e30d-0352-6010c6fbb974/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "url": "https://apps.apple.com/at/app/brain-work/id1482034787?uo=4",
+      "released": "2019-10-12",
+      "updated": "2026-06-17",
+      "version": "v2",
+      "rating": 5,
+      "ratingCount": 2,
+      "languages": [
+        "EN"
+      ],
+      "storefront": "at"
+    }
+  ],
+  "delisted": [
+    "1562381367",
+    "1480399224",
+    "1468193446",
+    "1461182932",
+    "1460665636",
+    "1459994924",
+    "1448160112",
+    "1448151942",
+    "1449870244",
+    "1458511244",
+    "1463985065",
+    "1465449630",
+    "1466228954",
+    "1473735346"
+  ]
+}
