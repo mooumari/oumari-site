@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import type { ReactElement } from 'react'
+import sharp from 'sharp'
 import { ogText } from './og-text'
 import { site } from './site'
 
@@ -9,39 +10,105 @@ export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
 const PAPER = '#f7f6f2'
-const RAISED = '#fffefb'
+const SUNKEN = '#eae8e0'
 const INK = '#14150f'
 const MUTED = '#55564d'
 const FAINT = '#8b8c82'
 const RULE = '#dedcd2'
 const ACCENT = '#0f8a4f'
 
+/** The artwork panel occupies the right edge of the card, full bleed. */
+const ART_W = 400
+const TEXT_W = OG_SIZE.width - ART_W - 112
+
 const fontPath = (file: string) =>
   path.join(process.cwd(), 'src', 'assets', 'fonts', file)
 
+/**
+ * The same three faces as the site: Bricolage for the claim, Inter Tight for
+ * the sentence, JetBrains for anything that is data. The card used to be set
+ * entirely in mono, which made it look like a different site than the one it
+ * links to.
+ */
 async function fonts() {
-  const [regular, bold] = await Promise.all([
+  const [display, sans, mono, monoBold] = await Promise.all([
+    readFile(fontPath('BricolageGrotesque-ExtraBold.ttf')),
+    readFile(fontPath('InterTight-Regular.ttf')),
     readFile(fontPath('JetBrainsMono-Regular.ttf')),
     readFile(fontPath('JetBrainsMono-Bold.ttf')),
   ])
   return [
-    { name: 'Mono', data: regular, weight: 400 as const, style: 'normal' as const },
-    { name: 'Mono', data: bold, weight: 700 as const, style: 'normal' as const },
+    { name: 'Display', data: display, weight: 800 as const, style: 'normal' as const },
+    { name: 'Sans', data: sans, weight: 400 as const, style: 'normal' as const },
+    { name: 'Mono', data: mono, weight: 400 as const, style: 'normal' as const },
+    { name: 'Mono', data: monoBold, weight: 700 as const, style: 'normal' as const },
   ]
 }
 
 /**
- * The sync stores icons as webp — small, and every browser reads them. Satori's
- * image decoder does not, and renders an empty box instead of failing loudly.
- * mzstatic serves whichever format the trailing size token asks for, so ask for
- * png here and leave the on-page icons as webp.
+ * The sync stores icons and clip posters as webp — small, and every browser
+ * reads them. Satori's image decoder does not, and renders an empty box rather
+ * than failing loudly. mzstatic serves whichever format the trailing size token
+ * asks for, so remote artwork is simply re-requested as png; local artwork is
+ * decoded here and handed over as a data URI, cropped to the panel so a tall
+ * phone screenshot does not arrive as a 900×1950 payload.
  */
-const pngIcon = (url: string) => url.replace(/\.webp$/, '.png')
+async function artwork(src: string | undefined): Promise<string | undefined> {
+  if (!src) return undefined
+  if (src.startsWith('http')) return src.replace(/\.webp(\?.*)?$/, '.png')
+
+  try {
+    const buf = await readFile(path.join(process.cwd(), 'public', src.replace(/^\//, '')))
+    const png = await sharp(buf)
+      .resize(ART_W, OG_SIZE.height, { fit: 'cover', position: 'top' })
+      .png({ quality: 80 })
+      .toBuffer()
+    return `data:image/png;base64,${png.toString('base64')}`
+  } catch {
+    // A missing file must not fail a build; the card just runs without art.
+    return undefined
+  }
+}
 
 /**
- * Status dots are drawn, not typed. JetBrains Mono has no glyph for `◐`, and a
- * missing glyph makes satori reach for a font over the network mid-build.
+ * The homepage card has no single project to show, so it shows six of them —
+ * the wall, at card scale. Built here with sharp rather than in satori, which
+ * has no compositing of its own.
  */
+async function montage(sources: string[]): Promise<string | undefined> {
+  const cell = { w: ART_W / 2, h: OG_SIZE.height / 3 }
+  try {
+    const tiles = await Promise.all(
+      sources.slice(0, 6).map(async (src, i) =>
+        readFile(path.join(process.cwd(), 'public', src.replace(/^\//, '')))
+          .then((buf) =>
+            sharp(buf).resize(Math.round(cell.w), Math.round(cell.h), { fit: 'cover' }).toBuffer()
+          )
+          .then((input) => ({
+            input,
+            left: Math.round((i % 2) * cell.w),
+            top: Math.round(Math.floor(i / 2) * cell.h),
+          }))
+      )
+    )
+    const png = await sharp({
+      create: {
+        width: ART_W,
+        height: OG_SIZE.height,
+        channels: 3,
+        background: SUNKEN,
+      },
+    })
+      .composite(tiles)
+      .png()
+      .toBuffer()
+    return `data:image/png;base64,${png.toString('base64')}`
+  } catch {
+    return undefined
+  }
+}
+
+/** Status is drawn rather than typed — no font here has a glyph for `◐`. */
 const STATUS_STYLE: Record<string, { color: string; fill: boolean }> = {
   shipped: { color: ACCENT, fill: true },
   building: { color: '#a8631a', fill: false },
@@ -49,17 +116,13 @@ const STATUS_STYLE: Record<string, { color: string; fill: boolean }> = {
 }
 
 /**
- * JetBrains Mono is monospaced, so line breaks can be computed rather than
- * guessed: every glyph advances exactly 0.6em. That matters because the card is
- * a fixed 630px — a two-line title next to a long tagline used to run straight
- * through the footer rule, and a character-count threshold missed it (the title
- * that broke it was 25 characters, under the old limit of 26).
+ * Satori gives no text metrics back, so line breaks are estimated from the
+ * average advance of each face. The card is a fixed 630px and the footer is
+ * pinned to the bottom, so a title that wraps one line further than expected
+ * would run straight through it.
  */
-const ADVANCE = 0.6
-
-/** Greedy word wrap, returning the lines the renderer will actually produce. */
-function wrap(text: string, fontSize: number, width: number): string[] {
-  const perLine = Math.max(1, Math.floor(width / (fontSize * ADVANCE)))
+function wrap(text: string, fontSize: number, width: number, advance: number): string[] {
+  const perLine = Math.max(1, Math.floor(width / (fontSize * advance)))
   const lines: string[] = []
   let line = ''
   for (const word of text.split(/\s+/)) {
@@ -75,15 +138,15 @@ function wrap(text: string, fontSize: number, width: number): string[] {
 }
 
 /** Cut to at most `max` lines, marking the cut so it does not read as the end. */
-function clamp(text: string, fontSize: number, width: number, max: number) {
-  const lines = wrap(text, fontSize, width)
+function clamp(text: string, fontSize: number, width: number, advance: number, max: number) {
+  const lines = wrap(text, fontSize, width, advance)
   if (lines.length <= max) return text
   return lines.slice(0, max).join(' ').replace(/[\s,;:—-]+$/, '') + '…'
 }
 
 export type OgCard = {
-  /** The command echoed in the prompt line, e.g. `cat about.md`. */
-  command: string
+  /** The small line above the title. Real data — a count, a place, a date. */
+  eyebrow: string
   title: string
   subtitle: string
   status?: string
@@ -91,42 +154,43 @@ export type OgCard = {
   year?: string
   stack?: string[]
   icon?: string
+  /** Artwork for the right-hand panel: a local path or a remote URL. */
+  art?: string
+  /** Six local paths, tiled into the panel. Used where no single work fits. */
+  artGrid?: string[]
 }
 
 /** The site's card, rendered as an image. Same tokens as the CSS. */
 export async function renderOg(card: OgCard): Promise<ImageResponse> {
+  const art = card.artGrid ? await montage(card.artGrid) : await artwork(card.art)
   return new ImageResponse(
     frame({
       ...card,
+      art,
       title: ogText(card.title),
       subtitle: ogText(card.subtitle),
     }),
-    {
-      ...OG_SIZE,
-      fonts: await fonts(),
-    }
+    { ...OG_SIZE, fonts: await fonts() }
   )
 }
 
 function frame({
-  command,
+  eyebrow,
   title,
   subtitle,
   status,
-  kind,
-  year,
   stack,
   icon,
+  art,
 }: OgCard): ReactElement {
   const dot = status ? STATUS_STYLE[status] : undefined
+  const width = art ? TEXT_W : TEXT_W + ART_W - 40
 
-  // 960px of text column, less the icon when there is one.
-  const titleWidth = icon ? 960 - 120 : 960
-  const titleSize = wrap(title, 76, titleWidth).length > 1 ? 60 : 76
-  const titleLines = wrap(title, titleSize, titleWidth).length
-  // The card is 630px tall and the footer is fixed, so every title line the
-  // subtitle has to share with costs it one of its own.
-  const subtitle_ = clamp(subtitle, 29, 960, titleLines >= 2 ? 2 : 4)
+  // Display type is set tight, so it fits more characters per line than the
+  // mono it replaced. Three steps, chosen by how the title actually breaks.
+  const titleSize = wrap(title, 78, width, 0.52).length > 1 ? 62 : 78
+  const titleLines = wrap(title, titleSize, width, 0.52).length
+  const subtitle_ = clamp(subtitle, 27, width, 0.5, titleLines >= 3 ? 3 : 4)
 
   return (
     <div
@@ -134,10 +198,8 @@ function frame({
         width: '100%',
         height: '100%',
         display: 'flex',
-        flexDirection: 'column',
         background: PAPER,
-        fontFamily: 'Mono',
-        padding: 56,
+        fontFamily: 'Sans',
       }}
     >
       <div
@@ -145,36 +207,43 @@ function frame({
           display: 'flex',
           flexDirection: 'column',
           flex: 1,
-          background: RAISED,
-          border: `1px solid ${RULE}`,
-          padding: '44px 52px',
+          padding: '56px 0 52px 56px',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 24, color: FAINT }}>
-          <span>{site.handle}</span>
-          <span style={{ margin: '0 12px' }}>~ %</span>
-          <span style={{ color: INK }}>{command}</span>
-          <span style={{ color: ACCENT, marginLeft: 10 }}>▋</span>
+        <div
+          style={{
+            display: 'flex',
+            fontFamily: 'Mono',
+            fontSize: 21,
+            letterSpacing: 3,
+            textTransform: 'uppercase',
+            color: ACCENT,
+          }}
+        >
+          {eyebrow}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', marginTop: 46, gap: 24 }}>
-          {icon ? (
+        <div style={{ display: 'flex', alignItems: 'center', marginTop: 34, gap: 22 }}>
+          {icon && !art ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={pngIcon(icon)}
+              src={icon.replace(/\.webp$/, '.png')}
               alt=""
-              width={96}
-              height={96}
-              style={{ borderRadius: 21, border: `1px solid ${RULE}` }}
+              width={92}
+              height={92}
+              style={{ borderRadius: 20, border: `1px solid ${RULE}` }}
             />
           ) : null}
           <div
             style={{
               display: 'flex',
+              fontFamily: 'Display',
+              fontWeight: 800,
               fontSize: titleSize,
-              fontWeight: 700,
+              letterSpacing: -titleSize * 0.035,
               color: INK,
-              lineHeight: 1.05,
+              lineHeight: 1.0,
+              maxWidth: width,
             }}
           >
             {title}
@@ -184,11 +253,11 @@ function frame({
         <div
           style={{
             display: 'flex',
-            marginTop: 26,
-            fontSize: 29,
+            marginTop: 24,
+            fontSize: 27,
             color: MUTED,
             lineHeight: 1.45,
-            maxWidth: 960,
+            maxWidth: width,
           }}
         >
           {subtitle_}
@@ -201,48 +270,47 @@ function frame({
             display: 'flex',
             alignItems: 'center',
             gap: 18,
-            borderTop: `1px solid ${RULE}`,
-            paddingTop: 24,
-            fontSize: 21,
+            fontFamily: 'Mono',
+            fontSize: 20,
             color: FAINT,
+            maxWidth: width,
           }}
         >
           {dot ? (
-            <div
-              style={{ display: 'flex', alignItems: 'center', color: dot.color, gap: 10 }}
-            >
+            <div style={{ display: 'flex', alignItems: 'center', color: dot.color, gap: 10 }}>
               <div
                 style={{
-                  width: 13,
-                  height: 13,
-                  borderRadius: 13,
+                  width: 12,
+                  height: 12,
+                  borderRadius: 12,
                   border: `2.5px solid ${dot.color}`,
                   background: dot.fill ? dot.color : 'transparent',
                 }}
               />
               <span style={{ letterSpacing: 2 }}>{status?.toUpperCase()}</span>
             </div>
-          ) : null}
-          {kind ? <span>{kind}</span> : null}
-          {year ? <span>{year}</span> : null}
-
-          <div style={{ display: 'flex', marginLeft: 'auto', gap: 10 }}>
-            {(stack ?? []).slice(0, 4).map((s) => (
-              <div
-                key={s}
-                style={{
-                  display: 'flex',
-                  border: `1px solid ${RULE}`,
-                  padding: '5px 12px',
-                  color: MUTED,
-                }}
-              >
-                {s}
-              </div>
-            ))}
+          ) : (
+            <span style={{ letterSpacing: 2 }}>{site.location.toUpperCase()}</span>
+          )}
+          <div style={{ display: 'flex', marginLeft: 'auto', paddingRight: 24, color: MUTED }}>
+            {(stack ?? []).slice(0, 3).join('  ·  ')}
           </div>
         </div>
       </div>
+
+      {art ? (
+        // The card shows the work. Everything else on it is a caption.
+        <div style={{ display: 'flex', width: ART_W, height: '100%', background: SUNKEN }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={art}
+            alt=""
+            width={ART_W}
+            height={OG_SIZE.height}
+            style={{ width: ART_W, height: OG_SIZE.height, objectFit: 'cover' }}
+          />
+        </div>
+      ) : null}
     </div>
   )
 }

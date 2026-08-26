@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ProjectFilters } from '@/components/project-filters'
-import { SectionHead } from '@/components/ui'
+import { ProjectGroups } from '@/components/project-groups'
+import { PageHeader, SectionHead } from '@/components/ui'
 import { archive, hyperCasualEra } from '@/lib/archive'
 import { getTiles } from '@/lib/showcase'
 
@@ -13,23 +13,26 @@ export const metadata: Metadata = {
 }
 
 export default async function ProjectsPage() {
-  const projects = await getTiles()
+  // Featured order still wins, but a project with artwork outranks one without
+  // inside it — otherwise the page opens with six typeset placeholders and the
+  // work is below the fold.
+  const projects = (await getTiles()).sort(
+    (a, b) => Number(a.media.kind === 'mark') - Number(b.media.kind === 'mark')
+  )
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
-      <header className="mb-8">
-        <h1 className="display text-3xl sm:text-4xl">Projects</h1>
-        <p className="mt-3 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
-          {projects.length} written up in full below. Most of the source is private —
-          the write-ups are the substance, not the repo link.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow={`${projects.length} projects · ${archive.length} more in the archive`}
+        title="Everything I have built, with the artwork it shipped with."
+        lede="Most of the source is private. The write-ups are the substance, not the repo link."
+      />
 
-      <ProjectFilters projects={projects} />
+      <ProjectGroups projects={projects} />
 
       <section className="mt-20">
         <SectionHead label="Archive" aside={`${archive.length} more`} />
-        <p className="mb-5 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
+        <p className="mb-5 max-w-2xl text-fine leading-relaxed text-muted">
           Built, working, and not written up. Some shipped, some were experiments that
           answered their question and stopped.
         </p>

@@ -9,7 +9,7 @@ export const alt = `Projects — ${site.name}`
 export default async function Image() {
   const cards = await getProjectCards()
   return renderOg({
-    command: 'ls projects/',
+    eyebrow: `${cards.length} projects`,
     title: 'Projects',
     subtitle: `${cards.length} write-ups — apps, games, engines, tools and AI work, each with the stack and what it cost to build.`,
     stack: ['apps', 'games', 'engines', 'tools', 'ai'],

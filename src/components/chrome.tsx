@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { nav, site } from '@/lib/site'
+import { site } from '@/lib/site'
+import { SiteNav } from './site-nav'
 import { ThemeToggle } from './theme-toggle'
 
 export function Header() {
@@ -12,13 +13,7 @@ export function Header() {
           {site.name}
         </Link>
 
-        <nav className="flex items-center gap-4 text-sm text-muted sm:gap-6">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="transition-colors hover:text-accent">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteNav />
 
         <div className="ml-auto">
           <ThemeToggle />

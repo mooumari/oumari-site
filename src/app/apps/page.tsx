@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AppGrid } from '@/components/app-grid'
-import { SectionHead } from '@/components/ui'
+import { PageHeader, SectionHead } from '@/components/ui'
 import { JsonLd } from '@/components/json-ld'
 import store from '@/data/appstore.json'
 import { hyperCasualEra } from '@/lib/archive'
@@ -31,15 +31,11 @@ export default async function AppsPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
       <JsonLd data={appListSchema()} />
-      <header className="mb-10">
-        <h1 className="display text-3xl sm:text-4xl">On the App Store</h1>
-        <p className="mt-3 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
-          {store.live} apps currently live on the App Store, pulled from the store&rsquo;s
-          own public listings on {store.syncedAt} — every tile below links to a real
-          listing you can check. Mostly Arabic-first games and German-language exam prep,
-          with a few tools.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow={`${store.live} live · synced ${store.syncedAt}`}
+        title="Every app of mine you can download right now."
+        lede={`Pulled from the App Store's own public listings, so the count is checkable rather than claimed. Mostly Arabic-first games and German-language exam prep, with a few tools.`}
+      />
 
       <section>
         <SectionHead label="Written up" aside={`${featured.length} of ${store.live}`} />

@@ -7,7 +7,7 @@ export const alt = `Now — ${site.name}`
 
 export default async function Image() {
   return renderOg({
-    command: 'cat now.md',
+    eyebrow: 'What I am building',
     title: 'Now',
     subtitle: 'What I am building this month, and what is next in the queue.',
   })

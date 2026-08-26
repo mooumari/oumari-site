@@ -23,7 +23,14 @@
   --color-accent-soft: var(--accent-soft);
   --color-warn: var(--warn);
 
+  /* One scale, five steps. Everything on the site is set at one of these:
+     micro labels, fine metadata, UI body, reading prose, and a lede. Ad-hoc
+     sizes are what made the pages look assembled rather than designed. */
   --text-micro: 0.6875rem;
+  --text-fine: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-read: 1.0625rem;
+  --text-lede: 1.1875rem;
 }
 
 :root {
@@ -107,6 +114,19 @@ body {
 .tnum {
   font-family: var(--font-mono-stack);
   font-variant-numeric: tabular-nums;
+}
+
+/* ── Page headers ───────────────────────────────────────────────────────
+   Every page opens the same way: an eyebrow carrying real data, a display
+   line that makes a claim, and one sentence. Never a bare label. */
+
+.page-title {
+  font-family: var(--font-display-stack);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  text-wrap: balance;
+  font-size: clamp(2.15rem, 5.5vw, 3.15rem);
 }
 
 /* ── Prose ──────────────────────────────────────────────────────────────── */
@@ -271,6 +291,17 @@ body {
 .rail > * {
   scroll-snap-align: start;
   flex: 0 0 auto;
+}
+
+/* A project with no artwork yet. The hatch says "slot", not "card" — a flat
+   fill read as a design choice nobody made. */
+.slot {
+  background-color: var(--sunken);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--accent) 9%, transparent) 0 1px,
+    transparent 1px 7px
+  );
 }
 
 /* ── Motion ─────────────────────────────────────────────────────────────── */

@@ -8,7 +8,7 @@ export const alt = `Apps — ${site.name}`
 
 export default async function Image() {
   return renderOg({
-    command: 'ls apps/ --live',
+    eyebrow: `${store.live} live · synced ${store.syncedAt}`,
     title: 'Apps',
     subtitle: `${store.live} apps live on the App Store — Arabic party games, German exam prep, and productivity tools.`,
     stack: ['Flutter', 'Unity', 'Swift'],

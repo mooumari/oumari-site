@@ -76,13 +76,13 @@ function Media({ tile, play, eager }: { tile: TileData; play: boolean; eager: bo
     // names what the thing is built out of rather than sitting empty, and the
     // hairline keeps it looking composed instead of unfinished.
     return (
-      <div className="flex h-full w-full flex-col justify-between bg-[color-mix(in_srgb,var(--accent)_10%,var(--sunken))] p-4">
+      <div className="slot flex h-full w-full flex-col justify-between p-4">
         <span className="label text-accent/70">
           {tile.kind} · {tile.year}
         </span>
-        <span className="display text-xl text-accent">{tile.title}</span>
-        <span className="label truncate border-t border-accent/20 pt-2.5 text-accent/60">
-          {tile.stack.slice(0, 3).join(' · ') || 'No artwork yet'}
+        <span className="display text-xl text-ink">{tile.title}</span>
+        <span className="label truncate text-faint">
+          {tile.stack.slice(0, 2).join(' · ') || 'No artwork yet'}
         </span>
       </div>
     )

@@ -2,6 +2,35 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Status } from '@/lib/project-types'
 
+/**
+ * How every page opens. The eyebrow carries a real figure rather than a
+ * category name, the title makes a claim instead of naming the page, and the
+ * lede is one sentence. A page that opens with the word "Projects" has spent
+ * its first screen telling the reader something the nav already told them.
+ */
+export function PageHeader({
+  eyebrow,
+  title,
+  lede,
+  aside,
+}: {
+  eyebrow: string
+  title: ReactNode
+  lede?: ReactNode
+  aside?: ReactNode
+}) {
+  return (
+    <header className="mb-10 border-b border-rule pb-8">
+      <p className="label text-accent">{eyebrow}</p>
+      <h1 className="page-title mt-3.5 max-w-3xl">{title}</h1>
+      {lede ? (
+        <p className="mt-4 max-w-xl text-body leading-relaxed text-muted">{lede}</p>
+      ) : null}
+      {aside ? <div className="mt-5">{aside}</div> : null}
+    </header>
+  )
+}
+
 /** Section heading with a rule running to the edge. */
 export function SectionHead({
   label,

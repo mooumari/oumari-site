@@ -7,7 +7,7 @@ export const alt = `About — ${site.name}`
 
 export default async function Image() {
   return renderOg({
-    command: 'cat about.md',
+    eyebrow: 'Vienna, Austria',
     title: 'About',
     subtitle: site.description,
     stack: ['Vienna', 'game dev', 'Arabic + German'],

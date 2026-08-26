@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SectionHead, StatusDot } from '@/components/ui'
+import { PageHeader, SectionHead, StatusDot } from '@/components/ui'
 import { getProjects } from '@/lib/projects'
 
 export const metadata: Metadata = {
@@ -39,10 +39,11 @@ export default async function NowPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
-      <header>
-        <h1 className="display text-3xl sm:text-4xl">Now</h1>
-        <p className="mt-3 text-micro text-faint">last updated {UPDATED}</p>
-      </header>
+      <PageHeader
+        eyebrow={`Updated ${UPDATED}`}
+        title="Four things have my attention this month."
+        lede="This page is edited by hand. If the date above is stale, so is everything under it."
+      />
 
       <div className="prose-terminal mt-8">
         <p>

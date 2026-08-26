@@ -28,7 +28,7 @@ export function ProjectFilters({ projects }: { projects: Tile[] }) {
 
   return (
     <>
-      <div className="space-y-2.5 rounded-lg border border-rule bg-raised p-4">
+      <div className="space-y-2 border-y border-rule py-4">
         <FilterRow
           prompt="Kind"
           active={kind}
@@ -57,18 +57,18 @@ export function ProjectFilters({ projects }: { projects: Tile[] }) {
         />
       </div>
 
-      <p className="mt-4 text-micro text-faint" aria-live="polite">
+      <p className="mt-4 label text-faint" aria-live="polite">
         {visible.length} {visible.length === 1 ? 'project' : 'projects'}
       </p>
 
       {visible.length > 0 ? (
-        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {visible.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       ) : (
-        <p className="mt-6 rounded-lg border border-rule bg-raised p-6 text-sm text-muted">
+        <p className="mt-6 border border-rule bg-raised p-6 text-body text-muted">
           Nothing matches those filters. Try widening one.
         </p>
       )}
@@ -99,14 +99,14 @@ function FilterRow<T extends string>({
             onClick={() => onSelect(option.id)}
             aria-pressed={isActive}
             disabled={option.count === 0}
-            className={`border px-2 py-0.5 text-micro transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
+            className={`rounded-full px-2.5 py-1 text-fine transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
               isActive
-                ? 'border-accent bg-accent-soft text-accent'
-                : 'border-rule text-muted hover:border-accent hover:text-accent'
+                ? 'bg-accent text-paper'
+                : 'text-muted hover:bg-sunken hover:text-ink'
             }`}
           >
             {option.label}
-            <span className="ml-1.5 tabular-nums opacity-55">{option.count}</span>
+            <span className="ml-1.5 tabular-nums opacity-60">{option.count}</span>
           </button>
         )
       })}
