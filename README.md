@@ -99,9 +99,9 @@ only inside the dark block.
 There is exactly one animation with personality (the hero `whoami`). Keep it that way.
 Everything respects `prefers-reduced-motion`.
 
-## The Homa / Lines Game set
+## The Homa set
 
-Thirty-four hyper-casual titles built at Lines Game and tested with Homa between
+Thirty-four hyper-casual titles I built and tested with Homa between
 2021 and 2023 have pages under `content/projects/`, generated from a private
 Homa Lab export that is **not** in this repo and should not be.
 

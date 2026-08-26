@@ -29,6 +29,11 @@ const TIMELINE = [
     body: 'Twenty-plus Flutter apps shipped: Arabic party games and puzzles, German and Austrian exam prep, translation and bureaucracy tools. Built for people the App Store mostly forgets.',
   },
   {
+    period: '2021 – 2023',
+    title: 'Testing at volume',
+    body: 'Thirty-four hyper-casual prototypes, built and put in front of paying traffic through Homa. Most were killed by the numbers inside two weeks — which was the point. The fastest education available in what makes someone tap once and then tap again.',
+  },
+  {
     period: 'Earlier',
     title: 'Game developer, in-house',
     body: 'Worked as a game developer for several companies. Unity, C#, and shipping to a schedule that somebody else set.',
