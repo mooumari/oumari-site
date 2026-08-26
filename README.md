@@ -90,15 +90,6 @@ ffmpeg -ss 3 -i clip.mp4 -frames:v 1 -q:v 3 public/shots/<slug>/clip-poster.jpg
 | Archive table, delisted apps | `src/lib/archive.ts` |
 | Colours, type, prose styles | `src/app/globals.css` |
 
-## Design notes
-
-Light is the default theme; dark is opt-in and stored in `localStorage`. Colours are
-CSS custom properties on `:root` and `:root[data-theme="dark"]` — never define a colour
-only inside the dark block.
-
-There is exactly one animation with personality (the hero `whoami`). Keep it that way.
-Everything respects `prefers-reduced-motion`.
-
 ## The Homa / Google Play set
 
 Thirty-four hyper-casual titles I built and tested with Homa between 2021 and
@@ -184,5 +175,10 @@ current design is built out of that artwork.
   labels. It is the one claim on the page that cannot be faked.
 
 One accent colour carries links, status and every emphasis; the artwork supplies
-everything else. Light is the default and `data-theme="dark"` inverts it, set
-before first paint by `src/components/theme-script.tsx`.
+everything else. Colours are CSS custom properties on `:root` and
+`:root[data-theme="dark"]` — never define a colour only inside the dark block.
+Light is the default, dark is opt-in and stored in `localStorage`, and
+`src/components/theme-script.tsx` applies the choice before first paint.
+
+Motion is rationed: the wall is the one animated thing on the site, and
+everything respects `prefers-reduced-motion`.
