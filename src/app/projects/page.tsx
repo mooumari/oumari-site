@@ -26,6 +26,18 @@ export default async function ProjectsPage() {
         eyebrow={`${projects.length} projects · ${archive.length} more in the archive`}
         title="Everything I have built, with the artwork it shipped with."
         lede="Most of the source is private. The write-ups are the substance, not the repo link."
+        aside={
+          <p className="max-w-xl text-fine text-muted">
+            This is everything, shipped or not. The ones you can download today are on{' '}
+            <Link
+              href="/apps"
+              className="text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
+              /apps
+            </Link>
+            , counted straight from the App Store.
+          </p>
+        }
       />
 
       <ProjectGroups projects={projects} />

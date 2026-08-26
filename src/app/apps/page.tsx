@@ -4,7 +4,6 @@ import { AppGrid } from '@/components/app-grid'
 import { PageHeader, SectionHead } from '@/components/ui'
 import { JsonLd } from '@/components/json-ld'
 import store from '@/data/appstore.json'
-import { hyperCasualEra } from '@/lib/archive'
 import { getProjects } from '@/lib/projects'
 import { appListSchema } from '@/lib/schema'
 
@@ -12,6 +11,23 @@ export const metadata: Metadata = {
   title: 'Apps',
   description: `${store.live} apps live on the App Store, built in Unity, Flutter and React Native — Arabic party games, German and Austrian exam prep, and productivity tools.`,
   alternates: { canonical: '/apps' },
+}
+
+/** This page is one slice of the work. Say which slice, and where the rest is. */
+function CrossLink() {
+  return (
+    <p className="max-w-xl text-fine text-muted">
+      This page is only what Apple currently lists. The full body of work — games,
+      engines, tools, and the things that never went to a store —{' '}
+      <Link
+        href="/projects"
+        className="text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+      >
+        is on /projects
+      </Link>
+      .
+    </p>
+  )
 }
 
 export default async function AppsPage() {
@@ -35,6 +51,7 @@ export default async function AppsPage() {
         eyebrow={`${store.live} live · synced ${store.syncedAt}`}
         title="Every app of mine you can download right now."
         lede={`Pulled from the App Store's own public listings, so the count is checkable rather than claimed. Mostly Arabic-first games and German-language exam prep, with a few tools.`}
+        aside={<CrossLink />}
       />
 
       <section>
@@ -87,31 +104,6 @@ export default async function AppsPage() {
         <AppGrid apps={rest} />
       </section>
 
-      <section className="mt-14">
-        <SectionHead label="Delisted" aside={hyperCasualEra.years} />
-        <div className="border border-rule bg-raised p-5">
-          <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
-            {hyperCasualEra.count} Unity hyper-casual titles shipped between{' '}
-            {hyperCasualEra.years} and have since been taken down. Listed here for the
-            record, not as a claim. Two were later taken back into testing and have pages.
-          </p>
-          <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-micro text-faint">
-            {hyperCasualEra.titles.map((title) =>
-              title.slug ? (
-                <Link
-                  key={title.name}
-                  href={`/projects/${title.slug}`}
-                  className="text-muted underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent"
-                >
-                  {title.name}
-                </Link>
-              ) : (
-                <span key={title.name}>{title.name}</span>
-              )
-            )}
-          </p>
-        </div>
-      </section>
     </div>
   )
 }
