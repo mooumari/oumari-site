@@ -299,6 +299,13 @@ body {
   flex: 0 0 auto;
 }
 
+/* An era strip inside a reading column. It ends where the column ends, so the
+   cut is faded rather than sheared. */
+.rail-strip {
+  mask-image: linear-gradient(to right, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+}
+
 /* A rail on a phone, where swiping is the natural gesture; a full row of the
    column on a desktop, where it is not. Both gutters end up equal either way. */
 .rail-contained {
