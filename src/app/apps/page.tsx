@@ -32,9 +32,7 @@ export default async function AppsPage() {
     <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
       <JsonLd data={appListSchema()} />
       <header className="mb-10">
-        <h1 className="text-xl">
-          <span className="text-accent">❯</span> ls --store
-        </h1>
+        <h1 className="display text-3xl sm:text-4xl">On the App Store</h1>
         <p className="mt-3 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
           {store.live} apps currently live on the App Store, pulled from the store&rsquo;s
           own public listings on {store.syncedAt} — every tile below links to a real

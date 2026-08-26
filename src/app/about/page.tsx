@@ -49,9 +49,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
       <header>
-        <h1 className="text-xl">
-          <span className="text-accent">❯</span> cat about.md
-        </h1>
+        <h1 className="display text-3xl sm:text-4xl">About</h1>
       </header>
 
       <div className="prose-terminal mt-8">

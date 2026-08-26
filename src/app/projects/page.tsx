@@ -18,9 +18,7 @@ export default async function ProjectsPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
       <header className="mb-8">
-        <h1 className="text-xl">
-          <span className="text-accent">❯</span> ls projects
-        </h1>
+        <h1 className="display text-3xl sm:text-4xl">Projects</h1>
         <p className="mt-3 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
           {projects.length} written up in full below. Most of the source is private —
           the write-ups are the substance, not the repo link.

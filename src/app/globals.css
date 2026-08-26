@@ -1,16 +1,27 @@
 @import "tailwindcss";
 
-/* ── Paper terminal ───────────────────────────────────────────────────────
-   Light is the ground state: warm paper, near-black ink, hairline rules.
-   Dark is the phosphor inversion. One accent hue carries status and links.
+/* ── Two moods, one structure ─────────────────────────────────────────────
+   Every colour on the site is a variable, so a mood is a token swap rather
+   than a rewrite. `data-mood` picks the palette, `data-theme` picks light or
+   dark within it. Both are set on <html> before first paint.
+
+   CABINET is the argument: the page is a quiet display case and the only
+   saturated colour on screen belongs to the work itself. Each tile carries
+   `--th`/`--ts` sampled from its own icon; the theme decides the lightness so
+   a colour lifted off a neon game icon stays legible on paper.
+
+   GREEN keeps the phosphor accent from the first pass without the terminal
+   costume — no scanlines, no hairline boxes, no mono body text.
    ------------------------------------------------------------------------ */
 
 @theme {
-  --font-mono: var(--font-mono-stack);
+  --font-display: var(--font-display-stack);
   --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
 
   --color-paper: var(--paper);
   --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -18,13 +29,55 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-warn: var(--warn);
+  --color-tint: var(--tint);
 
   --text-micro: 0.6875rem;
 }
 
+/* ── Cabinet ─────────────────────────────────────────────────────────────
+   Cool neutral grey with a blue cast, the colour of the hardware this work
+   runs on. Chrome is deliberately near-monochrome; hue is reserved for art. */
+
 :root {
+  --paper: #dcdee3;
+  --raised: #f4f5f7;
+  --sunken: #c8ccd4;
+  --ink: #101216;
+  --muted: #565e6c;
+  --faint: #858d9b;
+  --rule: #c2c6ce;
+  --accent: #1d3fbe;
+  --accent-soft: #d5daf0;
+  --warn: #9a5b12;
+
+  --tint-l: 38%;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #15171c;
+  --raised: #1d2027;
+  --sunken: #0e1013;
+  --ink: #e4e7ec;
+  --muted: #98a1ae;
+  --faint: #69727f;
+  --rule: #2b2f39;
+  --accent: #8fa8ff;
+  --accent-soft: #1c2340;
+  --warn: #d9a441;
+
+  --tint-l: 66%;
+  color-scheme: dark;
+}
+
+/* ── Green ───────────────────────────────────────────────────────────────
+   Declared after Cabinet so the mood selector wins on source order alone;
+   both sides stay at one-class specificity and nothing needs !important. */
+
+:root[data-mood="green"] {
   --paper: #f7f6f2;
   --raised: #fffefb;
+  --sunken: #eae8e0;
   --ink: #14150f;
   --muted: #55564d;
   --faint: #8b8c82;
@@ -32,13 +85,13 @@
   --accent: #0f8a4f;
   --accent-soft: #e2f2e7;
   --warn: #a8631a;
-
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+:root[data-mood="green"][data-theme="dark"] {
   --paper: #0b0d0b;
   --raised: #12150f;
+  --sunken: #070806;
   --ink: #dfe6d8;
   --muted: #8e9a86;
   --faint: #5d685a;
@@ -46,9 +99,23 @@
   --accent: #35e08a;
   --accent-soft: #102117;
   --warn: #d9a441;
-
   color-scheme: dark;
 }
+
+/* A project's own colour, resolved per theme. The fallback hue matches the
+   Cabinet accent, so a project with no icon to sample degrades to the
+   interface colour instead of to grey. */
+:root {
+  --tint: hsl(var(--th, 227) calc(var(--ts, 72) * 1%) var(--tint-l, 38%));
+}
+
+/* Under Green the accent is the point, so tiles share it rather than each
+   carrying its own — the two moods differ in idea, not only in hex. */
+:root[data-mood="green"] {
+  --tint: var(--accent);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
 
 * {
   border-color: var(--rule);
@@ -56,37 +123,15 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--paper);
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-mono-stack);
-  font-feature-settings: "ss01", "cv05";
+  font-family: var(--font-sans-stack);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-/* Faint scanline wash — present but never legible as texture. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgb(0 0 0 / 0.014) 0 1px,
-    transparent 1px 3px
-  );
-}
-
-:root[data-theme="dark"] body::before {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgb(53 224 138 / 0.022) 0 1px,
-    transparent 1px 3px
-  );
 }
 
 ::selection {
@@ -96,15 +141,39 @@ body::before {
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* ── Prose: sans for long-form reading, mono for everything structural ──── */
+/* ── Type ───────────────────────────────────────────────────────────────── */
+
+.display {
+  font-family: var(--font-display-stack);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+/* Labels, counts and years. Small, wide-tracked, never used for reading. */
+.label {
+  font-family: var(--font-mono-stack);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tnum {
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Prose ──────────────────────────────────────────────────────────────── */
 
 .prose-terminal {
   font-family: var(--font-sans-stack);
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -113,31 +182,20 @@ body::before {
 }
 
 .prose-terminal h2 {
-  font-family: var(--font-mono-stack);
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  margin-top: 2.75em;
-  padding-top: 1.15em;
-  border-top: 1px solid var(--rule);
+  margin-top: 2.25em;
 }
 
 .prose-terminal h3 {
-  font-family: var(--font-mono-stack);
-  font-size: 0.875rem;
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  font-size: 1.125rem;
   color: var(--ink);
-  margin-top: 2em;
-}
-
-.prose-terminal h2::before {
-  content: "## ";
-  color: var(--accent);
-}
-
-.prose-terminal h3::before {
-  content: "### ";
-  color: var(--faint);
+  margin-top: 1.75em;
 }
 
 .prose-terminal strong {
@@ -158,13 +216,14 @@ body::before {
   background: var(--accent-soft);
   color: var(--ink);
   padding: 0.1em 0.35em;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .prose-terminal pre {
   font-family: var(--font-mono-stack);
   background: var(--raised);
   border: 1px solid var(--rule);
+  border-radius: 6px;
   padding: 1rem 1.15rem;
   overflow-x: auto;
   font-size: 0.8125rem;
@@ -193,10 +252,14 @@ body::before {
 }
 
 .prose-terminal ul > li::before {
-  content: "─";
+  content: "";
   position: absolute;
-  left: -1.35rem;
-  color: var(--accent);
+  left: -1.1rem;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tint);
 }
 
 .prose-terminal ol > li {
@@ -204,16 +267,14 @@ body::before {
 }
 
 .prose-terminal blockquote {
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--tint);
   padding-left: 1rem;
   color: var(--muted);
-  font-style: normal;
 }
 
 .prose-terminal table {
   width: 100%;
-  font-family: var(--font-mono-stack);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   border-collapse: collapse;
 }
 
@@ -234,24 +295,34 @@ body::before {
   vertical-align: top;
 }
 
-/* ── Motion ─────────────────────────────────────────────────────────────── */
+/* ── Shelves ────────────────────────────────────────────────────────────── */
 
-@keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+.rail {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
 @keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
-.animate-blink {
-  animation: blink 1.05s steps(1) infinite;
-}
-
 .animate-rise {
-  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Status } from '@/lib/project-types'
 
-/** Terminal-style section heading: `## label` with a rule running to the edge. */
+/** Section heading with a rule running to the edge. */
 export function SectionHead({
   label,
   aside,
@@ -12,11 +12,8 @@ export function SectionHead({
 }) {
   return (
     <div className="mb-6 flex items-baseline gap-4 border-b border-rule pb-2.5">
-      <h2 className="text-micro font-medium tracking-[0.16em] uppercase">
-        <span className="text-accent">## </span>
-        {label}
-      </h2>
-      {aside ? <span className="ml-auto text-micro text-faint">{aside}</span> : null}
+      <h2 className="display text-xl">{label}</h2>
+      {aside ? <span className="ml-auto text-sm text-faint">{aside}</span> : null}
     </div>
   )
 }
@@ -40,13 +37,13 @@ export function StatusDot({ status, label = true }: { status: Status; label?: bo
 
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="border border-rule px-1.5 py-0.5 text-micro text-muted">
+    <span className="rounded-full border border-rule px-2 py-0.5 text-micro text-muted">
       {children}
     </span>
   )
 }
 
-/** `cmd → destination` link, the site's standard call to action. */
+/** The site's standard call to action. */
 export function CommandLink({
   href,
   children,
@@ -57,12 +54,11 @@ export function CommandLink({
   external?: boolean
 }) {
   const className =
-    'group inline-flex items-center gap-1.5 border border-rule bg-raised px-3 py-1.5 text-[0.8125rem] transition-colors hover:border-accent hover:text-accent'
+    'group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-ink ring-1 ring-rule transition-colors hover:ring-ink'
   const inner = (
     <>
-      <span className="text-accent">❯</span>
       {children}
-      <span className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
+      <span aria-hidden className="text-faint transition-transform group-hover:translate-x-0.5">
         →
       </span>
     </>

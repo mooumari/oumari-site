@@ -66,9 +66,9 @@ export default async function ProjectPage({ params }: Params) {
       />
       <Link
         href="/projects"
-        className="text-micro text-faint transition-colors hover:text-accent"
+        className="text-sm text-faint transition-colors hover:text-accent"
       >
-        ❮ cd ../projects
+        ← All projects
       </Link>
 
       <header className="mt-6 border-b border-rule pb-8">
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Params) {
             />
           )}
           <div className="min-w-0">
-            <h1 className="text-2xl leading-tight sm:text-3xl">{project.title}</h1>
+            <h1 className="display text-3xl leading-tight sm:text-4xl">{project.title}</h1>
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
               {project.tagline}
             </p>
@@ -101,9 +101,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
         {project.role && (
-          <p className="mt-5 text-micro text-faint">
-            <span className="text-accent">❯</span> role · {project.role}
-          </p>
+          <p className="mt-5 text-micro text-faint">Role · {project.role}</p>
         )}
 
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -120,9 +118,8 @@ export default async function ProjectPage({ params }: Params) {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 border border-rule bg-raised px-3 py-1.5 text-[0.8125rem] transition-colors hover:border-accent hover:text-accent"
+                className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ring-1 ring-rule transition-colors hover:ring-ink"
               >
-                <span className="text-accent">❯</span>
                 {link.label}
                 <span className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
                   ↗

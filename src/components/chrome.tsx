@@ -4,28 +4,17 @@ import { ThemeToggle } from './theme-toggle'
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-sm">
-      {/*
-        The full handle plus four nav items does not fit one line on a small
-        phone, so the row wraps below sm rather than pushing the theme toggle
-        off-screen. Fixed height only returns once there is room for it.
-      */}
-      <div className="mx-auto flex min-h-12 max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-5 py-1.5 sm:h-12 sm:flex-nowrap sm:gap-6 sm:px-8 sm:py-0">
-        <Link
-          href="/"
-          className="group flex items-center gap-1.5 text-[0.8125rem] font-medium tracking-tight"
-        >
-          <span className="text-accent">❯</span>
-          <span className="transition-colors group-hover:text-accent">{site.handle}</span>
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur">
+      {/* Wraps below sm: the full name plus four nav items does not fit one
+          line on a small phone, and the toggle must never leave the screen. */}
+      <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-5 py-2 sm:h-14 sm:flex-nowrap sm:gap-7 sm:px-8 sm:py-0">
+        <Link href="/" className="display text-base transition-colors hover:text-accent">
+          {site.name}
         </Link>
 
-        <nav className="flex items-center gap-3.5 text-[0.8125rem] text-muted sm:gap-5">
+        <nav className="flex items-center gap-4 text-sm text-muted sm:gap-6">
           {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="transition-colors hover:text-accent"
-            >
+            <Link key={item.href} href={item.href} className="transition-colors hover:text-accent">
               {item.label}
             </Link>
           ))}
@@ -41,10 +30,22 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-rule">
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-y-4">
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem]">
+    <footer className="mt-8 border-t border-rule">
+      {/* Bottom padding clears the floating compare bar. */}
+      <div className="mx-auto max-w-6xl px-5 py-12 pb-24 sm:px-8">
+        <p className="display max-w-lg text-3xl sm:text-4xl">
+          Got something that needs building?
+        </p>
+        <a
+          href={`mailto:${site.email}`}
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+        >
+          {site.email}
+          <span aria-hidden>→</span>
+        </a>
+
+        <div className="mt-12 flex flex-wrap items-baseline justify-between gap-y-4 border-t border-rule pt-6">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {site.socials.map((s) => (
               <a
                 key={s.label}
@@ -53,14 +54,11 @@ export function Footer() {
                 rel="noreferrer"
                 className="text-muted transition-colors hover:text-accent"
               >
-                {s.label.toLowerCase()}{' '}
-                <span className="text-faint">{s.handle}</span>
+                {s.label} <span className="text-faint">{s.handle}</span>
               </a>
             ))}
           </div>
-          <p className="text-micro tracking-[0.1em] uppercase text-faint">
-            {site.location} · built with next.js
-          </p>
+          <p className="label text-faint">{site.location}</p>
         </div>
       </div>
     </footer>

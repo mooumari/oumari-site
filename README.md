@@ -33,7 +33,7 @@ gallery:
   - { src: "/shots/name.mp4", alt: "...", poster: "/shots/name.jpg", shape: "hero" }
 ---
 
-Markdown body. `##` headings render as terminal-style section rules.
+Markdown body. `##` headings render as display-face section headings.
 ```
 
 No registry to update — the file is the entry. `content/projects/mirage.mdx` is the
@@ -137,7 +137,7 @@ implying media exists.
 ## Social preview images
 
 Every page generates its own 1200×630 Open Graph card at build time — the same
-paper-terminal look as the site, with the app icon on project pages that have
+look as the site, with the app icon on project pages that have
 an `appStoreId`. There is nothing to maintain: a new project gets a card the
 moment its MDX file exists.
 
@@ -162,3 +162,30 @@ To check a card, run `npm run build && npm start` and open
 
 Push to a Git remote and import on Vercel. No environment variables needed — every
 build is fully static.
+
+## The redesign, and the two open choices
+
+The first pass described the work instead of showing it: the homepage carried no
+imagery at all, while the repo held 57 icons, 27 clips and 189 screenshots. The
+current design is built out of that artwork.
+
+Two things are deliberately still in the tree and must be removed once chosen:
+
+- **Two homepages.** `/` is the shelf (a featured playlist, then category rails,
+  then the icon wall). `/alt` is the wall (a mosaic of clips behind the
+  introduction). `/alt` is `noindex`.
+- **Two palettes.** `data-mood="cabinet"` is the default: near-monochrome chrome
+  with every hue borrowed from the artwork itself. `data-mood="green"` keeps the
+  phosphor accent from the first pass. Both live in `globals.css`.
+
+`src/components/preview-bar.tsx` switches between all four combinations. Deleting
+it, the losing page and the losing mood's token block is the whole cleanup.
+
+### Colours come from the icons
+
+`scripts/extract-colors.mjs` samples each project icon and writes the hue and
+saturation it is built around to `src/data/colors.json`. Only hue and saturation
+are stored — lightness is chosen per theme in CSS, because a colour lifted off a
+neon game icon is unreadable on a light ground and the same colour darkened for
+light is invisible on a dark one. Re-run it after adding artwork; a project with
+no icon falls back to the interface colour rather than to grey.

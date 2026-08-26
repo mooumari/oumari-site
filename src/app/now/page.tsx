@@ -40,9 +40,7 @@ export default async function NowPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
       <header>
-        <h1 className="text-xl">
-          <span className="text-accent">❯</span> cat now.md
-        </h1>
+        <h1 className="display text-3xl sm:text-4xl">Now</h1>
         <p className="mt-3 text-micro text-faint">last updated {UPDATED}</p>
       </header>
 

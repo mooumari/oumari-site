@@ -35,7 +35,7 @@ export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
     <>
       <div className="space-y-2.5 border border-rule bg-raised p-4">
         <FilterRow
-          prompt="filter --kind"
+          prompt="Kind"
           active={kind}
           onSelect={setKind}
           options={[
@@ -48,7 +48,7 @@ export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
           ]}
         />
         <FilterRow
-          prompt="filter --status"
+          prompt="Status"
           active={status}
           onSelect={setStatus}
           options={[
@@ -73,8 +73,8 @@ export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
           ))}
         </div>
       ) : (
-        <p className="mt-6 border border-rule bg-raised p-6 text-[0.8125rem] text-muted">
-          <span className="text-accent">❯</span> no matches. Try widening the filter.
+        <p className="mt-6 rounded-lg border border-rule bg-raised p-6 text-sm text-muted">
+          Nothing matches those filters. Try widening one.
         </p>
       )}
     </>
@@ -94,9 +94,7 @@ function FilterRow<T extends string>({
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-2">
-      <span className="text-micro text-faint">
-        <span className="text-accent">❯</span> {prompt}
-      </span>
+      <span className="label text-faint">{prompt}</span>
       {options.map((option) => {
         const isActive = option.id === active
         return (

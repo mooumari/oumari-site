@@ -1,21 +1,33 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import { Footer, Header } from '@/components/chrome'
 import { JsonLd } from '@/components/json-ld'
+import { PreviewBar } from '@/components/preview-bar'
 import { ThemeScript } from '@/components/theme-script'
 import { personSchema, websiteSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
 import './globals.css'
 
-const mono = JetBrains_Mono({
+/* Display: a grotesque with actual quirks in it — the g, the a, the tightness
+   at weight — so headings read as drawn rather than as set. Used big or not
+   at all. */
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-mono-stack',
+  variable: '--font-display-stack',
   display: 'swap',
 })
 
-const sans = Inter({
+const sans = Inter_Tight({
   subsets: ['latin'],
   variable: '--font-sans-stack',
+  display: 'swap',
+})
+
+/* Kept from the first pass: it still sets the labels and counts, and it is
+   the face the social preview cards are drawn in. */
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono-stack',
   display: 'swap',
 })
 
@@ -47,7 +59,7 @@ export default function RootLayout({
         <JsonLd data={personSchema()} />
         <JsonLd data={websiteSchema()} />
       </head>
-      <body className={`${mono.variable} ${sans.variable} antialiased`}>
+      <body className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:border focus:border-accent focus:bg-raised focus:px-3 focus:py-1.5 focus:text-[0.8125rem]"
@@ -57,6 +69,7 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <PreviewBar />
       </body>
     </html>
   )
