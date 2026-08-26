@@ -1,19 +1,14 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import {
-  KINDS,
-  STATUSES,
-  type Kind,
-  type ProjectCardData,
-  type Status,
-} from '@/lib/project-types'
+import { KINDS, STATUSES, type Kind, type Status } from '@/lib/project-types'
+import type { Tile } from '@/lib/showcase'
 import { ProjectCard } from './project-card'
 
 type KindFilter = Kind | 'all'
 type StatusFilter = Status | 'all'
 
-export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
+export function ProjectFilters({ projects }: { projects: Tile[] }) {
   const [kind, setKind] = useState<KindFilter>('all')
   const [status, setStatus] = useState<StatusFilter>('all')
 
@@ -33,7 +28,7 @@ export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
 
   return (
     <>
-      <div className="space-y-2.5 border border-rule bg-raised p-4">
+      <div className="space-y-2.5 rounded-lg border border-rule bg-raised p-4">
         <FilterRow
           prompt="Kind"
           active={kind}
@@ -67,9 +62,9 @@ export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
       </p>
 
       {visible.length > 0 ? (
-        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
+        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          {visible.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       ) : (

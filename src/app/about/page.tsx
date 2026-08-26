@@ -85,7 +85,7 @@ export default function AboutPage() {
       </div>
 
       <section className="mt-16">
-        <SectionHead label="timeline" />
+        <SectionHead label="Timeline" />
         <ol className="space-y-0">
           {TIMELINE.map((entry) => (
             <li
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14">
-        <SectionHead label="stack" />
+        <SectionHead label="Stack" />
         <dl className="space-y-0">
           {SKILLS.map((skill) => (
             <div
@@ -126,7 +126,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14">
-        <SectionHead label="contact" />
+        <SectionHead label="Contact" />
         <div className="grid gap-2 sm:grid-cols-3">
           {site.socials.map((social) => (
             <a

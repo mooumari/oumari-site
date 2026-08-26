@@ -1,16 +1,20 @@
 import { Lede } from '@/components/lede'
+import { Mosaic } from '@/components/mosaic'
 import { ShowcaseSections } from '@/components/showcase-sections'
-import { Stage } from '@/components/stage'
-import { getStage } from '@/lib/showcase'
+import { getTiles } from '@/lib/showcase'
 
 export default async function Home() {
-  const stage = await getStage()
+  const tiles = await getTiles()
+  // Clips first, so the densest motion lands in the columns nearest the middle.
+  const ordered = [...tiles].sort(
+    (a, b) => Number(b.media.kind === 'video') - Number(a.media.kind === 'video')
+  )
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 sm:pt-12">
-        <Stage tiles={stage} lede={<Lede compact />} />
-      </div>
+      <Mosaic tiles={ordered}>
+        <Lede />
+      </Mosaic>
       <ShowcaseSections />
     </>
   )

@@ -4,7 +4,7 @@ import { ThemeToggle } from './theme-toggle'
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       {/* Wraps below sm: the full name plus four nav items does not fit one
           line on a small phone, and the toggle must never leave the screen. */}
       <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-5 py-2 sm:h-14 sm:flex-nowrap sm:gap-7 sm:px-8 sm:py-0">
@@ -31,14 +31,13 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="mt-8 border-t border-rule">
-      {/* Bottom padding clears the floating compare bar. */}
-      <div className="mx-auto max-w-6xl px-5 py-12 pb-24 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <p className="display max-w-lg text-3xl sm:text-4xl">
           Got something that needs building?
         </p>
         <a
           href={`mailto:${site.email}`}
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
         >
           {site.email}
           <span aria-hidden>→</span>

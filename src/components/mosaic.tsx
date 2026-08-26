@@ -23,17 +23,21 @@ export function Mosaic({
 }) {
   const reduced = useReducedMotion()
 
+  // Only real artwork belongs on the wall. A project with nothing to show
+  // renders as a type-set placeholder, which in a mosaic reads as a hole.
+  const shown = useMemo(() => tiles.filter((t) => t.media.kind !== 'mark'), [tiles])
+
   // Split into columns up front so the brick offset is stable across renders.
   const columns = useMemo(() => {
     const count = 8
     const cols: TileData[][] = Array.from({ length: count }, () => [])
-    tiles.forEach((tile, i) => cols[i % count].push(tile))
+    shown.forEach((tile, i) => cols[i % count].push(tile))
     return cols
-  }, [tiles])
+  }, [shown])
 
   const playable = useMemo(
-    () => tiles.filter((t) => t.media.kind === 'video').map((t) => t.slug),
-    [tiles]
+    () => shown.filter((t) => t.media.kind === 'video').map((t) => t.slug),
+    [shown]
   )
 
   const [offset, setOffset] = useState(0)
@@ -53,10 +57,22 @@ export function Mosaic({
   }, [offset, playable])
 
   return (
-    <section className="relative isolate -mt-14 min-h-[100svh] overflow-hidden bg-sunken pt-14">
+    <section className="relative isolate min-h-[calc(100svh-3.5rem)] overflow-hidden bg-sunken">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 flex justify-center gap-2 p-2"
+        className="pointer-events-none absolute inset-x-0 -top-24 bottom-0 flex justify-center gap-2 px-2"
+        // The columns are offset from each other to break the grid, which
+        // would otherwise leave a stepped gap along each edge. Starting them
+        // above the frame hides that, and the mask dissolves the other three
+        // sides so the wall reads as continuing rather than as cropped.
+        style={{
+          maskImage:
+            'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, #000 78%, transparent)',
+          maskComposite: 'intersect',
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, #000 78%, transparent)',
+          WebkitMaskComposite: 'source-in',
+        }}
       >
         {columns.map((column, c) => (
           <div
@@ -80,7 +96,7 @@ export function Mosaic({
           whatever colour happens to be playing behind it. */}
       <div className="pointer-events-none absolute inset-0 bg-paper/25" />
 
-      <div className="relative z-10 flex min-h-[100svh] items-center justify-center px-5 py-20">
+      <div className="relative z-10 flex min-h-[calc(100svh-3.5rem)] items-center justify-center px-5 py-20">
         <div className="pointer-events-auto w-full max-w-xl rounded-2xl bg-paper p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] ring-1 ring-rule sm:p-10">
           {children}
         </div>

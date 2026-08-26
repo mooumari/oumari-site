@@ -163,29 +163,26 @@ To check a card, run `npm run build && npm start` and open
 Push to a Git remote and import on Vercel. No environment variables needed — every
 build is fully static.
 
-## The redesign, and the two open choices
+## The design
 
 The first pass described the work instead of showing it: the homepage carried no
 imagery at all, while the repo held 57 icons, 27 clips and 189 screenshots. The
 current design is built out of that artwork.
 
-Two things are deliberately still in the tree and must be removed once chosen:
+- **The homepage is a wall.** A mosaic of every piece of work that has artwork,
+  with the introduction sitting on top of it. Six clips play at a time and which
+  six keeps rotating, so the page stays in motion without downloading thirty
+  videos — `src/components/mosaic.tsx` owns that rotation, and under
+  `prefers-reduced-motion` no `<video>` mounts at all.
+- **Tiles are always 4:5**, the shape the gameplay clips were exported at.
+  Everything else is cover-cropped to match. `pickMedia` in `src/lib/showcase.ts`
+  chooses each project's best source in the order a 4:5 crop survives it: clip,
+  then phone screenshot, then store banner.
+- **A project with no artwork is set in type** rather than left blank, and it is
+  excluded from the wall, where a placeholder would read as a hole.
+- **The icon wall at the foot of the homepage** is the signature: 57 icons, no
+  labels. It is the one claim on the page that cannot be faked.
 
-- **Two homepages.** `/` is the shelf (a featured playlist, then category rails,
-  then the icon wall). `/alt` is the wall (a mosaic of clips behind the
-  introduction). `/alt` is `noindex`.
-- **Two palettes.** `data-mood="cabinet"` is the default: near-monochrome chrome
-  with every hue borrowed from the artwork itself. `data-mood="green"` keeps the
-  phosphor accent from the first pass. Both live in `globals.css`.
-
-`src/components/preview-bar.tsx` switches between all four combinations. Deleting
-it, the losing page and the losing mood's token block is the whole cleanup.
-
-### Colours come from the icons
-
-`scripts/extract-colors.mjs` samples each project icon and writes the hue and
-saturation it is built around to `src/data/colors.json`. Only hue and saturation
-are stored — lightness is chosen per theme in CSS, because a colour lifted off a
-neon game icon is unreadable on a light ground and the same colour darkened for
-light is invisible on a dark one. Re-run it after adding artwork; a project with
-no icon falls back to the interface colour rather than to grey.
+One accent colour carries links, status and every emphasis; the artwork supplies
+everything else. Light is the default and `data-theme="dark"` inverts it, set
+before first paint by `src/components/theme-script.tsx`.

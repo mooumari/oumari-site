@@ -1,17 +1,10 @@
 @import "tailwindcss";
 
-/* ── Two moods, one structure ─────────────────────────────────────────────
-   Every colour on the site is a variable, so a mood is a token swap rather
-   than a rewrite. `data-mood` picks the palette, `data-theme` picks light or
-   dark within it. Both are set on <html> before first paint.
-
-   CABINET is the argument: the page is a quiet display case and the only
-   saturated colour on screen belongs to the work itself. Each tile carries
-   `--th`/`--ts` sampled from its own icon; the theme decides the lightness so
-   a colour lifted off a neon game icon stays legible on paper.
-
-   GREEN keeps the phosphor accent from the first pass without the terminal
-   costume — no scanlines, no hairline boxes, no mono body text.
+/* ── Tokens ───────────────────────────────────────────────────────────────
+   Light is the ground state and dark is the inversion; `data-theme` is set on
+   <html> before first paint. One accent hue carries links, status and every
+   emphasis on the page — the artwork supplies all the other colour, which is
+   why the chrome stays this quiet.
    ------------------------------------------------------------------------ */
 
 @theme {
@@ -29,52 +22,11 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-warn: var(--warn);
-  --color-tint: var(--tint);
 
   --text-micro: 0.6875rem;
 }
 
-/* ── Cabinet ─────────────────────────────────────────────────────────────
-   Cool neutral grey with a blue cast, the colour of the hardware this work
-   runs on. Chrome is deliberately near-monochrome; hue is reserved for art. */
-
 :root {
-  --paper: #dcdee3;
-  --raised: #f4f5f7;
-  --sunken: #c8ccd4;
-  --ink: #101216;
-  --muted: #565e6c;
-  --faint: #858d9b;
-  --rule: #c2c6ce;
-  --accent: #1d3fbe;
-  --accent-soft: #d5daf0;
-  --warn: #9a5b12;
-
-  --tint-l: 38%;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --paper: #15171c;
-  --raised: #1d2027;
-  --sunken: #0e1013;
-  --ink: #e4e7ec;
-  --muted: #98a1ae;
-  --faint: #69727f;
-  --rule: #2b2f39;
-  --accent: #8fa8ff;
-  --accent-soft: #1c2340;
-  --warn: #d9a441;
-
-  --tint-l: 66%;
-  color-scheme: dark;
-}
-
-/* ── Green ───────────────────────────────────────────────────────────────
-   Declared after Cabinet so the mood selector wins on source order alone;
-   both sides stay at one-class specificity and nothing needs !important. */
-
-:root[data-mood="green"] {
   --paper: #f7f6f2;
   --raised: #fffefb;
   --sunken: #eae8e0;
@@ -85,10 +37,11 @@
   --accent: #0f8a4f;
   --accent-soft: #e2f2e7;
   --warn: #a8631a;
+
   color-scheme: light;
 }
 
-:root[data-mood="green"][data-theme="dark"] {
+:root[data-theme="dark"] {
   --paper: #0b0d0b;
   --raised: #12150f;
   --sunken: #070806;
@@ -99,20 +52,8 @@
   --accent: #35e08a;
   --accent-soft: #102117;
   --warn: #d9a441;
+
   color-scheme: dark;
-}
-
-/* A project's own colour, resolved per theme. The fallback hue matches the
-   Cabinet accent, so a project with no icon to sample degrades to the
-   interface colour instead of to grey. */
-:root {
-  --tint: hsl(var(--th, 227) calc(var(--ts, 72) * 1%) var(--tint-l, 38%));
-}
-
-/* Under Green the accent is the point, so tiles share it rather than each
-   carrying its own — the two moods differ in idea, not only in hex. */
-:root[data-mood="green"] {
-  --tint: var(--accent);
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
@@ -259,7 +200,7 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--tint);
+  background: var(--accent);
 }
 
 .prose-terminal ol > li {
@@ -267,7 +208,7 @@ body {
 }
 
 .prose-terminal blockquote {
-  border-left: 3px solid var(--tint);
+  border-left: 3px solid var(--accent);
   padding-left: 1rem;
   color: var(--muted);
 }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import { Footer, Header } from '@/components/chrome'
 import { JsonLd } from '@/components/json-ld'
-import { PreviewBar } from '@/components/preview-bar'
 import { ThemeScript } from '@/components/theme-script'
 import { personSchema, websiteSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
@@ -69,7 +68,6 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <PreviewBar />
       </body>
     </html>
   )

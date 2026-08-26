@@ -42,7 +42,7 @@ export default async function AppsPage() {
       </header>
 
       <section>
-        <SectionHead label="written up" aside={`${featured.length} of ${store.live}`} />
+        <SectionHead label="Written up" aside={`${featured.length} of ${store.live}`} />
         <p className="mb-4 text-[0.8125rem] text-muted">
           These have a full project page with the reasoning behind them.
         </p>
@@ -82,7 +82,7 @@ export default async function AppsPage() {
 
       <section className="mt-14">
         <SectionHead
-          label="also on the store"
+          label="Also on the store"
           aside={Object.entries(byGenre)
             .sort((a, b) => b[1] - a[1])
             .map(([genre, n]) => `${genre.toLowerCase()} ${n}`)
@@ -92,7 +92,7 @@ export default async function AppsPage() {
       </section>
 
       <section className="mt-14">
-        <SectionHead label="delisted" aside={hyperCasualEra.years} />
+        <SectionHead label="Delisted" aside={hyperCasualEra.years} />
         <div className="border border-rule bg-raised p-5">
           <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
             {hyperCasualEra.count} Unity hyper-casual titles shipped between{' '}

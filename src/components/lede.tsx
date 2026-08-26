@@ -18,14 +18,14 @@ export function Lede({ compact = false }: { compact?: boolean }) {
         I make games and apps, and the engines underneath them.
       </h1>
       <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted sm:text-base">
-        {store.live} apps are live on the App Store. Thirty-four games went out on Google
-        Play during one long run of prototypes. Everything I have shipped is on this page,
-        with the footage it shipped with.
+        {store.live} apps are live on the App Store. 34 games went out on Google Play
+        during one long run of prototypes. Everything I have shipped is on this page, with
+        the footage it shipped with.
       </p>
       <div className="mt-6 flex flex-wrap gap-2.5">
         <Link
           href="/projects"
-          className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+          className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
         >
           See the work
         </Link>

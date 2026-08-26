@@ -52,7 +52,7 @@ export default async function NowPage() {
       </div>
 
       <section className="mt-12">
-        <SectionHead label="active" />
+        <SectionHead label="Active" />
         <ul className="space-y-2">
           {FOCUS.map((item) => {
             const project = projects.find((p) => p.slug === item.slug)
@@ -81,7 +81,7 @@ export default async function NowPage() {
       </section>
 
       <section className="mt-12">
-        <SectionHead label="open to" />
+        <SectionHead label="Open to" />
         <div className="border border-rule bg-raised p-5 text-[0.8125rem] leading-relaxed text-muted">
           <p>
             Contract and full-time work in game development, Flutter, or Rust systems

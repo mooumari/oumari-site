@@ -1,60 +1,29 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import type { ProjectCardData } from '@/lib/project-types'
-import { Chip, StatusDot } from './ui'
+import type { Tile as TileData } from '@/lib/showcase'
+import { Tile } from './tile'
+import { StatusDot } from './ui'
 
-export function ProjectCard({
-  project,
-  index,
-}: {
-  project: ProjectCardData
-  index?: number
-}) {
+/**
+ * A project in a list view: the artwork first, then just enough words to say
+ * what it is. The tile carries its own title, so the text below leads with the
+ * sentence rather than repeating the name.
+ */
+export function ProjectCard({ project }: { project: TileData }) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group flex flex-col border border-rule bg-raised p-4 transition-colors hover:border-accent"
-    >
-      {/*
-        The icon lives in the title row, not beside the tagline. Body text then
-        starts at the same x on every card, so a project without a store icon
-        reads as "not on the App Store" rather than as a broken layout.
-      */}
-      <div className="flex items-center gap-2.5">
-        {index !== undefined && (
-          <span className="text-micro text-faint tabular-nums">
-            [{String(index + 1).padStart(2, '0')}]
-          </span>
-        )}
-        {project.icon && (
-          <Image
-            src={project.icon}
-            alt=""
-            width={22}
-            height={22}
-            className="size-[22px] shrink-0 rounded-[5px] border border-rule"
-            unoptimized
-          />
-        )}
-        <h3 className="text-sm font-medium transition-colors group-hover:text-accent">
-          {project.title}
-        </h3>
-        <span className="ml-auto text-micro text-faint tabular-nums">{project.year}</span>
-      </div>
-
-      <p className="mt-2.5 flex-1 text-[0.8125rem] leading-relaxed text-muted">
-        {project.tagline}
-      </p>
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div className="group/card">
+      <Tile tile={project} />
+      <Link href={project.href} className="mt-3 block">
+        <p className="line-clamp-2 text-[0.875rem] leading-relaxed text-muted transition-colors group-hover/card:text-ink">
+          {project.tagline}
+        </p>
+      </Link>
+      <div className="mt-2.5 flex items-center gap-x-3 overflow-hidden">
         <StatusDot status={project.status} />
-        <span className="text-micro text-faint">{project.kind}</span>
-        <span className="ml-auto flex flex-wrap gap-1.5">
-          {project.stack.slice(0, 3).map((s) => (
-            <Chip key={s}>{s}</Chip>
-          ))}
+        <span className="label shrink-0 text-faint">{project.year}</span>
+        <span className="label ml-auto truncate text-faint">
+          {project.stack.slice(0, 2).join(" · ")}
         </span>
       </div>
-    </Link>
+    </div>
   )
 }

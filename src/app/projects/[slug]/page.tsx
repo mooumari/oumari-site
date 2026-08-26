@@ -170,7 +170,7 @@ export default async function ProjectPage({ params }: Params) {
       {shots.length > 0 && (
         <section className="mt-12">
           <SectionHead
-            label="screens"
+            label="Screens"
             aside={`${shots.length} from the ${shotSource} listing${
               shots.length > 3 ? ' · scroll →' : ''
             }`}
@@ -186,7 +186,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {project.gallery && project.gallery.length > 0 && (
         <section className="mt-12">
-          <SectionHead label={shots.length > 0 ? 'more' : 'demo'} />
+          <SectionHead label={shots.length > 0 ? 'More' : 'Demo'} />
           <MediaGrid items={project.gallery} />
         </section>
       )}

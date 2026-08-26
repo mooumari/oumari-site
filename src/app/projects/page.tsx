@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ProjectFilters } from '@/components/project-filters'
 import { SectionHead } from '@/components/ui'
 import { archive, hyperCasualEra } from '@/lib/archive'
-import { getProjectCards } from '@/lib/projects'
+import { getTiles } from '@/lib/showcase'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 }
 
 export default async function ProjectsPage() {
-  const projects = await getProjectCards()
+  const projects = await getTiles()
 
   return (
-    <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
+    <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
       <header className="mb-8">
         <h1 className="display text-3xl sm:text-4xl">Projects</h1>
         <p className="mt-3 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
       <ProjectFilters projects={projects} />
 
       <section className="mt-20">
-        <SectionHead label="archive" aside={`${archive.length} more`} />
+        <SectionHead label="Archive" aside={`${archive.length} more`} />
         <p className="mb-5 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
           Built, working, and not written up. Some shipped, some were experiments that
           answered their question and stopped.
@@ -56,7 +56,7 @@ export default async function ProjectsPage() {
       </section>
 
       <section className="mt-16">
-        <SectionHead label="the hyper-casual era" aside={hyperCasualEra.years} />
+        <SectionHead label="The hyper-casual era" aside={hyperCasualEra.years} />
         <div className="border border-rule bg-raised p-5">
           <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
             Before any of the above, {hyperCasualEra.count} Unity hyper-casual titles

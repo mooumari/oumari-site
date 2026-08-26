@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
 import type { WallIcon } from '@/lib/showcase'
 
 /**
@@ -26,10 +25,7 @@ export function IconWall({ icons }: { icons: WallIcon[] }) {
             <Link
               href={icon.href}
               title={icon.name}
-              style={
-                icon.hue ? ({ '--th': icon.hue.h, '--ts': icon.hue.s } as CSSProperties) : undefined
-              }
-              className="group relative block aspect-square overflow-hidden rounded-[22%] ring-1 ring-rule transition-transform duration-200 hover:z-10 hover:scale-[1.12] hover:ring-2 hover:ring-tint focus-visible:z-10 focus-visible:scale-[1.12]"
+              className="group relative block aspect-square overflow-hidden rounded-[22%] ring-1 ring-rule transition-transform duration-200 hover:z-10 hover:scale-[1.12] hover:ring-2 hover:ring-accent focus-visible:z-10 focus-visible:scale-[1.12]"
             >
               <Image
                 src={icon.src}
