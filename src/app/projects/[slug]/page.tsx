@@ -43,6 +43,10 @@ export default async function ProjectPage({ params }: Params) {
 
   // Store artwork when the app is listed, otherwise a local icon from the repo.
   const iconSrc = project.icon ?? storeApp?.icon
+  // App Store listings bring their own screenshots; everything else declares
+  // them in frontmatter. Both render as the same strip.
+  const shots = storeApp?.screenshots ?? project.screenshots ?? []
+  const shotSource = storeApp ? 'App Store' : 'Google Play'
 
   const links = [
     ...(storeApp ? [{ label: 'App Store', href: storeApp.url }] : []),
@@ -129,6 +133,19 @@ export default async function ProjectPage({ params }: Params) {
         )}
       </header>
 
+      {project.feature && (
+        // The store banner, at the top where a banner belongs. 1000x500 source,
+        // so the intrinsic size is declared to keep it from shifting layout.
+        <Image
+          src={project.feature}
+          alt={`${project.title} store banner`}
+          width={1000}
+          height={500}
+          className="mt-8 w-full border border-rule bg-raised"
+          unoptimized
+        />
+      )}
+
       {project.metrics && project.metrics.length > 0 && (
         <div className="grid gap-px border-x border-b border-rule bg-rule sm:grid-cols-3">
           {project.metrics.map((metric) => (
@@ -153,16 +170,16 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {/* Store screenshots come from the sync — no frontmatter needed. */}
-      {storeApp && storeApp.screenshots.length > 0 && (
+      {shots.length > 0 && (
         <section className="mt-12">
           <SectionHead
             label="screens"
-            aside={`${storeApp.screenshots.length} from the App Store listing${
-              storeApp.screenshots.length > 3 ? ' · scroll →' : ''
+            aside={`${shots.length} from the ${shotSource} listing${
+              shots.length > 3 ? ' · scroll →' : ''
             }`}
           />
           <PhoneStrip
-            items={storeApp.screenshots.map((src, i) => ({
+            items={shots.map((src, i) => ({
               src,
               alt: `${project.title} screenshot ${i + 1}`,
             }))}
@@ -172,7 +189,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {project.gallery && project.gallery.length > 0 && (
         <section className="mt-12">
-          <SectionHead label={storeApp ? 'more' : 'demo'} />
+          <SectionHead label={shots.length > 0 ? 'more' : 'demo'} />
           <MediaGrid items={project.gallery} />
         </section>
       )}

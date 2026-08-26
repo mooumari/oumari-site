@@ -35,6 +35,10 @@ export type ProjectMeta = {
   appStoreId?: string
   /** Local icon path, for work with artwork but no App Store listing. */
   icon?: string
+  /** Wide store banner, shown once under the header. */
+  feature?: string
+  /** Store screenshots for work that is not on the App Store. */
+  screenshots?: string[]
   links?: ProjectLink[]
   metrics?: { label: string; value: string }[]
   gallery?: { src: string; alt: string; poster?: string; shape?: 'hero' }[]

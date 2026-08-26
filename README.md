@@ -99,25 +99,40 @@ only inside the dark block.
 There is exactly one animation with personality (the hero `whoami`). Keep it that way.
 Everything respects `prefers-reduced-motion`.
 
-## The Homa set
+## The Homa / Google Play set
 
-Thirty-four hyper-casual titles I built and tested with Homa between
-2021 and 2023 have pages under `content/projects/`, generated from a private
-Homa Lab export that is **not** in this repo and should not be.
+Thirty-four hyper-casual titles I built and tested with Homa between 2021 and
+2023 have pages under `content/projects/`, generated from two private exports
+that are **not** in this repo and should not be: a Homa Lab export and a Google
+Play Console export.
 
-What was taken from it: game names, submission years, genre tags, icons, and one
-to three ad creatives each. What was deliberately left out: app tokens, bundle
-IDs, Homa staff names, and every campaign metric — spend, eCPI, conversions,
-retention. Those are a publisher's commercial data, not portfolio material.
+What was taken from them: game names, submission years, genre tags, icons,
+feature graphics, phone screenshots, store descriptions, and one to three ad
+creatives each. What was deliberately left out: app tokens, bundle and package
+names, Play Console URLs, the developer ID, Homa staff names, and every campaign
+metric — spend, eCPI, conversions, retention. Those are commercial data, not
+portfolio material.
 
-Years came from each game's stated submission date where present, and otherwise
-from the cuid timestamp embedded in its game ID — a decoder checked against all
-22 known dates before being trusted for the remaining two.
+Titles are the names the games actually shipped under on Google Play, not Homa's
+internal ones, so five differ (`Hungry Shark` shipped as **Hungry Fish**). One
+store typo is not reproduced: `Back Togther` reads `Back Together` here.
 
-The clips are the ad creatives as they ran, caption bar included, re-encoded to
+Store descriptions are quoted with their `Grab the new exciting … for FREE!`
+lead-in stripped — that opening is boilerplate across the set and is also where
+the listings' one factual error lives (Bridge Number's calls itself a boxing
+game). The `FEATURES` block is dropped for the same reason: 24 of the listings
+carry it word for word.
+
+All 34 are gone from Google Play — 33 removed, 1 suspended — so no page links to
+a store. Years came from each game's stated submission date where present, and
+otherwise from the cuid timestamp embedded in its game ID, using a decoder
+checked against all 22 known dates first.
+
+Clips are the ad creatives as they ran, caption bar included, re-encoded to
 540px H.264 (~30 MB for 30 clips, down from 2.8 GB of source). Ten games have no
-clip because no creative survived the export; their pages say so rather than
-implying footage exists.
+clip because no creative survived the Homa export, and one (Squid Road) has no
+Play assets because its listing was suspended; those pages say so rather than
+implying media exists.
 
 ## Social preview images
 
