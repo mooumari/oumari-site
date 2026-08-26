@@ -52,6 +52,9 @@ const apps = ids
       released: (a.releaseDate ?? '').slice(0, 10),
       updated: (a.currentVersionReleaseDate ?? '').slice(0, 10),
       version: a.version,
+      // Schema.org offers need a real figure; never guess one.
+      price: typeof a.price === 'number' ? a.price : null,
+      currency: a.currency ?? null,
       rating: a.averageUserRating ? Number(a.averageUserRating.toFixed(1)) : null,
       ratingCount: a.userRatingCount ?? 0,
       languages: a.languageCodesISO2A ?? [],

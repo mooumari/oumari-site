@@ -3,10 +3,12 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { JsonLd } from '@/components/json-ld'
 import { MediaGrid, PhoneStrip } from '@/components/media'
 import { Chip, SectionHead, StatusDot } from '@/components/ui'
 import store from '@/data/appstore.json'
 import { getProject, getProjects } from '@/lib/projects'
+import { breadcrumbSchema, projectSchema } from '@/lib/schema'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: project.title,
     description: project.tagline,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: { title: project.title, description: project.tagline },
   }
 }
@@ -45,6 +48,15 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <article className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
+      {projectSchema(project).map((node, i) => (
+        <JsonLd key={i} data={node} />
+      ))}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Projects', path: '/projects' },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
+      />
       <Link
         href="/projects"
         className="text-micro text-faint transition-colors hover:text-accent"

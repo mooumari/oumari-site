@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Projects',
   description:
     'Games, apps, engines, and tools — from a Rust game engine to Arabic party games shipped on the App Store.',
+  alternates: { canonical: '/projects' },
 }
 
 export default async function ProjectsPage() {

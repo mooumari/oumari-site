@@ -6,6 +6,7 @@ import { getProjects } from '@/lib/projects'
 export const metadata: Metadata = {
   title: 'Now',
   description: 'What I am building this month.',
+  alternates: { canonical: '/now' },
 }
 
 /**

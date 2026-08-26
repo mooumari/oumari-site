@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { JetBrains_Mono, Inter } from 'next/font/google'
 import { Footer, Header } from '@/components/chrome'
+import { JsonLd } from '@/components/json-ld'
 import { ThemeScript } from '@/components/theme-script'
+import { personSchema, websiteSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -32,6 +34,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: { card: 'summary_large_image' },
+  alternates: { canonical: '/' },
 }
 
 export default function RootLayout({
@@ -41,6 +44,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeScript />
+        <JsonLd data={personSchema()} />
+        <JsonLd data={websiteSchema()} />
       </head>
       <body className={`${mono.variable} ${sans.variable} antialiased`}>
         <a

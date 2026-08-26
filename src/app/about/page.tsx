@@ -6,6 +6,7 @@ import { site } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'About',
   description: site.description,
+  alternates: { canonical: '/about' },
 }
 
 const SKILLS = [

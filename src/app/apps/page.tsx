@@ -2,13 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AppGrid } from '@/components/app-grid'
 import { SectionHead } from '@/components/ui'
+import { JsonLd } from '@/components/json-ld'
 import store from '@/data/appstore.json'
 import { hyperCasualEra } from '@/lib/archive'
 import { getProjects } from '@/lib/projects'
+import { appListSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'Apps',
   description: `${store.live} apps live on the App Store — Arabic party games, German exam prep, and productivity tools.`,
+  alternates: { canonical: '/apps' },
 }
 
 export default async function AppsPage() {
@@ -27,6 +30,7 @@ export default async function AppsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">
+      <JsonLd data={appListSchema()} />
       <header className="mb-10">
         <h1 className="text-xl">
           <span className="text-accent">❯</span> ls --store
