@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { Tile } from '@/components/tile'
 import { PageHeader, SectionHead } from '@/components/ui'
 import store from '@/data/appstore.json'
@@ -50,7 +51,7 @@ const TIMELINE = [
   {
     period: 'Before that',
     title: 'Game developer, in-house',
-    body: 'Unity and C# for several companies, shipping to a schedule somebody else set. Where the habit came from.',
+    body: 'Unity and C# for Homa Games, BulkyBrains and Brainamics — shipping to a schedule somebody else set. Where the habit came from.',
   },
 ]
 
@@ -81,17 +82,29 @@ export default async function AboutPage() {
         lede="Eight years of it: in-house game work, then a run of prototypes, then apps for markets nobody was serving. Lately, the layer underneath."
       />
 
-      <div className="prose-terminal">
-        <p>
-          Thirty-eight games, almost all of them Unity, and {store.live} apps live on the
-          App Store right now. I started in-house, which is where I learned the part that
-          isn&rsquo;t programming: a shipped thing beats a better unshipped thing every
-          time, and the gap between them is almost never technical.
-        </p>
-        <p>
-          If you&rsquo;re hiring, contracting, or want to talk about any of it:{' '}
-          <a href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
+      {/* The rest of the site is artwork and counts. This is the one page where
+          the person doing it should be visible. */}
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+        <Image
+          src="/portrait.webp"
+          alt={site.name}
+          width={472}
+          height={590}
+          priority
+          className="w-32 shrink-0 rounded-lg border border-rule object-cover sm:w-40"
+        />
+        <div className="prose-terminal">
+          <p className="!mt-0">
+            Thirty-eight games, almost all of them Unity, and {store.live} apps live on
+            the App Store right now. I started in-house, which is where I learned the part
+            that isn&rsquo;t programming: a shipped thing beats a better unshipped thing
+            every time, and the gap between them is almost never technical.
+          </p>
+          <p>
+            If you&rsquo;re hiring, contracting, or want to talk about any of it:{' '}
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        </div>
       </div>
 
       {/* The work genuinely splits in two, so the page does. One half has users

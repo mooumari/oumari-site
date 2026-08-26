@@ -23,6 +23,8 @@ export function personSchema() {
     url: site.url,
     email: `mailto:${site.email}`,
     jobTitle: site.role,
+    // A Person entity with an image is what Google can put in a knowledge panel.
+    image: `${site.url}/portrait.webp`,
     description: site.description,
     address: {
       '@type': 'PostalAddress',
