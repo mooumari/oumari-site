@@ -264,12 +264,17 @@ body {
    heading. The inset lines up with the header and footer, which are capped at
    72rem and carry their own padding inside that cap. */
 .gutters {
-  --edge: 1.25rem;
+  /* The showcase column, matched to the header's cap so the first tile in a
+     rail starts on the same vertical as the name in the nav. On a wide screen
+     that inset is most of the gutter; on a phone it collapses to the padding
+     term and the rails run to the edges, which is what they should do. */
+  --cap: 72rem;
+  --edge: calc(max(0px, (100% - var(--cap)) / 2) + 1.25rem);
 }
 
 @media (min-width: 640px) {
   .gutters {
-    --edge: 2rem;
+    --edge: calc(max(0px, (100% - var(--cap)) / 2) + 2rem);
   }
 }
 
