@@ -1,13 +1,19 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { KINDS, STATUSES, type Kind, type Project, type Status } from '@/lib/project-types'
+import {
+  KINDS,
+  STATUSES,
+  type Kind,
+  type ProjectCardData,
+  type Status,
+} from '@/lib/project-types'
 import { ProjectCard } from './project-card'
 
 type KindFilter = Kind | 'all'
 type StatusFilter = Status | 'all'
 
-export function ProjectFilters({ projects }: { projects: Project[] }) {
+export function ProjectFilters({ projects }: { projects: ProjectCardData[] }) {
   const [kind, setKind] = useState<KindFilter>('all')
   const [status, setStatus] = useState<StatusFilter>('all')
 

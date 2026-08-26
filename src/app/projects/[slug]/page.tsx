@@ -3,6 +3,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { MediaGrid, PhoneStrip } from '@/components/media'
 import { Chip, SectionHead, StatusDot } from '@/components/ui'
 import store from '@/data/appstore.json'
 import { getProject, getProjects } from '@/lib/projects'
@@ -136,21 +137,28 @@ export default async function ProjectPage({ params }: Params) {
         </p>
       )}
 
+      {/* Store screenshots come from the sync — no frontmatter needed. */}
+      {storeApp && storeApp.screenshots.length > 0 && (
+        <section className="mt-12">
+          <SectionHead
+            label="screens"
+            aside={`${storeApp.screenshots.length} from the App Store listing${
+              storeApp.screenshots.length > 3 ? ' · scroll →' : ''
+            }`}
+          />
+          <PhoneStrip
+            items={storeApp.screenshots.map((src, i) => ({
+              src,
+              alt: `${project.title} screenshot ${i + 1}`,
+            }))}
+          />
+        </section>
+      )}
+
       {project.gallery && project.gallery.length > 0 && (
         <section className="mt-12">
-          <SectionHead label="screens" />
-          <div className="grid gap-2 sm:grid-cols-2">
-            {project.gallery.map((shot) => (
-              <Image
-                key={shot.src}
-                src={shot.src}
-                alt={shot.alt}
-                width={1200}
-                height={800}
-                className="w-full border border-rule bg-raised"
-              />
-            ))}
-          </div>
+          <SectionHead label={storeApp ? 'more' : 'demo'} />
+          <MediaGrid items={project.gallery} />
         </section>
       )}
 

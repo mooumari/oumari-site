@@ -4,7 +4,7 @@ import { BootSequence } from '@/components/boot'
 import { ProjectCard } from '@/components/project-card'
 import { CommandLink, SectionHead, StatusDot } from '@/components/ui'
 import store from '@/data/appstore.json'
-import { getFeatured, getProjects } from '@/lib/projects'
+import { getProjectCards } from '@/lib/projects'
 import { site } from '@/lib/site'
 
 const STATS = [
@@ -14,8 +14,8 @@ const STATS = [
 ]
 
 export default async function Home() {
-  const featured = await getFeatured()
-  const projects = await getProjects()
+  const projects = await getProjectCards()
+  const featured = projects.filter((p) => p.featured)
   const building = projects.filter((p) => p.status === 'building').slice(0, 4)
 
   return (

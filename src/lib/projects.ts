@@ -1,7 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import matter from 'gray-matter'
-import type { Project, ProjectMeta } from './project-types'
+import type { Project, ProjectCardData, ProjectMeta } from './project-types'
 
 export * from './project-types'
 
@@ -42,4 +42,22 @@ export async function getProject(slug: string): Promise<Project | undefined> {
 
 export async function getFeatured(): Promise<Project[]> {
   return (await getProjects()).filter((p) => p.featured)
+}
+
+/**
+ * Card-shaped projects for list views: drops the MDX body and attaches the
+ * App Store icon where there is one. Keeps the client filter payload small.
+ */
+export async function getProjectCards(): Promise<ProjectCardData[]> {
+  const { apps } = await import('@/data/appstore.json')
+  const iconById = new Map(apps.map((a) => [a.id, a.icon]))
+
+  return (await getProjects()).map((project) => {
+    const { body, ...meta } = project
+    void body
+    return {
+      ...meta,
+      icon: meta.appStoreId ? iconById.get(meta.appStoreId) : undefined,
+    }
+  })
 }

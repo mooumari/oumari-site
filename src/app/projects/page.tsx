@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ProjectFilters } from '@/components/project-filters'
 import { SectionHead } from '@/components/ui'
 import { archive, hyperCasualEra } from '@/lib/archive'
-import { getProjects } from '@/lib/projects'
+import { getProjectCards } from '@/lib/projects'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ProjectsPage() {
-  const projects = await getProjects()
+  const projects = await getProjectCards()
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-14">

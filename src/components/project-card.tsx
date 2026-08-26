@@ -1,8 +1,15 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import type { Project } from '@/lib/projects'
+import type { ProjectCardData } from '@/lib/project-types'
 import { Chip, StatusDot } from './ui'
 
-export function ProjectCard({ project, index }: { project: Project; index?: number }) {
+export function ProjectCard({
+  project,
+  index,
+}: {
+  project: ProjectCardData
+  index?: number
+}) {
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -20,9 +27,21 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
         <span className="ml-auto text-micro text-faint tabular-nums">{project.year}</span>
       </div>
 
-      <p className="mt-2 flex-1 text-[0.8125rem] leading-relaxed text-muted">
-        {project.tagline}
-      </p>
+      <div className="mt-2 flex flex-1 gap-3">
+        {project.icon && (
+          <Image
+            src={project.icon}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 shrink-0 rounded-[9px] border border-rule"
+            unoptimized
+          />
+        )}
+        <p className="flex-1 text-[0.8125rem] leading-relaxed text-muted">
+          {project.tagline}
+        </p>
+      </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <StatusDot status={project.status} />

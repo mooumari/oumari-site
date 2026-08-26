@@ -30,7 +30,7 @@ links:
 metrics:
   - { label: "Throughput", value: "8.9 TFLOP/s" }
 gallery:
-  - { src: "/shots/name.png", alt: "..." }
+  - { src: "/shots/name.mp4", alt: "...", poster: "/shots/name.jpg", shape: "hero" }
 ---
 
 Markdown body. `##` headings render as terminal-style section rules.
@@ -51,8 +51,32 @@ It reads the **public** iTunes Lookup API, so no credentials are involved. Apps 
 return nothing are reported as not publicly listed and left out of the live count —
 that's how the delisted 2018–2021 Unity titles are handled.
 
-Set `appStoreId` on a project's frontmatter to link it to its store entry; the project
-page then shows the real icon, version, release date, and rating.
+Set `appStoreId` on a project's frontmatter to link it to its store entry. The project
+page then shows the real icon, version, release date, rating, **and the store
+screenshots** — no `gallery` needed. Cards in list views pick up the icon too.
+
+Screenshot and icon URLs are rewritten to a larger mzstatic size token
+(`900x0w.webp` / `512x512bb.webp`) at sync time — the API only returns thumbnails.
+
+## Media
+
+`gallery` handles images and video from `public/shots/<slug>/`:
+
+- **Images and short clips** render in a two-column grid. Clips loop silently on
+  their own.
+- **`poster`** marks a clip as long-form: it waits behind a still with real controls
+  and `preload="none"`, so a multi-megabyte reel never downloads unasked. Use it for
+  anything over a few seconds.
+- **`shape: "hero"`** spans the full grid width.
+- Reduced-motion never autoplays anything.
+
+Compress before committing — the FlutterMotion showreel went 29 MB → 556 KB:
+
+```bash
+ffmpeg -i in.mp4 -vf "scale='min(1280,iw)':-2" -c:v libx264 -crf 30 -preset slow \
+  -an -movflags +faststart public/shots/<slug>/clip.mp4
+ffmpeg -ss 3 -i clip.mp4 -frames:v 1 -q:v 3 public/shots/<slug>/clip-poster.jpg
+```
 
 ## Editing by hand
 

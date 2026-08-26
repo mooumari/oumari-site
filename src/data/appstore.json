@@ -6,7 +6,7 @@
       "id": "6799288055",
       "name": "Shadda: Tarneeb & Baloot",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/23/40/4f2340b7-057d-a26e-ea5b-c22861dcf5d7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/23/40/4f2340b7-057d-a26e-ea5b-c22861dcf5d7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/shadda-tarneeb-baloot/id6799288055?uo=4",
       "released": "2026-08-20",
       "updated": "2026-08-20",
@@ -16,13 +16,27 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/5d/91/f05d91a3-2278-db44-2895-300421a7b6d3/en-US-iphone-67-3-tarneeb-turn.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/2f/95/b92f95c9-0ae6-2207-c21c-1adf47b86217/en-US-iphone-67-1-baloot-table.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/30/8d/29308d74-84f6-7ede-d9c6-240e065462c8/en-US-iphone-67-4-chess.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c9/b6/9d/c9b69d38-23a2-bae2-8703-ae527cb32184/en-US-iphone-67-2-lobby.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/3b/c0/fe3bc054-467b-c569-c7d0-08a71ffc87a7/en-US-iphone-67-5-trix.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/97/e6/b3/97e6b3c0-6ade-9995-8abb-b7f78857a782/en-US-ipad-129-4-chess.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/56/88/ee/5688ee81-2b9a-13da-694a-5cb9b45f3f3c/en-US-ipad-129-5-trix.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/1b/28/611b288c-f174-d279-0314-2d30f86bbbdd/en-US-ipad-129-1-baloot-table.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b5/66/ab/b566abe9-01be-bd6f-b3f2-9346bf3e3e11/en-US-ipad-129-2-lobby.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a8/8b/d9/a88bd9bf-5558-6fe0-4026-9d392525fc15/en-US-ipad-129-3-tarneeb-turn.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6794662726",
       "name": "مسار: منشئ السيرة الذاتية",
       "genre": "Business",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/10/7a/5e107a39-e606-4512-ec23-d9e9d604faf4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/10/7a/5e107a39-e606-4512-ec23-d9e9d604faf4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%85%D8%B3%D8%A7%D8%B1-%D9%85%D9%86%D8%B4%D8%A6-%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9/id6794662726?uo=4",
       "released": "2026-07-29",
       "updated": "2026-07-29",
@@ -34,13 +48,21 @@
         "EN",
         "FR"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/2e/59/582e592d-7cd6-3ebe-1e2a-e485bf1d665b/1-home.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/e0/dc/6de0dcc3-bc54-71ad-1e4d-74900cb8bbf7/2-editor.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/14/54/48/14544814-e9bd-e052-077f-5736f7b94b74/3-preview.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d9/96/70/d9967047-1ae4-2d33-5351-48afab774a01/4-templates.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/4a/6b/9f4a6b5d-54c9-5b88-affc-f0e2f66d1e03/5-settings.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6762272269",
       "name": "Kurdish Trivia: Zanist",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/32/fc/4b32fc4f-3902-38f9-66d9-7b4fdc7011a8/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/32/fc/4b32fc4f-3902-38f9-66d9-7b4fdc7011a8/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/kurdish-trivia-zanist/id6762272269?uo=4",
       "released": "2026-07-27",
       "updated": "2026-07-27",
@@ -50,13 +72,23 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5f/dd/df/5fdddfce-facc-9c1b-c354-73e632e94adf/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.21.34.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/02/4a/2d024a98-7a33-f501-8115-6050ae417875/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.20.47.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1e/12/a2/1e12a218-87f6-f902-432c-fda292834f06/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.21.44.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2b/ae/6e/2bae6e94-c549-ee22-42c9-47e52a0c5c26/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.21.52.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/53/14/8f5314dd-398c-9370-d796-5c724f97e712/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.20.41.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e7/21/a8/e721a863-bb06-eec8-f5cb-3bea514fea88/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.20.29.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/13/f2/3713f255-9026-a102-99bb-43a3a59d8dbf/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-04-15_at_13.21.48.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6785677364",
       "name": "كشفناك ألعاب - سهرات وتحدي",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/1f/19/7c1f19c1-3a1d-8610-120e-67f6acd8ef16/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/1f/19/7c1f19c1-3a1d-8610-120e-67f6acd8ef16/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%83%D8%B4%D9%81%D9%86%D8%A7%D9%83-%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D8%B3%D9%87%D8%B1%D8%A7%D8%AA-%D9%88%D8%AA%D8%AD%D8%AF%D9%8A/id6785677364?uo=4",
       "released": "2026-07-03",
       "updated": "2026-07-04",
@@ -66,13 +98,23 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/d1/a4/29d1a4a0-94e6-e10a-be31-2bf05663d696/poster-warm-B.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4e/70/6a/4e706ab1-cc5b-ad71-475f-8beedf9209ca/imposter_winning_time.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/30/ac/3e/30ac3e45-0dc1-db1d-70ef-62d9087bf535/whom_from_you_-_reveal.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/40/e2/ed40e221-5678-f95d-d9cb-aac70eb7562e/join_-_invite.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/21/6f/75/216f75bd-0dbb-3f73-21cc-3b9c47228837/hero_-_platform.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/7e/34/f57e34f5-fb49-2352-0b98-2e98da866ceb/the_reveal.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/9c/5a/499c5a97-c14c-ace2-939d-e5f3a56f910b/secrets.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6776383216",
       "name": "بديهة: تحدي العقل اليومي",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/21/99/b6/2199b6d6-76b9-4855-b53f-13207305b088/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/21/99/b6/2199b6d6-76b9-4855-b53f-13207305b088/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D8%A8%D8%AF%D9%8A%D9%87%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%84-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A/id6776383216?uo=4",
       "released": "2026-06-03",
       "updated": "2026-06-04",
@@ -82,13 +124,22 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b3/80/e0/b380e0ba-7089-b6ee-bac4-2b3c1d532e69/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3d/8d/a3/3d8da3a8-7120-2f67-d7d5-8a14590b6fb7/Apple_iPhone_16_Pro_Max_Screenshot_5.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0c/cb/82/0ccb82bc-4143-d108-5ed4-5cf024e1b165/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c7/d5/95/c7d59596-2236-c451-77dc-47dc6121fdcc/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/76/3f/b2763f8b-bc7a-090a-d270-202e5c605dc3/Apple_iPhone_16_Pro_Max_Screenshot_6.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f4/6a/31/f46a31e0-aa05-30a9-c969-b37bc80c5e68/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6761651078",
       "name": "ÖIF-ÖSD Vorbereitung GetBereit",
       "genre": "Education",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b7/a4/91/b7a491f1-3fa3-443f-3c4a-09968bfe1ffd/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b7/a4/91/b7a491f1-3fa3-443f-3c4a-09968bfe1ffd/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%C3%B6if-%C3%B6sd-vorbereitung-getbereit/id6761651078?uo=4",
       "released": "2026-04-07",
       "updated": "2026-08-08",
@@ -98,13 +149,23 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a4/63/73/a46373c1-daad-e9fa-7508-d1bfd890f878/S1.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/23/b0/ee/23b0ee9b-59bb-a565-80fe-1a072552f490/S2.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/cb/e2/9bcbe289-a195-39a3-153b-c69eeacfb49b/S3.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/2e/c9/fa2ec9b6-421b-1711-31ba-9256ed679c2d/S4.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5f/18/19/5f18194c-58cd-ce4a-34b4-1fb500e01d0d/S5.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3b/16/cd/3b16cde6-108a-ced0-d13a-fd98db9979a3/S6.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a1/52/b8/a152b8e0-599d-772a-0e59-39039500aaca/S7.jpg/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6761079302",
       "name": "SYSTEM — Habit Tracker",
       "genre": "Health & Fitness",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/e2/7e/72e27e4e-aeb4-14eb-284f-eade3c93c23d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/e2/7e/72e27e4e-aeb4-14eb-284f-eade3c93c23d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/system-habit-tracker/id6761079302?uo=4",
       "released": "2026-03-29",
       "updated": "2026-03-29",
@@ -114,13 +175,31 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a3/31/95/a33195d4-15d2-662a-0420-cdd125871ab2/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.53.59.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/68/e1/3d/68e13ddf-9511-6aa0-1341-7f6e32c26c48/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.54.08.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/82/bc/5b/82bc5b4e-4dd3-4970-0dad-df4838843f74/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.54.10.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/60/f8/8f60f80e-811a-b5e6-6fa3-f236ab497cba/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.54.05.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/27/8b/37278be5-2dfe-a0d9-699d-f78c40bed96e/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.53.55.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4a/ab/6f/4aab6f06-6427-0e01-53c7-d119a029d7eb/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.53.52.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/6d/e9/746de96c-d762-332e-8161-2fb8f62c4440/Simulator_Screenshot_-_iPhone_16_Pro_Max_-_2026-03-24_at_22.54.02.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5d/7a/ad/5d7aad01-a828-febe-e515-0736b89b1f38/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.52.57.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/50/52/b9/5052b9ef-edb1-e252-2413-287d9b29c4f0/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.52.46.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b2/d2/0c/b2d20c15-f4ce-43dc-490a-5277fd7835dd/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.53.00.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ab/c8/a5/abc8a50a-26be-25fc-f6ae-b406b7f04a37/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.52.35.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e3/9e/66/e39e668a-40ad-bedc-5c22-2d04308274b9/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.52.53.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/84/ba/be/84babe94-0241-41c8-9d9f-9ed803c56703/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.52.40.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ad/32/b0/ad32b0fe-3816-0bb3-32f2-389232b7a572/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2026-03-24_at_22.52.50.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6760243489",
       "name": "Staatsbürgerschaft Test AT",
       "genre": "Education",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/a6/ce/63a6cead-24b7-3f75-cfe7-7c58469a5ab3/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/a6/ce/63a6cead-24b7-3f75-cfe7-7c58469a5ab3/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/staatsb%C3%BCrgerschaft-test-at/id6760243489?uo=4",
       "released": "2026-03-10",
       "updated": "2026-03-20",
@@ -130,13 +209,33 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5e/15/ce/5e15cede-1217-c042-154f-6f334a05a60a/Apple_iPhone_16_Pro_Max_Screenshot_6.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/71/75/91717500-58ac-660b-f413-cf1f78245f65/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3b/7b/b9/3b7bb932-1edf-3eb1-f052-d4844068d1dc/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/23/e0/49/23e049a0-ab66-b0f0-c2ca-0c4b2a3cf9fe/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f7/4d/f2/f74df2be-e5a2-5485-6c13-9682cb5bf8f1/Apple_iPhone_16_Pro_Max_Screenshot_8.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/26/53/4a/26534a86-b58e-d0db-3fc6-3f485d8a3b31/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/9c/64/e89c6412-d59a-90b9-4f48-c814c19000da/Apple_iPhone_16_Pro_Max_Screenshot_5.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ac/eb/89/aceb89fa-cb5b-b12d-9643-bb242258debb/Apple_iPhone_16_Pro_Max_Screenshot_7.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c2/40/59/c24059b3-15a2-9fb9-da58-62f6a3649007/Apple_iPad_Pro_12.9_Inch_Screenshot_6.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/35/43/bc/3543bceb-11a3-6bff-e3f0-6e1df3e9bd7a/Apple_iPad_Pro_12.9_Inch_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/6a/64/536a6485-87f8-15e3-35d9-316b631208a2/Apple_iPad_Pro_12.9_Inch_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/26/ff/de/26ffde3f-9fb0-db0d-36d1-8df0d6b89607/Apple_iPad_Pro_12.9_Inch_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6c/9a/14/6c9a14cb-83f3-6c2a-1a7e-7698e853a966/Apple_iPad_Pro_12.9_Inch_Screenshot_8.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ba/0a/d2/ba0ad299-bb6f-01ed-f096-e98dc85a2f15/Apple_iPad_Pro_12.9_Inch_Screenshot_7.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/81/4e/d9/814ed9e0-a6f8-cf8b-2db7-2b38ca6b2ee4/Apple_iPad_Pro_12.9_Inch_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/88/5c/b9/885cb9f3-3daa-a410-6211-e995f0644071/Apple_iPad_Pro_12.9_Inch_Screenshot_5.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6759992521",
       "name": "جذور: لغز الكلمات العربية",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/a0/21/9fa021ae-052b-b1d2-0482-55386f600b0f/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/a0/21/9fa021ae-052b-b1d2-0482-55386f600b0f/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D8%AC%D8%B0%D9%88%D8%B1-%D9%84%D8%BA%D8%B2-%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/id6759992521?uo=4",
       "released": "2026-03-04",
       "updated": "2026-03-05",
@@ -146,13 +245,29 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/98/1e/59981e9b-e1e9-f23f-2218-6594cd8ee3cb/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-03-04_at_01.22.50.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/82/cb/9182cbfc-5cf5-0ab6-3ec4-96a37841a7a6/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-03-04_at_01.22.24.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/85/e4/50/85e45014-c489-e793-5897-c6c68179ebac/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-03-04_at_01.22.09.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ea/1b/db/ea1bdbda-e655-442d-f5bd-09b6709cda6e/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-03-04_at_01.22.42.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/25/c5/1025c57b-4423-9d42-ed55-2fdf7c846f3e/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-03-04_at_01.21.55.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d8/f3/a1/d8f3a1b2-553a-d2c0-ef44-5850055322d3/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-03-04_at_01.22.33.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5a/33/57/5a335756-46f9-00da-d164-94fe92321197/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2026-03-04_at_02.44.58.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1e/66/84/1e668418-d8af-fdf8-b8ab-285c3bd52ead/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2026-03-04_at_02.46.42.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cb/4c/47/cb4c4769-9f56-360c-6da8-4e9209009640/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2026-03-04_at_02.44.56.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e0/f9/ec/e0f9eca2-ca90-38d5-c88c-683bd19a4f3a/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2026-03-04_at_02.45.30.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9d/08/d3/9d08d36d-0168-40a6-fea6-29b288ab394e/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2026-03-04_at_02.44.40.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a7/d0/fe/a7d0fe9a-9e40-413f-c76a-76fec21ccb84/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2026-03-04_at_02.44.49.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6756543845",
       "name": "مدير الجمعية: تنظيم الأدوار",
       "genre": "Utilities",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/da/91/0ada91d2-4662-7e3e-84a5-702d2921ff3f/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/da/91/0ada91d2-4662-7e3e-84a5-702d2921ff3f/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%85%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%B1/id6756543845?uo=4",
       "released": "2026-01-08",
       "updated": "2026-01-09",
@@ -162,13 +277,23 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/d3/7b/5cd37b92-16f3-8f82-699c-bb6d337d8a8d/IMG_5202.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/18/4e/03/184e0392-ab19-d4e1-40a8-6e51ba734ead/IMG_5199.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/e0/d8/f5e0d8c6-3e6e-9f15-7775-e2b5559a2393/IMG_5198.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/30/a3/a8/30a3a808-69f6-ad53-0511-a519d226ad40/IMG_5196.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/dc/8e/6a/dc8e6a6c-205b-c499-3ef4-65540162ec9b/IMG_5197.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/d1/37/64d137de-ed3f-67a5-bbf2-b69bff140c84/IMG_5203.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/51/1d/58/511d580f-4381-9cd9-5172-4e3f164f6c21/IMG_5201.PNG/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6757167766",
       "name": "طلاقة: تحدث الإنجليزية بثقة",
       "genre": "Education",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/b0/63/b4b06348-6e2a-a69d-034e-b9b826e7360b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/b0/63/b4b06348-6e2a-a69d-034e-b9b826e7360b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D8%B7%D9%84%D8%A7%D9%82%D8%A9-%D8%AA%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D8%A8%D8%AB%D9%82%D8%A9/id6757167766?uo=4",
       "released": "2025-12-31",
       "updated": "2025-12-31",
@@ -178,13 +303,20 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ed/b1/a9/edb1a93f-41c9-d397-876d-e5b096b35092/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/aa/dd/39/aadd39a9-b6b4-0f2d-6079-a9bd3d2089f1/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/24/51/37245135-6c31-de2d-1acf-9104fb65b9be/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/84/e3/d5/84e3d53d-5e9a-4b28-332d-41f69f8675f2/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6757132991",
       "name": "قيد: حاسبة بلوت وطرنيب",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/36/b0/3736b021-db58-5185-0437-0077b01d1b5e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/36/b0/3736b021-db58-5185-0437-0077b01d1b5e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%82%D9%8A%D8%AF-%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%A8%D9%84%D9%88%D8%AA-%D9%88%D8%B7%D8%B1%D9%86%D9%8A%D8%A8/id6757132991?uo=4",
       "released": "2025-12-31",
       "updated": "2026-07-24",
@@ -194,13 +326,21 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c1/50/63/c1506312-07a3-79a3-b168-6c8f2edc708d/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ef/83/c4/ef83c48a-e423-5cf2-f092-60acb2072afb/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c3/82/5a/c3825abe-1d46-64ff-036c-991fe9174698/Apple_iPhone_16_Pro_Max_Screenshot_5.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2b/42/8c/2b428c7d-70f3-7198-0282-ead4d49d3c12/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/94/5c/19945c59-cfbb-af4e-f2bf-852c6a4c3e86/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6756815423",
       "name": "جاب العيد: لعبة تحديات جماعية",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/72/7f/46727fdb-9246-ead2-1c3b-613328ddcd63/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/72/7f/46727fdb-9246-ead2-1c3b-613328ddcd63/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D8%AC%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%8A%D8%AF-%D9%84%D8%B9%D8%A8%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%A7%D8%AA-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/id6756815423?uo=4",
       "released": "2025-12-24",
       "updated": "2025-12-24",
@@ -210,13 +350,25 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a7/7b/35/a77b3587-9a24-9b13-cbc0-4c3b5b7e93f6/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/21/53/05/215305e6-0a6b-d503-a411-ca45b093d4a2/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/d4/e0/b3d4e052-b9df-01bb-21b6-35d50abe187e/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3e/63/1a/3e631abc-a71f-71aa-1e22-5e60c0720ebd/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/88/e4/73/88e47380-caaf-f0e8-be11-d8f020ddd477/Apple_iPad_Pro_12.9_Inch_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/af/64/23/af6423bf-97cf-af20-c098-3437959c00f9/Apple_iPad_Pro_12.9_Inch_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/51/f8/47/51f847de-a10e-8f1a-ca5c-876764328774/Apple_iPad_Pro_12.9_Inch_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/84/d0/37/84d037c9-1f48-638c-6906-0994a5e6b6f0/Apple_iPad_Pro_12.9_Inch_Screenshot_3.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6756278057",
       "name": "Bureaucracy Buddy: German Mail",
       "genre": "Productivity",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/d3/20/6ed3201f-eaa2-71bb-74b0-42694f4e1e9c/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/d3/20/6ed3201f-eaa2-71bb-74b0-42694f4e1e9c/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/bureaucracy-buddy-german-mail/id6756278057?uo=4",
       "released": "2025-12-15",
       "updated": "2025-12-17",
@@ -226,13 +378,29 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/85/52/b2/8552b2e7-7953-d468-d281-477990d0ea55/ss.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/86/22/14/862214f1-925c-0bdf-c0c3-e470ff4ab3b6/ss_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b4/de/4b/b4de4b6b-3b69-ed7c-9e84-c463c874fe8a/Apple_iPhone_16_Pro_Max_Screenshot_5.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0e/3b/54/0e3b5452-05c7-241f-18e3-18070d8db4f3/Apple_iPhone_16_Pro_Max_Screenshot_6.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e2/6b/eb/e26bebed-066b-c3e6-d70b-1dcabf959a1a/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/ba/43/57ba43a5-a9ea-5453-d08f-bc674b02316a/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0c/f0/04/0cf004a8-db3d-efb3-b1a8-ffd32e052e46/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/2e/04/c52e040d-2a0a-5efe-f5fe-cf9ab6f7f2e1/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/27/d2/84/27d28421-01c2-db10-06bf-c1f0bd12324b/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-09_at_14.02.22.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/01/b1/99/01b1995a-d586-1009-a9f5-9f1fad910f0b/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-09_at_14.02.33.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/10/2c/ed102ce5-f79b-4afa-79c1-a18d79ef4487/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-09_at_14.02.19.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ae/7d/9b/ae7d9b05-0a4b-9395-63ae-ace5b01426a4/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-09_at_14.02.30.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6756328679",
       "name": "ورطة: لعبة تحقيق ومواقف",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/4c/7c/414c7ce3-e5cd-20ee-741d-5bed50a1e757/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/4c/7c/414c7ce3-e5cd-20ee-741d-5bed50a1e757/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%88%D8%B1%D8%B7%D8%A9-%D9%84%D8%B9%D8%A8%D8%A9-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%88%D9%85%D9%88%D8%A7%D9%82%D9%81/id6756328679?uo=4",
       "released": "2025-12-10",
       "updated": "2025-12-10",
@@ -242,13 +410,29 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/be/1b/ba/be1bbacd-808e-93dc-1635-3c703a9a813d/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c0/e8/de/c0e8de44-824a-582d-0cb4-e0421c7beab9/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ed/0a/57/ed0a571e-aa2b-8572-f4fb-015b2a4b0e53/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e3/7c/df/e37cdfab-f4ce-236f-ac07-c780e5ae0454/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/41/ea/7041ea9a-dc68-798f-962a-a09b9593e62d/Apple_iPhone_16_Pro_Max_Screenshot_5.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/17/12/cf/1712cf03-85e4-bb5e-b535-1ddbbf64a697/simulator_screenshot_1D06FE09-EDA3-422C-B6D2-2693511B997E.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/20/2a/36/202a3642-58d7-9755-ca83-f17647269cb6/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-10_at_00.16.16.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/2f/dc/b32fdcc7-3cc2-e7b1-5dae-9e5f68984892/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-10_at_00.16.22.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/66/ee/08/66ee0824-e700-7641-6b61-18e7ba181811/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-10_at_00.16.24.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9c/b8/23/9cb8238d-34a2-5891-a243-bbfcc0237213/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-10_at_00.16.20.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/13/22/ea/1322ea2b-59d8-50c6-712c-d82b6e74265e/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-10_at_00.16.18.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/91/4a/a5914a43-a3c4-ade0-0589-4ffb1e815a56/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-10_at_00.16.29.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6755980670",
       "name": "سودوكو: تحدي الأرقام",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4c/87/61/4c876141-3106-a808-89f7-7ff63417bea7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4c/87/61/4c876141-3106-a808-89f7-7ff63417bea7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D8%B3%D9%88%D8%AF%D9%88%D9%83%D9%88-%D8%AA%D8%AD%D8%AF%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85/id6755980670?uo=4",
       "released": "2025-12-03",
       "updated": "2025-12-08",
@@ -258,13 +442,27 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/50/d4/21/50d42197-4c6d-86e2-ccfa-2af4aead09a8/Apple_iPhone_16_Pro_Max_Screenshot_1.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/84/a9/4084a920-2e65-f68e-42c2-b5149e89fa3d/Apple_iPhone_16_Pro_Max_Screenshot_2.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c0/60/a7/c060a7b7-a8d4-cca3-ab5d-5897ce7ce30b/Apple_iPhone_16_Pro_Max_Screenshot_3.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8f/06/2d/8f062ddf-bc89-4202-5120-70d449d6468e/Apple_iPhone_16_Pro_Max_Screenshot_5.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4c/c8/93/4cc8935e-8a72-bc93-25d5-34d71485ede9/Apple_iPhone_16_Pro_Max_Screenshot_4.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5e/c0/d8/5ec0d88c-f490-a182-12ba-039a9b2d6a37/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-02_at_15.18.52.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b1/d2/fd/b1d2fd64-6416-7e54-e8d4-13af317c5fce/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-02_at_15.19.02.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d4/10/31/d4103152-7223-0fd2-c454-ad51f6e02873/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-02_at_15.18.47.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0e/17/90/0e17906f-b9e2-c66b-62f1-3be26e1e53f3/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-02_at_15.18.57.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/e5/74/bce57463-eaa9-75ee-404e-2fc05e18072b/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M3_U0029_-_2025-12-02_at_15.19.10.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6755543011",
       "name": "كشفناك - لعبة الجاسوس الجماعية",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/8e/b3/b68eb369-5c94-b98c-601e-04466f5cca4b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/8e/b3/b68eb369-5c94-b98c-601e-04466f5cca4b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%83%D8%B4%D9%81%D9%86%D8%A7%D9%83-%D9%84%D8%B9%D8%A8%D8%A9-%D8%A7%D9%84%D8%AC%D8%A7%D8%B3%D9%88%D8%B3-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/id6755543011?uo=4",
       "released": "2025-11-21",
       "updated": "2026-08-10",
@@ -275,13 +473,30 @@
         "AR",
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f9/90/cf/f990cf74-ea29-edb8-c4d5-68806bd4e9ae/S1.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c1/bd/8c/c1bd8cbc-eabc-0218-ce86-bbeaee65de27/S5.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/75/94/a0/7594a05f-c837-5cfe-aa76-bb61c2a2517f/S4.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/d3/3c/1fd33c3b-005e-ec80-d654-ef9c2d1b757f/S3.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5c/f5/52/5cf552f8-1589-38ea-7d4c-85b7a9615e91/S2.jpg/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/1c/e6/1f1ce6b7-94f7-fa9e-f564-7c362ef5f5c1/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.43.58.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/8a/65/508a6517-fc36-dfd5-4e73-b4a74a2ac12f/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.44.51.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e4/36/81/e43681c1-7ffd-c0bf-240d-7e48f468e2cb/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.43.55.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/38/7c/2a/387c2a6b-e87b-01c9-ce97-7b8d2a446bf1/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.44.16.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/aa/5c/07/aa5c07d7-286e-8537-951b-062705f4d833/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.43.17.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/77/18/9f771869-71cf-6fc9-a9a0-cb4e7bff7b63/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.44.22.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b2/d4/40/b2d44014-f7ec-13bc-6b5f-f73e0ba16be2/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.44.14.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2e/3d/3f/2e3d3f64-5437-c003-eea0-d89869605193/Simulator_Screenshot_-_iPad_Pro_13-inch__U0028M4_U0029_-_2025-11-20_at_21.44.08.png/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "6752295947",
       "name": "كلام دويتش",
       "genre": "Productivity",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6d/12/43/6d1243c0-7fab-9c56-d9b5-fa70f26aba7a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6d/12/43/6d1243c0-7fab-9c56-d9b5-fa70f26aba7a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%83%D9%84%D8%A7%D9%85-%D8%AF%D9%88%D9%8A%D8%AA%D8%B4/id6752295947?uo=4",
       "released": "2025-09-11",
       "updated": "2025-09-11",
@@ -291,13 +506,21 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/53/b1/7653b138-826d-472c-7b1c-038138274cbc/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-09_at_15.10.16.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/3f/37/2c3f37c7-c394-6c5a-77ef-addb631bf7ae/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-09_at_15.33.18.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/48/63/544863dd-c052-ea3e-8425-9cf7a815ad3d/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-09_at_15.33.28.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/d4/4c/19d44c99-6272-eb39-2e40-4ef4ece06166/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-09_at_15.11.05.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/34/4f/d4/344fd436-0a2a-c19c-9598-bdabc0ad321a/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-09_at_15.09.31.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6751974676",
       "name": "يلا نلعب جماعة",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/8b/95/cc8b95ec-f844-2f43-ab18-8735c8b317fe/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/8b/95/cc8b95ec-f844-2f43-ab18-8735c8b317fe/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/%D9%8A%D9%84%D8%A7-%D9%86%D9%84%D8%B9%D8%A8-%D8%AC%D9%85%D8%A7%D8%B9%D8%A9/id6751974676?uo=4",
       "released": "2025-09-06",
       "updated": "2025-09-06",
@@ -307,13 +530,21 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/f6/38/fdf63836-f2ff-e100-d0cc-7ffcb67b2309/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-04_at_21.51.38.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/72/3f/05/723f051d-4a9f-e2cd-0be5-da6b52b94a9f/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-04_at_22.37.22.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/11/79/ec/1179ec86-7eb2-097b-ceda-14b4343b1466/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-04_at_21.51.20.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e3/b9/c6/e3b9c6fc-35be-c2ac-8c9b-716187934dca/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-04_at_21.50.51.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0e/9b/36/0e9b36c5-2a59-0a4a-f2de-68145d14ba57/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-09-04_at_21.51.27.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6751185005",
       "name": "Make Assumptions",
       "genre": "Entertainment",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a4/0b/30a40b27-25b3-03b7-d74e-cb2bbb1e4ac6/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a4/0b/30a40b27-25b3-03b7-d74e-cb2bbb1e4ac6/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/make-assumptions/id6751185005?uo=4",
       "released": "2025-08-20",
       "updated": "2025-08-21",
@@ -323,13 +554,20 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/74/54/a0/7454a0ef-790b-15f5-404e-dcb06ca1a3bc/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-08-19_at_14.01.10.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7c/0d/fd/7c0dfdc8-e5c5-9f25-faf0-34cafd420bc5/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-08-19_at_14.02.19.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/58/cc/cf/58cccfd6-b73d-68f1-13ec-8eeece35a603/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-08-19_at_14.02.04.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/58/b0/fe/58b0fe49-219e-4afc-ddeb-b02f5d5e7765/Simulator_Screenshot_-_iPhone_16_Plus_-_2025-08-19_at_14.01.50.png/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6751113675",
       "name": "Roast Characters",
       "genre": "Entertainment",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2f/04/b8/2f04b880-7090-d144-b6ca-fed10f005495/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2f/04/b8/2f04b880-7090-d144-b6ca-fed10f005495/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/roast-characters/id6751113675?uo=4",
       "released": "2025-08-20",
       "updated": "2025-08-20",
@@ -339,13 +577,21 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ea/24/f8/ea24f807-4c7f-7e79-b7b4-b96fc85dce4b/IMG_3919.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f9/c5/d1/f9c5d15b-7011-f7e4-bc6f-11a8c00eca7c/IMG_3920.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/99/41/b39941b1-9eb5-4fcf-90e8-3a72c08aebc6/IMG_3921.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6f/65/4c/6f654c91-f0b9-1607-3490-aacebc07701f/IMG_3922.PNG/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/99/b4/d599b45d-e86f-4898-04d1-8c68552daf4c/IMG_3923.PNG/900x0w.webp"
+      ],
+      "ipadScreenshots": [],
       "storefront": "at"
     },
     {
       "id": "6747983683",
       "name": "Hundeführschein Wien",
       "genre": "Education",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d8/cb/a0/d8cba06f-4f1a-af52-81ba-fed681837ccc/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d8/cb/a0/d8cba06f-4f1a-af52-81ba-fed681837ccc/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/hundef%C3%BChrschein-wien/id6747983683?uo=4",
       "released": "2025-07-02",
       "updated": "2025-07-02",
@@ -355,13 +601,27 @@
       "languages": [
         "EN"
       ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7e/a1/d2/7ea1d2d6-4490-c4a8-99a9-9f89c29c8899/SS_0.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7b/0d/80/7b0d8011-1ebf-fcc6-2d0f-29adeddaff86/SS_1.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/71/44/75/71447558-0863-7568-eaeb-556025fa859c/SS_2.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ea/75/34/ea75346e-e3cb-73e7-8fb9-4b77e9473a95/SS_3.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/20/38/77/203877e4-389a-200d-1830-3a93f6aa9a01/SS_4.jpg/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/31/a5/f031a533-47f4-8618-3ce3-451e959a6b59/SS_0_IPad.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a8/55/9c/a8559c96-64df-6d61-8e50-a68b6fe052a4/SS_1_IPad.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/96/72/ee/9672ee33-edc7-c4ef-e436-e8e92568021e/SS_2_IPad.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/66/40/a0/6640a0c0-c3fd-6858-d242-f01f25ffe608/SS_3_IPad.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/ee/74/59ee745d-addc-6705-42c2-4c035f61fa85/SS_4_IPad.jpg/900x0w.webp"
+      ],
       "storefront": "at"
     },
     {
       "id": "1482034787",
       "name": "Brain Work!",
       "genre": "Games",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/a1/ea/dea1ea22-c81e-e30d-0352-6010c6fbb974/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/a1/ea/dea1ea22-c81e-e30d-0352-6010c6fbb974/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.webp",
       "url": "https://apps.apple.com/at/app/brain-work/id1482034787?uo=4",
       "released": "2019-10-12",
       "updated": "2026-06-17",
@@ -370,6 +630,20 @@
       "ratingCount": 2,
       "languages": [
         "EN"
+      ],
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/b3/6a/ebb36a2b-98a6-c47c-5498-8b4500581cf8/pr_source.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e4/14/67/e414675a-9b96-1c58-4343-fbe8be83f06f/pr_source.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/5d/3c/125d3c8a-0160-7507-904b-2da308395bff/pr_source.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/82/67/798267b3-3809-ff1c-3ed6-4acdbc6a3c3a/pr_source.jpg/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/49/cb/1149cbb8-8e7c-d90e-f138-7119b8049615/pr_source.jpg/900x0w.webp"
+      ],
+      "ipadScreenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/51/b4/e2/51b4e2de-03e4-947f-13be-01016f0b9fa2/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M4_U0029_-_2026-06-14_at_01.17.15.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/e7/49/7fe749b8-21a6-bbb8-3ab6-e0ba30d73a52/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M4_U0029_-_2026-06-14_at_01.17.45.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1b/e9/92/1be992aa-5dd9-4874-b72f-6b1eb90d1545/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M4_U0029_-_2026-06-14_at_01.17.19.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6e/18/c8/6e18c8b1-9f8c-24e2-e188-f1f20bd07bbd/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M4_U0029_-_2026-06-14_at_01.17.11.png/900x0w.webp",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a8/1b/ec/a81bec6c-0fe8-1ebb-0e38-289210ebb5ec/Simulator_Screenshot_-_iPad_Air_13-inch__U0028M4_U0029_-_2026-06-14_at_01.17.25.png/900x0w.webp"
       ],
       "storefront": "at"
     }

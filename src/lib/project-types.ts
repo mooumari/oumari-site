@@ -35,7 +35,13 @@ export type ProjectMeta = {
   appStoreId?: string
   links?: ProjectLink[]
   metrics?: { label: string; value: string }[]
-  gallery?: { src: string; alt: string }[]
+  gallery?: { src: string; alt: string; poster?: string; shape?: 'hero' }[]
 }
 
 export type Project = ProjectMeta & { body: string }
+
+/**
+ * What a card needs — deliberately excludes `body`, so the client filter
+ * bundle doesn't ship every project's full MDX text.
+ */
+export type ProjectCardData = ProjectMeta & { icon?: string }

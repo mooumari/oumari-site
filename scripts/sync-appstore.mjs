@@ -8,6 +8,16 @@
  */
 import { readFile, writeFile } from 'node:fs/promises'
 
+/**
+ * mzstatic URLs end in a size token we can rewrite. The API hands back
+ * 320x480bb.jpg thumbnails; 900x0w.webp is retina-sharp and still ~60 KB.
+ */
+const SHOT_SIZE = '900x0w.webp'
+const ICON_SIZE = '512x512bb.webp'
+
+const resize = (url, token) =>
+  typeof url === 'string' ? url.replace(/\/[0-9]+x[0-9]+[a-z]{0,2}\.(jpg|png|webp)$/, `/${token}`) : url
+
 const STOREFRONTS = ['at', 'us', 'sa', 'de']
 
 const ids = JSON.parse(await readFile(new URL('./app-ids.json', import.meta.url), 'utf8'))
@@ -37,7 +47,7 @@ const apps = ids
       id: String(a.trackId),
       name: a.trackName,
       genre: a.primaryGenreName,
-      icon: a.artworkUrl512 ?? a.artworkUrl100,
+      icon: resize(a.artworkUrl512 ?? a.artworkUrl100, ICON_SIZE),
       url: a.trackViewUrl,
       released: (a.releaseDate ?? '').slice(0, 10),
       updated: (a.currentVersionReleaseDate ?? '').slice(0, 10),
@@ -45,6 +55,8 @@ const apps = ids
       rating: a.averageUserRating ? Number(a.averageUserRating.toFixed(1)) : null,
       ratingCount: a.userRatingCount ?? 0,
       languages: a.languageCodesISO2A ?? [],
+      screenshots: (a.screenshotUrls ?? []).map((u) => resize(u, SHOT_SIZE)),
+      ipadScreenshots: (a.ipadScreenshotUrls ?? []).map((u) => resize(u, SHOT_SIZE)),
       storefront: a.storefront,
     }
   })
@@ -55,5 +67,6 @@ const delisted = ids.filter((id) => !found.has(String(id))).map(String)
 const out = { syncedAt: new Date().toISOString().slice(0, 10), live: apps.length, apps, delisted }
 await writeFile(new URL('../src/data/appstore.json', import.meta.url), JSON.stringify(out, null, 2) + '\n')
 
-console.log(`${apps.length} live, ${delisted.length} not publicly listed`)
+const shots = apps.reduce((n, a) => n + a.screenshots.length, 0)
+console.log(`${apps.length} live, ${shots} screenshots, ${delisted.length} not publicly listed`)
 if (delisted.length) console.log(`  delisted: ${delisted.join(', ')}`)
