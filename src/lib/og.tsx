@@ -9,13 +9,15 @@ import { site } from './site'
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
-const PAPER = '#f7f6f2'
-const SUNKEN = '#eae8e0'
-const INK = '#14150f'
-const MUTED = '#55564d'
-const FAINT = '#8b8c82'
-const RULE = '#dedcd2'
-const ACCENT = '#0f8a4f'
+/* The dark tokens from globals.css. The card has to look like the page it
+   links to, and the page a visitor lands on is dark. */
+const PAPER = '#0b0d0b'
+const SUNKEN = '#070806'
+const INK = '#dfe6d8'
+const MUTED = '#8e9a86'
+const FAINT = '#5d685a'
+const RULE = '#23281f'
+const ACCENT = '#35e08a'
 
 /** The artwork panel occupies the right edge of the card, full bleed. */
 const ART_W = 400
@@ -111,7 +113,7 @@ async function montage(sources: string[]): Promise<string | undefined> {
 /** Status is drawn rather than typed — no font here has a glyph for `◐`. */
 const STATUS_STYLE: Record<string, { color: string; fill: boolean }> = {
   shipped: { color: ACCENT, fill: true },
-  building: { color: '#a8631a', fill: false },
+  building: { color: '#d9a441', fill: false },
   archived: { color: FAINT, fill: false },
 }
 
