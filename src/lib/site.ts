@@ -4,7 +4,7 @@ export const site = {
   role: 'Game & app developer',
   location: 'Vienna, Austria',
   email: 'mooumari@gmail.com',
-  url: 'https://oumari.vercel.app',
+  url: 'https://mooumari.com',
   description:
     'Vienna-based game and app developer. 23 apps live on the App Store — Arabic party games, German exam prep, and the engines underneath them.',
   socials: [
