@@ -99,6 +99,30 @@ only inside the dark block.
 There is exactly one animation with personality (the hero `whoami`). Keep it that way.
 Everything respects `prefers-reduced-motion`.
 
+## Social preview images
+
+Every page generates its own 1200×630 Open Graph card at build time — the same
+paper-terminal look as the site, with the app icon on project pages that have
+an `appStoreId`. There is nothing to maintain: a new project gets a card the
+moment its MDX file exists.
+
+The renderer lives in `src/lib/og.tsx`; each route opts in with an
+`opengraph-image.tsx` beside its `page.tsx`.
+
+Two constraints are worth knowing before editing it, because both fail quietly
+rather than loudly:
+
+- **Only characters JetBrains Mono covers get drawn.** Anything else makes
+  satori fetch a fallback font mid-build, which fails the build or renders
+  nothing. `src/lib/og-text.ts` folds common typography (`⇄` → `<->`, curly
+  quotes → straight) and strips non-Latin runs, so the Arabic in a tagline is
+  dropped from the *image* only — `og:description` still carries it in full.
+- **No webp.** Satori's image decoder skips it and leaves an empty box. Store
+  icons are rewritten to `.png` on the way in; on-page icons stay webp.
+
+To check a card, run `npm run build && npm start` and open
+`/projects/<slug>/opengraph-image`.
+
 ## Deploy
 
 Push to a Git remote and import on Vercel. No environment variables needed — every
