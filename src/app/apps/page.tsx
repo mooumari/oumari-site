@@ -99,12 +99,22 @@ export default async function AppsPage() {
           <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
             {hyperCasualEra.count} Unity hyper-casual titles shipped between{' '}
             {hyperCasualEra.years} and have since been taken down. Listed here for the
-            record, not as a claim — there is nothing left to link to.
+            record, not as a claim. Two were later taken back into testing and have pages.
           </p>
           <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-micro text-faint">
-            {hyperCasualEra.titles.map((title) => (
-              <span key={title}>{title}</span>
-            ))}
+            {hyperCasualEra.titles.map((title) =>
+              title.slug ? (
+                <Link
+                  key={title.name}
+                  href={`/projects/${title.slug}`}
+                  className="text-muted underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent"
+                >
+                  {title.name}
+                </Link>
+              ) : (
+                <span key={title.name}>{title.name}</span>
+              )
+            )}
           </p>
         </div>
       </section>

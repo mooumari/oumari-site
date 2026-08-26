@@ -33,6 +33,8 @@ export type ProjectMeta = {
   /** Sort weight within the featured set — lower comes first. */
   order?: number
   appStoreId?: string
+  /** Local icon path, for work with artwork but no App Store listing. */
+  icon?: string
   links?: ProjectLink[]
   metrics?: { label: string; value: string }[]
   gallery?: { src: string; alt: string; poster?: string; shape?: 'hero' }[]

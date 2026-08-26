@@ -37,10 +37,16 @@ export const archive: ArchiveEntry[] = [
 export const hyperCasualEra = {
   count: 14,
   years: '2018–2021',
+  /**
+   * Delisted, so there is nothing to link — except the two that were later
+   * taken back into testing with Homa and now have pages of their own.
+   */
   titles: [
-    'WAVY WAY SPACE', 'CAN YOU DO IT', 'Hit The Ball Now', 'BLOCKY_90',
-    'Roller Splat Hexagon', 'Helix Bounce', 'Coloring Snake', 'Jumping Helix',
-    'Helix Coloring', 'Helix Coloring Ball', 'Thru The Floor', 'Bouncing Color',
-    'In Range Ball', 'Draw Protector',
+    { name: 'WAVY WAY SPACE' }, { name: 'CAN YOU DO IT' }, { name: 'Hit The Ball Now' },
+    { name: 'BLOCKY_90' }, { name: 'Roller Splat Hexagon' },
+    { name: 'Helix Bounce', slug: 'helix-bounce' }, { name: 'Coloring Snake' },
+    { name: 'Jumping Helix' }, { name: 'Helix Coloring' }, { name: 'Helix Coloring Ball' },
+    { name: 'Thru The Floor' }, { name: 'Bouncing Color' }, { name: 'In Range Ball' },
+    { name: 'Draw Protector', slug: 'draw-protector' },
   ],
 }

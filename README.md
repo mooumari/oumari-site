@@ -99,6 +99,26 @@ only inside the dark block.
 There is exactly one animation with personality (the hero `whoami`). Keep it that way.
 Everything respects `prefers-reduced-motion`.
 
+## The Homa / Lines Game set
+
+Thirty-four hyper-casual titles built at Lines Game and tested with Homa between
+2021 and 2023 have pages under `content/projects/`, generated from a private
+Homa Lab export that is **not** in this repo and should not be.
+
+What was taken from it: game names, submission years, genre tags, icons, and one
+to three ad creatives each. What was deliberately left out: app tokens, bundle
+IDs, Homa staff names, and every campaign metric — spend, eCPI, conversions,
+retention. Those are a publisher's commercial data, not portfolio material.
+
+Years came from each game's stated submission date where present, and otherwise
+from the cuid timestamp embedded in its game ID — a decoder checked against all
+22 known dates before being trusted for the remaining two.
+
+The clips are the ad creatives as they ran, caption bar included, re-encoded to
+540px H.264 (~30 MB for 30 clips, down from 2.8 GB of source). Ten games have no
+clip because no creative survived the export; their pages say so rather than
+implying footage exists.
+
 ## Social preview images
 
 Every page generates its own 1200×630 Open Graph card at build time — the same

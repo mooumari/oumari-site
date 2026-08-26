@@ -57,7 +57,7 @@ export async function getProjectCards(): Promise<ProjectCardData[]> {
     void body
     return {
       ...meta,
-      icon: meta.appStoreId ? iconById.get(meta.appStoreId) : undefined,
+      icon: meta.icon ?? (meta.appStoreId ? iconById.get(meta.appStoreId) : undefined),
     }
   })
 }

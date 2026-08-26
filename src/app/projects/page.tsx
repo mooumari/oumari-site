@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { ProjectFilters } from '@/components/project-filters'
 import { SectionHead } from '@/components/ui'
 import { archive, hyperCasualEra } from '@/lib/archive'
@@ -62,13 +63,23 @@ export default async function ProjectsPage() {
           <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
             Before any of the above, {hyperCasualEra.count} Unity hyper-casual titles
             shipped to the App Store between {hyperCasualEra.years}. All have since been
-            delisted, so there is nothing left to link — but they are where I learned to
+            delisted, so most have nothing left to link to — but they are where I learned to
             finish and submit a build rather than keep polishing one.
           </p>
           <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-micro text-faint">
-            {hyperCasualEra.titles.map((title) => (
-              <span key={title}>{title}</span>
-            ))}
+            {hyperCasualEra.titles.map((title) =>
+              title.slug ? (
+                <Link
+                  key={title.name}
+                  href={`/projects/${title.slug}`}
+                  className="text-muted underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent"
+                >
+                  {title.name}
+                </Link>
+              ) : (
+                <span key={title.name}>{title.name}</span>
+              )
+            )}
           </p>
         </div>
       </section>

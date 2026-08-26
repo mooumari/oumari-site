@@ -41,6 +41,9 @@ export default async function ProjectPage({ params }: Params) {
     ? store.apps.find((a) => a.id === project.appStoreId)
     : undefined
 
+  // Store artwork when the app is listed, otherwise a local icon from the repo.
+  const iconSrc = project.icon ?? storeApp?.icon
+
   const links = [
     ...(storeApp ? [{ label: 'App Store', href: storeApp.url }] : []),
     ...(project.links ?? []),
@@ -75,9 +78,9 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
         <div className="mt-4 flex items-start gap-4">
-          {storeApp && (
+          {iconSrc && (
             <Image
-              src={storeApp.icon}
+              src={iconSrc}
               alt=""
               width={64}
               height={64}
