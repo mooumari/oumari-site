@@ -15,11 +15,26 @@ export function ProjectCard({
       href={`/projects/${project.slug}`}
       className="group flex flex-col border border-rule bg-raised p-4 transition-colors hover:border-accent"
     >
-      <div className="flex items-baseline gap-3">
+      {/*
+        The icon lives in the title row, not beside the tagline. Body text then
+        starts at the same x on every card, so a project without a store icon
+        reads as "not on the App Store" rather than as a broken layout.
+      */}
+      <div className="flex items-center gap-2.5">
         {index !== undefined && (
           <span className="text-micro text-faint tabular-nums">
             [{String(index + 1).padStart(2, '0')}]
           </span>
+        )}
+        {project.icon && (
+          <Image
+            src={project.icon}
+            alt=""
+            width={22}
+            height={22}
+            className="size-[22px] shrink-0 rounded-[5px] border border-rule"
+            unoptimized
+          />
         )}
         <h3 className="text-sm font-medium transition-colors group-hover:text-accent">
           {project.title}
@@ -27,21 +42,9 @@ export function ProjectCard({
         <span className="ml-auto text-micro text-faint tabular-nums">{project.year}</span>
       </div>
 
-      <div className="mt-2 flex flex-1 gap-3">
-        {project.icon && (
-          <Image
-            src={project.icon}
-            alt=""
-            width={40}
-            height={40}
-            className="size-10 shrink-0 rounded-[9px] border border-rule"
-            unoptimized
-          />
-        )}
-        <p className="flex-1 text-[0.8125rem] leading-relaxed text-muted">
-          {project.tagline}
-        </p>
-      </div>
+      <p className="mt-2.5 flex-1 text-[0.8125rem] leading-relaxed text-muted">
+        {project.tagline}
+      </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <StatusDot status={project.status} />
