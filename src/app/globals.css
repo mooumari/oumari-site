@@ -238,11 +238,29 @@ body {
 
 /* ── Shelves ────────────────────────────────────────────────────────────── */
 
+/* The showcase runs off both edges of the window, so its content inset is a
+   variable rather than a container: headings get it as padding, and the rails
+   get it as padding plus scroll-padding so the first tile lands under the
+   heading. The inset lines up with the header and footer, which are capped at
+   72rem and carry their own padding inside that cap. */
+.gutters {
+  --edge: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .gutters {
+    --edge: 2rem;
+  }
+}
+
 .rail {
   display: flex;
   gap: 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  /* Snap alignment ignores padding, so without this the first tile parks
+     itself flush against the window edge instead of under the heading. */
+  scroll-padding-inline: var(--edge, 0px);
   scrollbar-width: none;
 }
 

@@ -7,11 +7,7 @@ export async function ShowcaseSections() {
   const [shelves, icons] = await Promise.all([getShelves(), getIconWall()])
 
   return (
-    <div
-      id="work"
-      className="w-full space-y-16 py-16 sm:py-20"
-      style={{ ['--edge' as string]: 'max(1.25rem, calc((100% - 72rem) / 2))' }}
-    >
+    <div id="work" className="gutters w-full space-y-16 py-16 sm:py-20">
       {shelves.map((shelf) => (
         <Shelf key={shelf.id} shelf={shelf} />
       ))}

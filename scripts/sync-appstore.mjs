@@ -47,6 +47,10 @@ const apps = ids
       id: String(a.trackId),
       name: a.trackName,
       genre: a.primaryGenreName,
+      // The listing copy, in whatever language it was written in. It is the
+      // only prose the store hands back, and it is what an app without a case
+      // study has to say for itself.
+      description: (a.description ?? '').trim(),
       icon: resize(a.artworkUrl512 ?? a.artworkUrl100, ICON_SIZE),
       url: a.trackViewUrl,
       released: (a.releaseDate ?? '').slice(0, 10),

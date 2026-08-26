@@ -84,9 +84,9 @@ export type Shelf = { id: string; label: string; note: string; href: string; til
 
 /**
  * The Apps shelf is built from the live App Store listings rather than from
- * project pages, because only nine of the twenty-three have a page of their
- * own — a shelf of seven under a heading that says twenty-three is a lie the
- * visitor can count.
+ * project pages, because only nine of the twenty-three have a case study of
+ * their own — a shelf of nine under a heading that says twenty-three is a lie
+ * the visitor can count. The rest link to their listing page at /apps/<id>.
  */
 async function storeTiles(): Promise<Tile[]> {
   const projects = await getTiles()
@@ -104,8 +104,9 @@ async function storeTiles(): Promise<Tile[]> {
       status: project?.status ?? ('shipped' as Status),
       stack: project?.stack ?? [],
       year: (project?.year ?? app.released.slice(0, 4)) as string,
-      // An app without a case study still goes somewhere useful.
-      href: project?.href ?? app.url,
+      // An app without a case study gets a page built from its own listing,
+      // so clicking work on this site never throws the visitor off it.
+      href: project?.href ?? `/apps/${app.id}`,
       icon: app.icon,
       media: app.screenshots?.length
         ? ({ kind: 'image', src: app.screenshots[0] } as TileMedia)
@@ -167,7 +168,7 @@ export async function getIconWall(): Promise<WallIcon[]> {
 
   const fromStore: WallIcon[] = store.apps
     .filter((app) => !seen.has(app.icon))
-    .map((app) => ({ key: app.id, src: app.icon, name: app.name, href: '/apps' }))
+    .map((app) => ({ key: app.id, src: app.icon, name: app.name, href: `/apps/${app.id}` }))
 
   return [...fromProjects, ...fromStore]
 }

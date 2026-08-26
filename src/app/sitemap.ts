@@ -5,6 +5,7 @@ import { site } from '@/lib/site'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects()
+  const writtenUp = new Set(projects.map((p) => p.appStoreId).filter(Boolean))
   const staticRoutes = ['', '/projects', '/apps', '/about', '/now']
   // The store sync is the most recent thing that changes site-wide content.
   const lastModified = store.syncedAt
@@ -22,5 +23,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: project.featured ? 0.7 : 0.5,
     })),
+    // Listing pages for the apps that have no case study of their own.
+    ...store.apps
+      .filter((app) => !writtenUp.has(app.id))
+      .map((app) => ({
+        url: `${site.url}/apps/${app.id}`,
+        lastModified,
+        changeFrequency: 'monthly' as const,
+        priority: 0.4,
+      })),
   ]
 }

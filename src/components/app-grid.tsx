@@ -1,14 +1,13 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import store from '@/data/appstore.json'
 
 export type StoreApp = (typeof store.apps)[number]
 
 export function AppTile({ app }: { app: StoreApp }) {
   return (
-    <a
-      href={app.url}
-      target="_blank"
-      rel="noreferrer"
+    <Link
+      href={`/apps/${app.id}`}
       className="group flex items-start gap-3 border border-rule bg-raised p-3 transition-colors hover:border-accent"
       title={app.name}
     >
@@ -34,7 +33,7 @@ export function AppTile({ app }: { app: StoreApp }) {
           ) : null}
         </p>
       </div>
-    </a>
+    </Link>
   )
 }
 
