@@ -29,7 +29,27 @@ const GROUPS: { id: Status; label: string; note: string }[] = [
   },
 ]
 
-export function ProjectGroups({ projects }: { projects: Tile[] }) {
+/**
+ * Each year of this work has a character of its own — 2021-23 is nothing but
+ * games, 2025 is nothing but apps and tools, 2026 is the year everything
+ * happened at once. Grouping by year lets the page say that without a
+ * paragraph explaining it, and no heading is defined by what stopped.
+ */
+const YEAR_NOTES: Record<string, string> = {
+  '2026': 'Engines, tools, and models — plus the year’s games and apps.',
+  '2025': 'The pivot: Flutter apps and tools, no games at all.',
+  '2023': 'The last of the hyper-casual run.',
+  '2022': 'The heaviest year of the run — a game roughly every three weeks.',
+  '2021': 'Where the volume started.',
+}
+
+export function ProjectGroups({
+  projects,
+  groupBy = 'year',
+}: {
+  projects: Tile[]
+  groupBy?: 'year' | 'status'
+}) {
   const [kind, setKind] = useState<KindFilter>('all')
 
   const counts = useMemo(() => {
@@ -71,8 +91,19 @@ export function ProjectGroups({ projects }: { projects: Tile[] }) {
         })}
       </div>
 
-      {GROUPS.map((group) => {
-        const inGroup = visible.filter((p) => p.status === group.id)
+      {(groupBy === 'status'
+        ? GROUPS
+        : [...new Set(projects.map((p) => p.year))]
+            .sort((a, b) => Number(b) - Number(a))
+            .map((year) => ({
+              id: year,
+              label: year,
+              note: YEAR_NOTES[year] ?? '',
+            }))
+      ).map((group) => {
+        const inGroup = visible.filter(
+          (p) => (groupBy === 'status' ? p.status : p.year) === group.id
+        )
         if (inGroup.length === 0) return null
 
         return (
