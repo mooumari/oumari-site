@@ -127,7 +127,7 @@ export async function getShelves(): Promise<Shelf[]> {
     {
       id: 'games',
       label: 'Games',
-      note: 'Card and party games, and one long run of prototypes',
+      note: 'Card and party games, and one long run of hyper-casual releases',
       href: '/projects',
       tiles: games,
     },

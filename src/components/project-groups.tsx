@@ -16,7 +16,7 @@ type KindFilter = Kind | 'all'
 const GROUPS: { id: Status; label: string; note: string }[] = [
   { id: 'shipped', label: 'Live', note: 'Out in the world, downloadable today.' },
   { id: 'building', label: 'Building', note: 'In progress right now — dates and scope still moving.' },
-  { id: 'archived', label: 'Archived', note: 'Shipped, then retired. Most were prototypes that answered their question.' },
+  { id: 'archived', label: 'Archived', note: 'Published, then delisted. Most ran their course and came down.' },
 ]
 
 export function ProjectGroups({ projects }: { projects: Tile[] }) {

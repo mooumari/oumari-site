@@ -39,7 +39,7 @@ export const hyperCasualEra = {
   years: '2018–2021',
   /**
    * Delisted, so there is nothing to link — except the two that were later
-   * taken back into testing with Homa and now have pages of their own.
+   * republished with Homa and now have pages of their own.
    */
   titles: [
     { name: 'WAVY WAY SPACE' }, { name: 'CAN YOU DO IT' }, { name: 'Hit The Ball Now' },

@@ -19,7 +19,7 @@ export function Lede({ compact = false }: { compact?: boolean }) {
       </h1>
       <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted sm:text-base">
         {store.live} apps are live on the App Store, and 38 games have gone out — 36 of
-        them built in Unity, most during one long run of prototypes on Google Play.
+        them built in Unity, most during one long run of releases on Google Play.
         Everything I have shipped is on this page, with the footage it shipped with.
       </p>
       <div className="mt-6 flex flex-wrap gap-2.5">

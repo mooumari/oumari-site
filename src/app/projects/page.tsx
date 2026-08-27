@@ -45,8 +45,8 @@ export default async function ProjectsPage() {
       <section className="mt-20">
         <SectionHead label="Archive" aside={`${archive.length} more`} />
         <p className="mb-5 max-w-2xl text-fine leading-relaxed text-muted">
-          Built, working, and not written up. Some shipped, some were experiments that
-          answered their question and stopped.
+          Built, working, and not written up. Some shipped, some were tools and
+          experiments that answered their question and stopped.
         </p>
         <table className="w-full text-[0.8125rem]">
           <thead>

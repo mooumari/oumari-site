@@ -40,8 +40,8 @@ const TIMELINE = [
     period: '2021 – 2023',
     years: [2021, 2023],
     kinds: ['games'],
-    title: 'Testing at volume',
-    body: 'Thirty-four hyper-casual prototypes, built and put in front of paying traffic through Homa. Most were killed by the numbers inside two weeks — which was the point. The fastest education available in what makes someone tap once and then tap again.',
+    title: 'Shipping at volume',
+    body: 'Thirty-four hyper-casual games, each finished and published, with real user-acquisition spend put behind them through Homa. Most were retired by the numbers inside a couple of weeks — that was the model. The fastest education available in what makes someone tap once and then tap again.',
   },
   {
     period: '2018 – 2021',
@@ -79,7 +79,7 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow="Vienna, Austria"
         title="I ship a lot, to audiences most studios skip."
-        lede="Eight years of it: in-house game work, then a run of prototypes, then apps for markets nobody was serving. Lately, the layer underneath."
+        lede="Eight years of it: in-house game work, then thirty-four published games in three years, then apps for markets nobody was serving. Lately, the layer underneath."
       />
 
       {/* The rest of the site is artwork and counts. This is the one page where
