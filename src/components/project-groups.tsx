@@ -9,14 +9,24 @@ type KindFilter = Kind | 'all'
 
 /**
  * Status is the one true ordering in this data: a thing is live, being built,
- * or finished with. Grouping by it means the three sections say something the
- * reader would otherwise have to work out from a row of grey dots — and the
- * status filter disappears, because the page already is the filter.
+ * off the store, or finished with. Grouping by it means the sections say
+ * something the reader would otherwise have to work out from a row of grey
+ * dots — and the status filter disappears, because the page already is the
+ * filter. A group with nothing in it is not rendered.
  */
 const GROUPS: { id: Status; label: string; note: string }[] = [
   { id: 'shipped', label: 'Live', note: 'Out in the world, downloadable today.' },
   { id: 'building', label: 'Building', note: 'In progress right now — dates and scope still moving.' },
-  { id: 'archived', label: 'Archived', note: 'Published, then delisted. Most ran their course and came down.' },
+  {
+    id: 'delisted',
+    label: 'Delisted',
+    note: 'Published, played, and later taken off the store. Still finished games.',
+  },
+  {
+    id: 'archived',
+    label: 'Archived',
+    note: 'Finished experiments that answered their question and stopped.',
+  },
 ]
 
 export function ProjectGroups({ projects }: { projects: Tile[] }) {

@@ -114,6 +114,7 @@ async function montage(sources: string[]): Promise<string | undefined> {
 const STATUS_STYLE: Record<string, { color: string; fill: boolean }> = {
   shipped: { color: ACCENT, fill: true },
   building: { color: '#d9a441', fill: false },
+  delisted: { color: MUTED, fill: false },
   archived: { color: FAINT, fill: false },
 }
 

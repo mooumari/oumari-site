@@ -50,6 +50,7 @@ export function SectionHead({
 const STATUS_GLYPH: Record<Status, { glyph: string; className: string }> = {
   shipped: { glyph: '●', className: 'text-accent' },
   building: { glyph: '◐', className: 'text-warn' },
+  delisted: { glyph: '◍', className: 'text-muted' },
   archived: { glyph: '○', className: 'text-faint' },
 }
 

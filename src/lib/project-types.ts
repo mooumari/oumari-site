@@ -3,7 +3,7 @@
  * Client components import from here; `projects.ts` reads the filesystem and
  * would drag `node:fs` into the browser bundle.
  */
-export type Status = 'shipped' | 'building' | 'archived'
+export type Status = 'shipped' | 'building' | 'delisted' | 'archived'
 export type Kind = 'apps' | 'games' | 'engines' | 'tools' | 'ai'
 
 export const KINDS: { id: Kind; label: string; blurb: string }[] = [
@@ -14,7 +14,7 @@ export const KINDS: { id: Kind; label: string; blurb: string }[] = [
   { id: 'ai', label: 'AI', blurb: 'Models, agents, and interpretability' },
 ]
 
-export const STATUSES: Status[] = ['shipped', 'building', 'archived']
+export const STATUSES: Status[] = ['shipped', 'building', 'delisted', 'archived']
 
 export type ProjectLink = { label: string; href: string }
 
