@@ -39,7 +39,7 @@ const YEAR_NOTES: Record<string, string> = {
   '2026': 'Engines, tools, and models — plus the year’s games and apps.',
   '2025': 'The pivot: Flutter apps and tools, no games at all.',
   '2023': 'The last of the hyper-casual run.',
-  '2022': 'The heaviest year of the run — a game roughly every three weeks.',
+  '2022': 'The heaviest year of the run — a game every three or four weeks.',
   '2021': 'Where the volume started.',
 }
 
