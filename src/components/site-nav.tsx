@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { nav } from '@/lib/site'
 
 /**
- * The nav marks where you are. Four links with no current-page state means the
+ * The nav marks where you are. Five links with no current-page state means the
  * reader has to remember what they clicked, and a project page has to say which
  * section it belongs to — so /projects/shadda keeps "projects" lit.
  */
