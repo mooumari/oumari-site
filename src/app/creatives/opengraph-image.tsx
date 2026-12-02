@@ -8,8 +8,8 @@ export const alt = `Ad creatives — ${site.name}`
 
 export default async function Image() {
   return renderOg({
-    eyebrow: `${archiveTotals.videos + featuredCount} ad videos · best IPM ${Math.round(archiveTotals.bestIpm)}`,
+    eyebrow: `${archiveTotals.videos + featuredCount} ad videos · ${archiveTotals.games + 2} games`,
     title: 'Ad creatives',
-    subtitle: 'Video ads for mobile games, with the install numbers each one earned in paid tests.',
+    subtitle: 'Video ads for mobile games: hook variants, win and fail endings, a playable, and the archive.',
   })
 }

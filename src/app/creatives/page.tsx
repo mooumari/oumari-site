@@ -10,7 +10,6 @@ import {
   featuredCount,
   featuredPoster,
   featuredVideo,
-  fmtInt,
   showcase,
 } from '@/lib/creatives'
 
@@ -19,7 +18,7 @@ const allGames = new Set([...archive.map((c) => c.game), ...featured.map((f) => 
 
 export const metadata: Metadata = {
   title: 'Ad creatives',
-  description: `${total} video ads for mobile games, from hook variants and playables to ${archiveTotals.videos} creatives tested in paid campaigns, with the IPM each one earned.`,
+  description: `${total} video ads for mobile games, from hook variants and playables to ${archiveTotals.videos} creatives tested in paid user-acquisition campaigns.`,
   alternates: { canonical: '/creatives' },
 }
 
@@ -30,8 +29,8 @@ export default function CreativesPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
       <PageHeader
-        eyebrow={`${total} ad videos · ${allGames} games · ${fmtInt(archiveTotals.installs)} paid installs`}
-        title="Video ads for mobile games, and the install numbers they brought back."
+        eyebrow={`${total} ad videos · ${allGames} games · 2021–2026`}
+        title="Video ads for mobile games, from the hook to the end card."
         lede="The archive is the ads I made for my own hyper-casual games and tested in paid campaigns through Homa. Best first: the newest work, then my pick of the archive, then everything else."
         aside={<Stats />}
       />
@@ -82,9 +81,9 @@ export default function CreativesPage() {
           <SectionHead label="Best of the archive" aside="picked by eye" />
           <p className="-mt-2 mb-6 max-w-2xl text-fine leading-relaxed text-faint">
             The twelve I would show first, chosen for how they look and how fast they hook. Tap any
-            ad to watch it with the numbers it earned in its test.
+            ad to watch it.
           </p>
-          <CreativeGrid items={top} metrics={false} />
+          <CreativeGrid items={top} />
         </section>
 
         {/* ── Everything ── */}
@@ -95,8 +94,9 @@ export default function CreativesPage() {
           />
           <p className="-mt-2 mb-8 max-w-2xl text-fine leading-relaxed text-faint">
             Every video creative from my Homa test campaigns (Android, mostly US), grouped by game,
-            best-looking games and videos first. Names follow concept and variant: C2 · V6 is the sixth variant of
-            the second idea, which is how most of the wins were found.
+            best-looking games and videos first. Names follow concept and variant: C2 · V6 is the
+            sixth variant of the second idea. Most ideas went through several cuts before one
+            stuck.
           </p>
           <div className="space-y-12">
             {groups.map((g) => (
@@ -105,8 +105,6 @@ export default function CreativesPage() {
                   <h3 className="display text-lg">{g.game}</h3>
                   <span className="tnum text-micro text-faint">
                     {g.creatives.length} video{g.creatives.length === 1 ? '' : 's'}
-                    {g.bestIpm != null ? ` · best IPM ${Math.round(g.bestIpm)}` : ''}
-                    {g.installs ? ` · ${fmtInt(g.installs)} installs` : ''}
                     {g.years.length ? ` · ${g.years.join(', ')}` : ''}
                   </span>
                 </div>
@@ -118,8 +116,7 @@ export default function CreativesPage() {
       </CreativeViewer>
 
       <p className="mb-16 border-t border-rule pt-6 text-fine leading-relaxed text-faint">
-        Archive figures are exactly as the ad network reported them, summed across every campaign a
-        video ran in; a dash means it never reported that number. The games themselves are on{' '}
+        Every archive video ran in a paid test campaign with Homa. The games themselves are on{' '}
         <Link
           href="/projects"
           className="text-ink underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent"
@@ -134,10 +131,10 @@ export default function CreativesPage() {
 
 function Stats() {
   const stats: [string, string][] = [
-    [String(Math.round(archiveTotals.bestIpm)), 'best IPM'],
-    [String(allGames), 'games'],
-    [fmtInt(archiveTotals.installs), 'installs'],
     [String(total), 'videos'],
+    [String(allGames), 'games'],
+    [String(featured.find((f) => f.slug === 'hungry-hole')?.cuts.length ?? 0), 'hook variants'],
+    ['1', 'playable ad'],
   ]
   return (
     <dl className="grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-4">

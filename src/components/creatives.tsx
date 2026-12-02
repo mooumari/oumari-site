@@ -7,8 +7,6 @@ import {
   archivePoster,
   archiveVideo,
   cutLabel,
-  fmtInt,
-  isProven,
 } from '@/lib/creatives'
 
 /* ── Reduced motion ─────────────────────────────────────────────────────── */
@@ -143,10 +141,10 @@ export function CreativeViewer({ children }: { children: ReactNode }) {
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close()
         }}
-        className="m-auto max-h-[94dvh] w-[min(56rem,94vw)] overflow-auto rounded-xl border border-rule bg-raised p-0 text-ink backdrop:bg-black/75"
+        className="m-auto max-h-[96dvh] w-[min(30rem,94vw)] overflow-auto rounded-xl border border-rule bg-raised p-0 text-ink backdrop:bg-black/80"
       >
         {current ? (
-          <div className="grid gap-5 p-4 sm:grid-cols-[minmax(0,22rem)_1fr] sm:p-5">
+          <div className="p-3 sm:p-4">
             <video
               key={current.id}
               src={archiveVideo(current)}
@@ -154,49 +152,38 @@ export function CreativeViewer({ children }: { children: ReactNode }) {
               controls
               autoPlay
               playsInline
-              className="aspect-[4/5] max-h-[70dvh] w-full rounded-lg bg-black object-contain"
+              className="aspect-[4/5] max-h-[72dvh] w-full rounded-lg bg-black object-contain"
             />
-            <div className="flex min-w-0 flex-col">
-              <div className="flex items-start gap-3">
-                <div className="min-w-0">
-                  <p className="label text-accent">{current.game}</p>
-                  <h3 className="display mt-2 text-2xl">{cutLabel(current)}</h3>
-                  <p className="mt-1.5 truncate text-fine text-faint">{current.name}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => dialog.current?.close()}
-                  className="ml-auto rounded-full px-2.5 py-1 text-fine text-muted ring-1 ring-rule hover:text-ink hover:ring-ink"
-                  aria-label="Close"
-                >
-                  ✕
-                </button>
-              </div>
-              <Metrics c={current} />
-              {!isProven(current) && current.ipm != null ? (
-                <p className="mt-3 text-fine leading-relaxed text-warn">
-                  Too little traffic in its test for this IPM to mean much.
+            <div className="mt-3.5 flex items-start gap-3 px-1">
+              <div className="min-w-0">
+                <p className="label text-accent">{current.game}</p>
+                <p className="mt-1.5 truncate text-fine text-muted">
+                  <span className="text-ink">{cutLabel(current)}</span>
+                  {current.year ? ` · ${current.year}` : ''} · {Math.round(current.seconds)}s
                 </p>
-              ) : null}
-              <p className="mt-4 text-fine leading-relaxed text-faint">
-                {current.year ? `Tested ${current.year}` : 'Tested'}
-                {current.tests > 1 ? ` across ${current.tests} campaigns` : ''} · {Math.round(current.seconds)}s ·
-                800×1000 feed format
-              </p>
-              {state && state.list.length > 1 ? (
-                <div className="mt-auto flex items-center gap-2 pt-6">
-                  <button type="button" onClick={() => step(-1)} className={navButton}>
-                    ← Prev
-                  </button>
-                  <button type="button" onClick={() => step(1)} className={navButton}>
-                    Next →
-                  </button>
-                  <span className="ml-auto tnum text-micro text-faint">
-                    {state.index + 1} / {state.list.length}
-                  </span>
-                </div>
-              ) : null}
+              </div>
+              <button
+                type="button"
+                onClick={() => dialog.current?.close()}
+                className="ml-auto rounded-full px-2.5 py-1 text-fine text-muted ring-1 ring-rule hover:text-ink hover:ring-ink"
+                aria-label="Close"
+              >
+                ✕
+              </button>
             </div>
+            {state && state.list.length > 1 ? (
+              <div className="mt-4 flex items-center gap-2 px-1 pb-1">
+                <button type="button" onClick={() => step(-1)} className={navButton}>
+                  ← Prev
+                </button>
+                <button type="button" onClick={() => step(1)} className={navButton}>
+                  Next →
+                </button>
+                <span className="tnum ml-auto text-micro text-faint">
+                  {state.index + 1} / {state.list.length}
+                </span>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </dialog>
@@ -207,25 +194,6 @@ export function CreativeViewer({ children }: { children: ReactNode }) {
 const navButton =
   'rounded-full px-3.5 py-1.5 text-fine text-ink ring-1 ring-rule transition-colors hover:ring-ink'
 
-function Metrics({ c }: { c: ArchiveCreative }) {
-  const cells: [string, string, string][] = [
-    ['IPM', c.ipm == null ? '—' : String(Math.round(c.ipm)), 'installs per 1,000 impressions'],
-    ['Installs', fmtInt(c.installs), 'paid, from this video'],
-  ]
-  if (c.ctr != null) cells.push(['CTR', `${c.ctr}%`, 'click-through rate'])
-  return (
-    <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule">
-      {cells.map(([k, v, hint]) => (
-        <div key={k} className="bg-raised px-3.5 py-3">
-          <dt className="label text-faint">{k}</dt>
-          <dd className="tnum mt-1 text-xl text-ink">{v}</dd>
-          <dd className="text-micro text-faint">{hint}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /* ── Cards ──────────────────────────────────────────────────────────────── */
 
 export function CreativeGrid({
@@ -233,15 +201,12 @@ export function CreativeGrid({
   rank = false,
   initial,
   dense = false,
-  metrics = true,
 }: {
   items: ArchiveCreative[]
   rank?: boolean
   /** Show this many, with a button for the rest. */
   initial?: number
   dense?: boolean
-  /** Numbers on the card. Off where the shelf is chosen by eye; the player still shows them. */
-  metrics?: boolean
 }) {
   const viewer = useContext(ViewerContext)
   const [expanded, setExpanded] = useState(false)
@@ -273,25 +238,6 @@ export function CreativeGrid({
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                {metrics ? (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2.5 pt-8 pb-2 text-white">
-                  {c.ipm != null && !isProven(c) ? (
-                    <p className="tnum flex items-baseline gap-1.5 opacity-75">
-                      <span className="text-fine">{Math.round(c.ipm)}</span>
-                      <span className="text-micro tracking-[0.12em]">IPM · low data</span>
-                    </p>
-                  ) : c.ipm != null ? (
-                    <p className="tnum flex items-baseline gap-1.5">
-                      <span className={dense ? 'text-base font-semibold' : 'text-2xl font-semibold'}>
-                        {Math.round(c.ipm)}
-                      </span>
-                      <span className="text-micro tracking-[0.12em] opacity-80">IPM</span>
-                    </p>
-                  ) : (
-                    <p className="text-micro opacity-70">no IPM reported</p>
-                  )}
-                </div>
-                ) : null}
                 {rank ? (
                   <span className="tnum absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-micro text-white">
                     #{i + 1}

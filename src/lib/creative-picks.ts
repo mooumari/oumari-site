@@ -1,7 +1,7 @@
 /**
  * Hand-picked, by eye. The archive is ordered by how good the ads look, not by how they tested:
  * production value, readability at feed size, and whether the first frames would stop a thumb.
- * The test numbers are still on every card; they just do not decide the order.
+ * No test numbers are shown on the page.
  */
 
 /** Games, best-looking first. */
@@ -48,7 +48,7 @@ export const SHOWCASE = [
   'cleievkzw02l3xk01osrvm3yn', // Spider Stealth · S1S_C1_V1_WW_VID_800x1000_21s
 ]
 
-/** Inside each game, these come first and in this order; anything unlisted follows by IPM. */
+/** Inside each game, these come first and in this order; anything unlisted follows by concept and variant. */
 export const LOOKS_FIRST = [
   'ckuz8laey10727951lvfkb3oxird', // Easy Climb · ECL_C4_V2_WW_VID_800x1000_15s
   'ckuz8ladr10727571lvfepz8zcvx', // Easy Climb · ECL_C4_V1_WW_VID_800x1000_15s

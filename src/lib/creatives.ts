@@ -2,12 +2,11 @@ import archiveData from '@/data/creatives.json'
 import { GAME_ORDER, LOOKS_FIRST, SHOWCASE } from '@/lib/creative-picks'
 
 /**
- * Video ads, the newest hand-picked work first and then everything that went
- * through a paid test.
+ * Video ads, the newest work first and then the archive, ordered by eye (see creative-picks.ts).
  *
- * The archive is the export of the Homa Lab test campaigns (Android, US/WW, 2021–2023): every
- * creative that had a video attached, deduplicated by file, with the numbers the ad network
- * reported. Nothing here is estimated — a blank means the network never supplied the figure.
+ * The archive is every video creative from my Homa Lab test campaigns (Android, 2021–2023),
+ * deduplicated by file. No test metrics are published: they are the ad network's data, and the
+ * page is ordered by how the ads look rather than how they tested.
  *
  * The video files are far too heavy for the repo, so they live in R2 behind media.mooumari.com,
  * transcoded for the web (archive at 480×600, the newer reels at 720×1280).
@@ -24,17 +23,6 @@ export interface ArchiveCreative {
   variant: number | null
   year: number | null
   seconds: number
-  /** Installs per 1,000 impressions, aggregated over every campaign the video ran in. */
-  ipm: number | null
-  /** Click-through rate, %. Only some campaigns reported it. */
-  ctr: number | null
-  installs: number | null
-  tests: number
-  /**
-   * Whether the video bought enough traffic ($40 and 40 installs) for its IPM to mean anything.
-   * Spend and CPI themselves are the ad network's commercial data, so only this verdict ships.
-   */
-  proven: boolean
 }
 
 export const archive = archiveData as ArchiveCreative[]
@@ -42,14 +30,12 @@ export const archive = archiveData as ArchiveCreative[]
 export const archiveVideo = (c: ArchiveCreative) => `${MEDIA}/archive/${c.id}.mp4`
 export const archivePoster = (c: ArchiveCreative) => `${MEDIA}/archive/${c.id}.jpg`
 
-/** Below the traffic threshold one lucky install swings IPM by tens, so those cards say so. */
-export const isProven = (c: ArchiveCreative) => c.proven
-
-const byIpm = (a: ArchiveCreative, b: ArchiveCreative) =>
-  (b.ipm ?? -1) - (a.ipm ?? -1) || (b.installs ?? 0) - (a.installs ?? 0)
-
 const byId = new Map(archive.map((c) => [c.id, c]))
 const lookRank = new Map(LOOKS_FIRST.map((id, i) => [id, i]))
+
+/** Unpicked videos follow in concept and variant order, the order they were made in. */
+const byConcept = (a: ArchiveCreative, b: ArchiveCreative) =>
+  (a.concept ?? 99) - (b.concept ?? 99) || (a.variant ?? 99) - (b.variant ?? 99) || a.seconds - b.seconds
 
 /** The hand-picked lead shelf, in the order it was picked. */
 export function showcase() {
@@ -60,15 +46,10 @@ export interface GameGroup {
   game: string
   slug: string
   creatives: ArchiveCreative[]
-  bestIpm: number | null
-  installs: number
   years: number[]
 }
 
-/**
- * Every game in the hand-picked order. Inside a game the picked videos lead, in their order;
- * the rest follow, proven ones first and then by IPM.
- */
+/** Every game in the hand-picked order; inside a game the picked videos lead, in their order. */
 export function archiveByGame(): GameGroup[] {
   const groups = new Map<string, ArchiveCreative[]>()
   for (const c of archive) groups.set(c.game, [...(groups.get(c.game) ?? []), c])
@@ -78,30 +59,20 @@ export function archiveByGame(): GameGroup[] {
   }
   return [...groups.entries()]
     .sort(([a], [b]) => gameRank(a) - gameRank(b))
-    .map(([game, creatives]) => {
-      const sorted = [...creatives].sort(
+    .map(([game, creatives]) => ({
+      game,
+      slug: creatives[0].gameSlug,
+      creatives: [...creatives].sort(
         (a, b) =>
-          (lookRank.get(a.id) ?? Infinity) - (lookRank.get(b.id) ?? Infinity) ||
-          Number(isProven(b)) - Number(isProven(a)) ||
-          byIpm(a, b)
-      )
-      const proven = creatives.filter(isProven).sort(byIpm)
-      return {
-        game,
-        slug: creatives[0].gameSlug,
-        creatives: sorted,
-        bestIpm: proven[0]?.ipm ?? null,
-        installs: creatives.reduce((sum, c) => sum + (c.installs ?? 0), 0),
-        years: [...new Set(creatives.map((c) => c.year).filter((y): y is number => y != null))].sort(),
-      }
-    })
+          (lookRank.get(a.id) ?? Infinity) - (lookRank.get(b.id) ?? Infinity) || byConcept(a, b)
+      ),
+      years: [...new Set(creatives.map((c) => c.year).filter((y): y is number => y != null))].sort(),
+    }))
 }
 
 export const archiveTotals = {
   videos: archive.length,
   games: new Set(archive.map((c) => c.game)).size,
-  installs: archive.reduce((sum, c) => sum + (c.installs ?? 0), 0),
-  bestIpm: Math.max(...archive.filter(isProven).map((c) => c.ipm ?? 0)),
 }
 
 /* ── The newest work ─────────────────────────────────────────────────────── */
@@ -181,8 +152,8 @@ export const featured: FeaturedCreative[] = [
     year: 2026,
     title: 'A fail cut, and the playable',
     pitch:
-      'The original 2023 ad for this game reached an IPM of 51 over 456 installs. I rebuilt it ' +
-      'as a fail video and as a single-file playable ad, the format networks actually serve.',
+      'I first made ads for this game in 2023 (they are in the archive below). This time it is ' +
+      'a fail video, and a single-file playable ad: the format networks actually serve.',
     cuts: [
       {
         key: 'stretchmultiply-fail',
@@ -198,7 +169,6 @@ export const featuredCount = featured.reduce((n, f) => n + f.cuts.length, 0)
 
 /* ── Formatting ─────────────────────────────────────────────────────────── */
 
-export const fmtInt = (n: number | null) => (n == null ? '—' : Math.round(n).toLocaleString('en-US'))
 
 export const cutLabel = (c: ArchiveCreative) =>
   c.concept != null ? `Concept ${c.concept} · V${c.variant}` : c.name
