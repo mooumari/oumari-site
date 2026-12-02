@@ -26,13 +26,15 @@ export interface ArchiveCreative {
   seconds: number
   /** Installs per 1,000 impressions, aggregated over every campaign the video ran in. */
   ipm: number | null
-  /** Cost per install, USD. */
-  cpi: number | null
   /** Click-through rate, %. Only some campaigns reported it. */
   ctr: number | null
-  spend: number | null
   installs: number | null
   tests: number
+  /**
+   * Whether the video bought enough traffic ($40 and 40 installs) for its IPM to mean anything.
+   * Spend and CPI themselves are the ad network's commercial data, so only this verdict ships.
+   */
+  proven: boolean
 }
 
 export const archive = archiveData as ArchiveCreative[]
@@ -40,15 +42,8 @@ export const archive = archiveData as ArchiveCreative[]
 export const archiveVideo = (c: ArchiveCreative) => `${MEDIA}/archive/${c.id}.mp4`
 export const archivePoster = (c: ArchiveCreative) => `${MEDIA}/archive/${c.id}.jpg`
 
-/**
- * A creative counts as proven only once it has bought real traffic. Below this, a single lucky
- * install swings the IPM by double digits, so those cards say "low spend" instead of bragging.
- */
-const MIN_SPEND = 40
-const MIN_INSTALLS = 40
-
-export const isProven = (c: ArchiveCreative) =>
-  c.ipm != null && (c.spend ?? 0) >= MIN_SPEND && (c.installs ?? 0) >= MIN_INSTALLS
+/** Below the traffic threshold one lucky install swings IPM by tens, so those cards say so. */
+export const isProven = (c: ArchiveCreative) => c.proven
 
 const byIpm = (a: ArchiveCreative, b: ArchiveCreative) =>
   (b.ipm ?? -1) - (a.ipm ?? -1) || (b.installs ?? 0) - (a.installs ?? 0)
@@ -105,7 +100,6 @@ export function archiveByGame(): GameGroup[] {
 export const archiveTotals = {
   videos: archive.length,
   games: new Set(archive.map((c) => c.game)).size,
-  spend: archive.reduce((sum, c) => sum + (c.spend ?? 0), 0),
   installs: archive.reduce((sum, c) => sum + (c.installs ?? 0), 0),
   bestIpm: Math.max(...archive.filter(isProven).map((c) => c.ipm ?? 0)),
 }
@@ -203,9 +197,6 @@ export const featured: FeaturedCreative[] = [
 export const featuredCount = featured.reduce((n, f) => n + f.cuts.length, 0)
 
 /* ── Formatting ─────────────────────────────────────────────────────────── */
-
-export const fmtUsd = (n: number | null, digits = 2) =>
-  n == null ? '—' : `$${n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`
 
 export const fmtInt = (n: number | null) => (n == null ? '—' : Math.round(n).toLocaleString('en-US'))
 

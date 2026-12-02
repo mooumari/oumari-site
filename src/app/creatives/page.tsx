@@ -19,7 +19,7 @@ const allGames = new Set([...archive.map((c) => c.game), ...featured.map((f) => 
 
 export const metadata: Metadata = {
   title: 'Ad creatives',
-  description: `${total} video ads for mobile games, from hook variants and playables to ${archiveTotals.videos} creatives tested in paid campaigns, with the IPM and CPI each one earned.`,
+  description: `${total} video ads for mobile games, from hook variants and playables to ${archiveTotals.videos} creatives tested in paid campaigns, with the IPM each one earned.`,
   alternates: { canonical: '/creatives' },
 }
 
@@ -32,7 +32,7 @@ export default function CreativesPage() {
       <PageHeader
         eyebrow={`${total} ad videos · ${allGames} games · ${fmtInt(archiveTotals.installs)} paid installs`}
         title="Video ads for mobile games, and the install numbers they brought back."
-        lede="The archive is the ads I made for my own hyper-casual games and tested with real spend through Homa. Best first: the newest work, then my pick of the archive, then everything else."
+        lede="The archive is the ads I made for my own hyper-casual games and tested in paid campaigns through Homa. Best first: the newest work, then my pick of the archive, then everything else."
         aside={<Stats />}
       />
 
@@ -135,7 +135,7 @@ export default function CreativesPage() {
 function Stats() {
   const stats: [string, string][] = [
     [String(Math.round(archiveTotals.bestIpm)), 'best IPM'],
-    [`$${fmtInt(archiveTotals.spend)}`, 'paid test spend'],
+    [String(allGames), 'games'],
     [fmtInt(archiveTotals.installs), 'installs'],
     [String(total), 'videos'],
   ]

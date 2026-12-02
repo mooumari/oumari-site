@@ -8,7 +8,6 @@ import {
   archiveVideo,
   cutLabel,
   fmtInt,
-  fmtUsd,
   isProven,
 } from '@/lib/creatives'
 
@@ -176,7 +175,7 @@ export function CreativeViewer({ children }: { children: ReactNode }) {
               <Metrics c={current} />
               {!isProven(current) && current.ipm != null ? (
                 <p className="mt-3 text-fine leading-relaxed text-warn">
-                  Under $40 of spend or 40 installs: too little traffic for this IPM to mean much.
+                  Too little traffic in its test for this IPM to mean much.
                 </p>
               ) : null}
               <p className="mt-4 text-fine leading-relaxed text-faint">
@@ -211,9 +210,7 @@ const navButton =
 function Metrics({ c }: { c: ArchiveCreative }) {
   const cells: [string, string, string][] = [
     ['IPM', c.ipm == null ? '—' : String(Math.round(c.ipm)), 'installs per 1,000 impressions'],
-    ['CPI', fmtUsd(c.cpi), 'cost per install'],
     ['Installs', fmtInt(c.installs), 'paid, from this video'],
-    ['Spend', fmtUsd(c.spend, 0), 'test budget behind it'],
   ]
   if (c.ctr != null) cells.push(['CTR', `${c.ctr}%`, 'click-through rate'])
   return (
@@ -281,7 +278,7 @@ export function CreativeGrid({
                   {c.ipm != null && !isProven(c) ? (
                     <p className="tnum flex items-baseline gap-1.5 opacity-75">
                       <span className="text-fine">{Math.round(c.ipm)}</span>
-                      <span className="text-micro tracking-[0.12em]">IPM · low spend</span>
+                      <span className="text-micro tracking-[0.12em]">IPM · low data</span>
                     </p>
                   ) : c.ipm != null ? (
                     <p className="tnum flex items-baseline gap-1.5">
@@ -289,9 +286,6 @@ export function CreativeGrid({
                         {Math.round(c.ipm)}
                       </span>
                       <span className="text-micro tracking-[0.12em] opacity-80">IPM</span>
-                      {!dense && c.cpi != null ? (
-                        <span className="ml-auto text-micro opacity-80">{fmtUsd(c.cpi)} CPI</span>
-                      ) : null}
                     </p>
                   ) : (
                     <p className="text-micro opacity-70">no IPM reported</p>
