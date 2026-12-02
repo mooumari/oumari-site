@@ -35,4 +35,16 @@ export const experiments: Experiment[] = [
     year: 2026,
     href: '/experiments/captions',
   },
+  {
+    slug: 'stretch-multiply',
+    name: 'Stretch & Multiply',
+    blurb: 'Drag and tilt a bar to multiply falling balls and smash through the crates.',
+    detail:
+      'A playable-ad prototype in a single HTML file: hand-rolled 2D physics on a canvas, and ' +
+      'every sound synthesised in code, with no audio files. It starts aimed the wrong way on ' +
+      'purpose. Fixing that is the tutorial.',
+    stack: 'Canvas · Web Audio · vanilla JS',
+    year: 2026,
+    href: '/experiments/stretch-multiply',
+  },
 ]

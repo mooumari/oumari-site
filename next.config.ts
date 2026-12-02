@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
           source: '/experiments/captions',
           destination: '/experiments/captions/index.html',
         },
+        {
+          source: '/experiments/stretch-multiply',
+          destination: '/experiments/stretch-multiply/index.html',
+        },
       ],
       afterFiles: [],
       fallback: [],
