@@ -1,4 +1,5 @@
 import archiveData from '@/data/creatives.json'
+import { GAME_ORDER, LOOKS_FIRST, SHOWCASE } from '@/lib/creative-picks'
 
 /**
  * Video ads, the newest hand-picked work first and then everything that went
@@ -41,7 +42,7 @@ export const archivePoster = (c: ArchiveCreative) => `${MEDIA}/archive/${c.id}.j
 
 /**
  * A creative counts as proven only once it has bought real traffic. Below this, a single lucky
- * install swings the IPM by double digits, and ranking on it would be ranking on noise.
+ * install swings the IPM by double digits, so those cards say "low spend" instead of bragging.
  */
 const MIN_SPEND = 40
 const MIN_INSTALLS = 40
@@ -52,18 +53,12 @@ export const isProven = (c: ArchiveCreative) =>
 const byIpm = (a: ArchiveCreative, b: ArchiveCreative) =>
   (b.ipm ?? -1) - (a.ipm ?? -1) || (b.installs ?? 0) - (a.installs ?? 0)
 
-/** The best performers, at most `perGame` from any one game so a single title cannot fill the shelf. */
-export function topPerformers(count = 12, perGame = 2) {
-  const taken = new Map<string, number>()
-  const out: ArchiveCreative[] = []
-  for (const c of archive.filter(isProven).sort(byIpm)) {
-    const n = taken.get(c.game) ?? 0
-    if (n >= perGame) continue
-    taken.set(c.game, n + 1)
-    out.push(c)
-    if (out.length === count) break
-  }
-  return out
+const byId = new Map(archive.map((c) => [c.id, c]))
+const lookRank = new Map(LOOKS_FIRST.map((id, i) => [id, i]))
+
+/** The hand-picked lead shelf, in the order it was picked. */
+export function showcase() {
+  return SHOWCASE.map((id) => byId.get(id)).filter((c): c is ArchiveCreative => c != null)
 }
 
 export interface GameGroup {
@@ -75,25 +70,36 @@ export interface GameGroup {
   years: number[]
 }
 
-/** Every game, ordered by its best reliable IPM; inside a game, best video first. */
+/**
+ * Every game in the hand-picked order. Inside a game the picked videos lead, in their order;
+ * the rest follow, proven ones first and then by IPM.
+ */
 export function archiveByGame(): GameGroup[] {
   const groups = new Map<string, ArchiveCreative[]>()
   for (const c of archive) groups.set(c.game, [...(groups.get(c.game) ?? []), c])
+  const gameRank = (g: string) => {
+    const i = GAME_ORDER.indexOf(g)
+    return i === -1 ? GAME_ORDER.length : i
+  }
   return [...groups.entries()]
+    .sort(([a], [b]) => gameRank(a) - gameRank(b))
     .map(([game, creatives]) => {
-      // Proven creatives first, then the ones whose IPM rests on too little spend to rank.
+      const sorted = [...creatives].sort(
+        (a, b) =>
+          (lookRank.get(a.id) ?? Infinity) - (lookRank.get(b.id) ?? Infinity) ||
+          Number(isProven(b)) - Number(isProven(a)) ||
+          byIpm(a, b)
+      )
       const proven = creatives.filter(isProven).sort(byIpm)
-      const rest = creatives.filter((c) => !isProven(c)).sort(byIpm)
       return {
         game,
         slug: creatives[0].gameSlug,
-        creatives: [...proven, ...rest],
+        creatives: sorted,
         bestIpm: proven[0]?.ipm ?? null,
         installs: creatives.reduce((sum, c) => sum + (c.installs ?? 0), 0),
         years: [...new Set(creatives.map((c) => c.year).filter((y): y is number => y != null))].sort(),
       }
     })
-    .sort((a, b) => (b.bestIpm ?? -1) - (a.bestIpm ?? -1) || b.installs - a.installs)
 }
 
 export const archiveTotals = {

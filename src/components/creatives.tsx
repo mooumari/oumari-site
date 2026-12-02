@@ -236,12 +236,15 @@ export function CreativeGrid({
   rank = false,
   initial,
   dense = false,
+  metrics = true,
 }: {
   items: ArchiveCreative[]
   rank?: boolean
   /** Show this many, with a button for the rest. */
   initial?: number
   dense?: boolean
+  /** Numbers on the card. Off where the shelf is chosen by eye; the player still shows them. */
+  metrics?: boolean
 }) {
   const viewer = useContext(ViewerContext)
   const [expanded, setExpanded] = useState(false)
@@ -273,6 +276,7 @@ export function CreativeGrid({
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
+                {metrics ? (
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2.5 pt-8 pb-2 text-white">
                   {c.ipm != null && !isProven(c) ? (
                     <p className="tnum flex items-baseline gap-1.5 opacity-75">
@@ -293,6 +297,7 @@ export function CreativeGrid({
                     <p className="text-micro opacity-70">no IPM reported</p>
                   )}
                 </div>
+                ) : null}
                 {rank ? (
                   <span className="tnum absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-micro text-white">
                     #{i + 1}

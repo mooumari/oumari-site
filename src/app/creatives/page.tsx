@@ -11,7 +11,7 @@ import {
   featuredPoster,
   featuredVideo,
   fmtInt,
-  topPerformers,
+  showcase,
 } from '@/lib/creatives'
 
 const total = archiveTotals.videos + featuredCount
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 export default function CreativesPage() {
-  const top = topPerformers(12, 2)
+  const top = showcase()
   const groups = archiveByGame()
 
   return (
@@ -32,7 +32,7 @@ export default function CreativesPage() {
       <PageHeader
         eyebrow={`${total} ad videos · ${allGames} games · ${fmtInt(archiveTotals.installs)} paid installs`}
         title="Video ads for mobile games, and the install numbers they brought back."
-        lede="The archive is the ads I made for my own hyper-casual games and tested with real spend through Homa. Best first: the newest work, then the creatives that won their tests, then everything else."
+        lede="The archive is the ads I made for my own hyper-casual games and tested with real spend through Homa. Best first: the newest work, then my pick of the archive, then everything else."
         aside={<Stats />}
       />
 
@@ -77,15 +77,14 @@ export default function CreativesPage() {
       </section>
 
       <CreativeViewer>
-        {/* ── Proven in market ── */}
+        {/* ── Picked by eye ── */}
         <section className="mb-16">
-          <SectionHead label="Best in paid tests" aside="ranked by IPM · max 2 per game" />
+          <SectionHead label="Best of the archive" aside="picked by eye" />
           <p className="-mt-2 mb-6 max-w-2xl text-fine leading-relaxed text-faint">
-            IPM is installs per 1,000 impressions: how often an ad turns a view into a player.
-            Only creatives with at least $40 of spend and 40 installs are ranked here, so one lucky
-            day cannot top the list. Tap any ad to watch it with its full numbers.
+            The twelve I would show first, chosen for how they look and how fast they hook. Tap any
+            ad to watch it with the numbers it earned in its test.
           </p>
-          <CreativeGrid items={top} rank />
+          <CreativeGrid items={top} metrics={false} />
         </section>
 
         {/* ── Everything ── */}
@@ -95,8 +94,8 @@ export default function CreativesPage() {
             aside={`${archiveTotals.videos} videos · ${archiveTotals.games} games · 2021–2023`}
           />
           <p className="-mt-2 mb-8 max-w-2xl text-fine leading-relaxed text-faint">
-            Every video creative from my Homa test campaigns (Android, mostly US), grouped by game
-            and best game first. Names follow concept and variant: C2 · V6 is the sixth variant of
+            Every video creative from my Homa test campaigns (Android, mostly US), grouped by game,
+            best-looking games and videos first. Names follow concept and variant: C2 · V6 is the sixth variant of
             the second idea, which is how most of the wins were found.
           </p>
           <div className="space-y-12">
