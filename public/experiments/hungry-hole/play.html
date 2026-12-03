@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Hungry Hole · playable ad</title>
+<meta name="description" content="Hungry Hole, a playable ad built in Unity with Luna.">
+<style>
+  /*
+   * Portrait frame for the Luna build. The playable lays itself out to its viewport, so on a wide
+   * screen it would render landscape; inside a 9:16 iframe it gets a phone-shaped viewport instead.
+   * On a phone held upright the frame simply fills the screen.
+   *
+   * index.html is patched once for this: its _isInsideIframe() now returns false. Unpatched, a
+   * framed build waits for the Luna Playground editor to send the start events and never loads.
+   */
+  html, body { margin: 0; height: 100%; background: #0e0e10; overflow: hidden; }
+  body { display: grid; place-items: center; font: 500 13px/1 system-ui, -apple-system, sans-serif; }
+  .frame {
+    height: min(100dvh - 48px, 900px);
+    aspect-ratio: 9 / 16;
+    max-width: calc(100vw - 32px);
+    border: 0; border-radius: 28px; display: block; background: #000;
+    box-shadow: 0 0 0 8px #1c1c20, 0 30px 80px rgba(0, 0, 0, .6);
+  }
+  .back {
+    position: fixed; top: 20px; left: 20px; color: #a1a1aa; text-decoration: none;
+    padding: 8px 12px; border-radius: 999px; background: #1c1c20;
+  }
+  .back:hover { color: #fff; }
+  /* Upright phones (and any viewport already taller than 9:16): fill the screen, no chrome. */
+  @media (max-aspect-ratio: 9 / 16), (max-width: 520px) {
+    .frame { width: 100vw; height: 100dvh; max-width: none; border-radius: 0; box-shadow: none; }
+    .back { display: none; }
+  }
+</style>
+</head>
+<body>
+  <a class="back" href="/creatives">← Creatives</a>
+  <iframe class="frame" src="/experiments/hungry-hole/index.html" title="Hungry Hole playable ad"
+    allow="autoplay; fullscreen; gamepad"></iframe>
+</body>
+</html>

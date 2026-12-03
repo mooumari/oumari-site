@@ -7,20 +7,6 @@ const nextConfig: NextConfig = {
     ],
   },
   /**
-   * Hungry Hole is a Luna/Unity playable whose loader fetches assets relative to the page URL
-   * (and ignores <base>), so a rewrite would resolve them against /experiments/. Redirect to the
-   * real file instead, so the browser's URL sits inside the build's folder.
-   */
-  async redirects() {
-    return [
-      {
-        source: '/experiments/hungry-hole',
-        destination: '/experiments/hungry-hole/index.html',
-        permanent: false,
-      },
-    ]
-  },
-  /**
    * Experiments are separate Vite builds copied into public/, not Next routes. Next serves
    * public/ verbatim but does no directory-index resolution, so /experiments/captions/index.html
    * resolves while the bare /experiments/captions 404s. This is the only wiring they need.
@@ -39,6 +25,13 @@ const nextConfig: NextConfig = {
         {
           source: '/experiments/stretch-multiply',
           destination: '/experiments/stretch-multiply/index.html',
+        },
+        {
+          // Not the build's own index.html: play.html frames it in a 9:16 iframe so it renders
+          // portrait on desktop. The iframe loads index.html by its real URL, which the Luna loader
+          // needs, since it fetches assets relative to the page and ignores <base>.
+          source: '/experiments/hungry-hole',
+          destination: '/experiments/hungry-hole/play.html',
         },
       ],
       afterFiles: [],
