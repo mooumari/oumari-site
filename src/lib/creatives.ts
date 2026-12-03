@@ -146,6 +146,7 @@ export const featured: FeaturedCreative[] = [
         note: 'Merges early, boss survives: “So close!” sells the retry.',
       },
     ],
+    playable: '/experiments/crowd-titan',
   },
   {
     slug: 'stretch-multiply',

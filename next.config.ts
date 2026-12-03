@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
           source: '/experiments/hungry-hole',
           destination: '/experiments/hungry-hole/play.html',
         },
+        {
+          // Same Luna setup as Hungry Hole: a portrait frame around a patched index.html.
+          source: '/experiments/crowd-titan',
+          destination: '/experiments/crowd-titan/play.html',
+        },
       ],
       afterFiles: [],
       fallback: [],
