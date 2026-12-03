@@ -134,7 +134,7 @@ function Stats() {
     [String(total), 'videos'],
     [String(allGames), 'games'],
     [String(featured.find((f) => f.slug === 'hungry-hole')?.cuts.length ?? 0), 'hook variants'],
-    ['1', 'playable ad'],
+    [String(featured.filter((f) => f.playable).length), 'playable ads'],
   ]
   return (
     <dl className="grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-4">

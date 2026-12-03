@@ -123,6 +123,7 @@ export const featured: FeaturedCreative[] = [
         note: '“Catch him!” The thief gets away, and the end card says so: “So close… can you?”',
       },
     ],
+    playable: '/experiments/hungry-hole',
   },
   {
     slug: 'crowd-titan',
