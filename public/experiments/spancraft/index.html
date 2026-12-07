@@ -1,0 +1,3534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SpanCraft — 2D Bridge Physics Game</title>
+<style>
+  :root {
+    --bg-dark: #0f172a;
+    --panel-bg: rgba(255, 255, 255, 0.94);
+    --panel-border: rgba(15, 23, 42, 0.1);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --green: #16a34a;
+    --green-hover: #15803d;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+  }
+
+  #game-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #334155 0%, #0f172a 100%);
+  }
+
+  #canvas-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  canvas {
+    display: block;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    border-radius: 12px;
+    cursor: crosshair;
+    background: #bae6fd;
+  }
+
+  /* Top HUD Stack (HUD + Status Banner never overlap) */
+  .top-stack {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1170px, calc(100vw - 24px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  .top-hud {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .hud-card {
+    pointer-events: auto;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 7px 13px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-right: 8px;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+  }
+
+  .level-pills {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .level-pill {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .level-pill:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+  }
+
+  .level-pill.active {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+  }
+
+  .level-pill .pill-stars {
+    font-size: 10px;
+    color: #f59e0b;
+    letter-spacing: -1px;
+  }
+  .level-pill.active .pill-stars {
+    color: #fde047;
+  }
+
+  /* Budget Widget */
+  .budget-box {
+    min-width: 215px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 11px;
+  }
+
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .budget-amount {
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+  }
+
+  .budget-amount.warning {
+    color: #d97706;
+  }
+
+  .budget-amount.danger {
+    color: #dc2626;
+  }
+
+  .budget-limit {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+
+  .budget-bar-wrap {
+    position: relative;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: visible;
+  }
+
+  .budget-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    transition: width 0.15s ease, background 0.15s ease;
+  }
+
+  .star-tick {
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 15px;
+    background: #64748b;
+    border-radius: 1px;
+  }
+
+  .star-tick-label {
+    position: absolute;
+    top: 11px;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+  }
+
+  /* Info chip */
+  .vehicle-chip {
+    display: flex;
+    flex-direction: column;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .vehicle-chip strong {
+    font-size: 13px;
+    color: #0f172a;
+  }
+  .vehicle-chip span {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Action Buttons */
+  .action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-test {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    min-width: 112px;
+    justify-content: center;
+  }
+
+  .btn-test:hover {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    transform: translateY(-1px);
+  }
+
+  .btn-test.testing {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+  }
+
+  .btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .btn-secondary:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .btn-reset {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+
+  .btn-reset:hover {
+    background: #fee2e2;
+  }
+
+  .btn-icon {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  /* Bottom Material Toolbar */
+  .bottom-hud {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .toolbar-card {
+    pointer-events: auto;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 8px 10px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mat-btn {
+    border: 2px solid transparent;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 7px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+
+  .mat-btn:hover {
+    background: #f1f5f9;
+    transform: translateY(-1px);
+  }
+
+  .mat-btn.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+  }
+
+  .mat-btn.eraser.active {
+    background: #fef2f2;
+    border-color: #ef4444;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.18);
+  }
+
+  .mat-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .swatch-road {
+    background: #334155;
+    border-bottom: 4px solid #1e293b;
+    position: relative;
+  }
+  .swatch-road::after {
+    content: "";
+    width: 18px;
+    height: 3px;
+    background: #facc15;
+    border-radius: 2px;
+  }
+
+  .swatch-wood {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border: 2px solid #78350f;
+  }
+
+  .swatch-steel {
+    background: linear-gradient(135deg, #64748b, #475569);
+    border: 2px solid #1e293b;
+    color: #e2e8f0;
+    font-size: 11px;
+  }
+
+  .swatch-eraser {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 2px solid #fca5a5;
+    font-size: 16px;
+  }
+
+  .mat-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+
+  .mat-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .mat-key {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  .mat-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .stress-legend {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .stress-gradient {
+    width: 72px;
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #22c55e 0%, #eab308 55%, #ef4444 100%);
+  }
+
+  /* Status Banner (Failure / Slow-mo) */
+  #status-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .slowmo-badge {
+    background: rgba(220, 38, 38, 0.92);
+    color: white;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45);
+    display: none;
+    align-items: center;
+    gap: 7px;
+    animation: pulseBadge 0.8s infinite alternate;
+  }
+
+  @keyframes pulseBadge {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.05); opacity: 1; }
+  }
+
+  .fail-toast {
+    pointer-events: auto;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* Modal Overlay (Level Complete) */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    animation: fadeIn 0.22s ease;
+  }
+
+  .modal-backdrop.visible {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-card {
+    background: #ffffff;
+    width: min(440px, 92vw);
+    border-radius: 24px;
+    padding: 28px 30px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    animation: popIn 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.86) translateY(14px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .modal-tag {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+  }
+
+  .modal-subtitle {
+    margin: 4px 0 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px 0 20px;
+  }
+
+  .star-big {
+    font-size: 52px;
+    line-height: 1;
+    color: #e2e8f0;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    transform: scale(0.85);
+    transition: all 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.35);
+  }
+
+  .star-big.earned {
+    color: #facc15;
+    text-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
+    transform: scale(1.08);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .thresholds-note {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .modal-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 1040px) {
+    .vehicle-chip, .stress-legend {
+      display: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .top-hud {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="game-wrapper">
+  <!-- Top HUD + Status Stack -->
+  <div class="top-stack">
+    <div class="top-hud">
+      <div class="hud-card">
+        <div class="brand-title">
+          <span class="brand-icon">▲</span>
+          <span>SpanCraft</span>
+        </div>
+        <div class="level-pills" id="level-pills"></div>
+        <div class="vehicle-chip">
+          <strong id="hud-level-name">1. Sunny Creek</strong>
+          <span id="hud-vehicle-info">Vehicle: Compact Car (Light)</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="budget-box">
+          <div class="budget-row">
+            <span>Cost: <span class="budget-amount" id="hud-cost">$0</span></span>
+            <span class="budget-limit">Budget: <span id="hud-budget">$1,600</span></span>
+          </div>
+          <div class="budget-bar-wrap" id="budget-bar-wrap">
+            <div class="budget-bar-fill" id="budget-bar-fill"></div>
+            <div class="star-tick" id="tick-3star" title="3-Star Threshold"></div>
+            <div class="star-tick-label" id="label-3star">3★</div>
+            <div class="star-tick" id="tick-2star" title="2-Star Threshold"></div>
+            <div class="star-tick-label" id="label-2star">2★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-card action-group">
+        <button class="btn btn-test" id="btn-test" title="Test Bridge (Space)">
+          <span id="btn-test-icon">▶</span>
+          <span id="btn-test-label">Test</span>
+        </button>
+        <button class="btn btn-secondary" id="btn-undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button class="btn btn-reset" id="btn-reset" title="Reset Bridge">↺ Reset</button>
+        <button class="btn btn-secondary btn-icon" id="btn-grid" title="Toggle Grid Snap (G)">⊞</button>
+        <button class="btn btn-secondary btn-icon" id="btn-sound" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Status / Slow-mo / Crash Toast -->
+    <div id="status-banner">
+      <div class="slowmo-badge" id="slowmo-badge">● STRUCTURAL FAILURE — SLOW MOTION</div>
+      <div class="fail-toast" id="fail-toast">
+        <span id="fail-msg">Bridge collapsed! Reinforce high-stress red beams with triangles.</span>
+        <button class="btn btn-test testing" id="btn-edit-retry" style="padding:6px 12px; min-width:auto; font-size:12.5px;">✎ Edit Bridge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Canvas -->
+  <div id="canvas-container">
+    <canvas id="game-canvas" width="1200" height="700"></canvas>
+  </div>
+
+  <!-- Bottom Material Toolbar -->
+  <div class="bottom-hud" id="bottom-hud">
+    <div class="toolbar-card">
+      <button class="mat-btn active" data-mat="road" id="mat-road">
+        <div class="mat-swatch swatch-road"></div>
+        <div class="mat-info">
+          <div class="mat-name">Road <span class="mat-key">1</span></div>
+          <div class="mat-meta">$2.0/m · Deck for cars</div>
+        </div>
+      </button>
+
+      <button class="mat-btn" data-mat="wood" id="mat-wood">
+        <div class="mat-swatch swatch-wood"></div>
+        <div class="mat-info">
+          <div class="mat-name">Wood Beam <span class="mat-key">2</span></div>
+          <div class="mat-meta">$1.0/m · Light truss</div>
+        </div>
+      </button>
+
+      <button class="mat-btn" data-mat="steel" id="mat-steel">
+        <div class="mat-swatch swatch-steel">I</div>
+        <div class="mat-info">
+          <div class="mat-name">Steel Beam <span class="mat-key">3</span></div>
+          <div class="mat-meta">$2.6/m · Heavy strength</div>
+        </div>
+      </button>
+
+      <button class="mat-btn eraser" data-mat="delete" id="mat-delete" title="Click beam to delete (or Right-Click anytime)">
+        <div class="mat-swatch swatch-eraser">✕</div>
+        <div class="mat-info">
+          <div class="mat-name">Delete <span class="mat-key">4</span></div>
+          <div class="mat-meta">Or Right-Click</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="toolbar-card stress-legend">
+      <span>Stress:</span>
+      <span>Low</span>
+      <div class="stress-gradient"></div>
+      <span>Snap!</span>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div class="modal-backdrop" id="win-modal">
+    <div class="modal-card">
+      <div class="modal-tag" id="modal-tag">Level Complete</div>
+      <h2 class="modal-title" id="modal-title">Sunny Creek Cleared!</h2>
+      <p class="modal-subtitle" id="modal-subtitle">Your bridge carried the vehicle safely across!</p>
+
+      <div class="stars-row">
+        <div class="star-big" id="win-star-1">★</div>
+        <div class="star-big" id="win-star-2">★</div>
+        <div class="star-big" id="win-star-3">★</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Bridge Cost</span>
+          <span class="stat-value" id="stat-cost">$920</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Saved</span>
+          <span class="stat-value" id="stat-saved" style="color:#16a34a;">$680</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Max Stress</span>
+          <span class="stat-value" id="stat-stress">62%</span>
+        </div>
+      </div>
+
+      <div class="thresholds-note" id="stat-thresholds">
+        ★★★ ≤ $1,050 &nbsp;·&nbsp; ★★ ≤ $1,350 &nbsp;·&nbsp; ★ ≤ $1,600
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-improve">✎ Improve Design</button>
+        <button class="btn btn-test" id="btn-next-level">Next Level →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ============================================================================
+  // CONSTANTS & MATERIAL DEFINITIONS
+  // ============================================================================
+  const LOGICAL_W = 1200;
+  const LOGICAL_H = 700;
+  const GRID_SIZE = 20;
+  const GRAVITY = 500; // px / s^2
+  const WATER_Y = 628;
+
+  const MATERIALS = {
+    road: {
+      id: "road",
+      name: "Road",
+      costPerPx: 2.0,
+      maxLength: 145,
+      minLength: 28,
+      linearMass: 0.14,
+      ea: 3100000,       // Axial stiffness (EA): F = (EA / L0) * (L - L0)
+      maxForce: 95000,   // Breaking axial load
+      isRoad: true,
+      thickness: 10,
+      color: "#334155"
+    },
+    wood: {
+      id: "wood",
+      name: "Wood Beam",
+      costPerPx: 1.0,
+      maxLength: 168,
+      minLength: 26,
+      linearMass: 0.075,
+      ea: 2350000,
+      maxForce: 82000,
+      isRoad: false,
+      thickness: 8,
+      color: "#c2711d"
+    },
+    steel: {
+      id: "steel",
+      name: "Steel Beam",
+      costPerPx: 2.6,
+      maxLength: 195,
+      minLength: 26,
+      linearMass: 0.17,
+      ea: 7200000,
+      maxForce: 225000,
+      isRoad: false,
+      thickness: 9,
+      color: "#526378"
+    }
+  };
+
+  const VEHICLES = {
+    compact: {
+      name: "Compact Hatch",
+      weightLabel: "Light",
+      mass: 56,
+      speed: 145,
+      bodyW: 68,
+      bodyH: 24,
+      wheelRadius: 12,
+      wheels: [-22, 22],
+      wheelY: 13,
+      color: "#ef4444",
+      accent: "#fee2e2",
+      type: "car"
+    },
+    suv: {
+      name: "Trail SUV",
+      weightLabel: "Medium",
+      mass: 82,
+      speed: 138,
+      bodyW: 80,
+      bodyH: 27,
+      wheelRadius: 13.5,
+      wheels: [-26, 26],
+      wheelY: 14,
+      color: "#0284c7",
+      accent: "#e0f2fe",
+      type: "suv"
+    },
+    dumpTruck: {
+      name: "Gravel Dump Truck",
+      weightLabel: "Heavy",
+      mass: 145,
+      speed: 118,
+      bodyW: 96,
+      bodyH: 32,
+      wheelRadius: 14.5,
+      wheels: [-33, -11, 30],
+      wheelY: 16,
+      color: "#f59e0b",
+      accent: "#fef3c7",
+      type: "dump"
+    },
+    rescueTruck: {
+      name: "Heavy Fire Truck",
+      weightLabel: "Very Heavy",
+      mass: 158,
+      speed: 122,
+      bodyW: 104,
+      bodyH: 33,
+      wheelRadius: 14.5,
+      wheels: [-36, -13, 33],
+      wheelY: 16,
+      color: "#e11d48",
+      accent: "#ffe4e6",
+      type: "fire"
+    },
+    titanHauler: {
+      name: "Titan Freight Truck",
+      weightLabel: "Extreme",
+      mass: 185,
+      speed: 110,
+      bodyW: 116,
+      bodyH: 35,
+      wheelRadius: 15,
+      wheels: [-42, -20, 17, 39],
+      wheelY: 17,
+      color: "#4f46e5",
+      accent: "#e0e7ff",
+      type: "titan"
+    }
+  };
+
+  // ============================================================================
+  // 5 PROGRESSIVE LEVELS
+  // ============================================================================
+  const LEVELS = [
+    {
+      id: 1,
+      name: "Sunny Creek",
+      hint: "Drag Road pieces from left to right anchor, then add Wood triangles above or below!",
+      leftEdgeX: 480,
+      leftY: 380,
+      rightEdgeX: 720,
+      rightY: 380,
+      budget: 1600,
+      stars: [1600, 1350, 1050], // 1*, 2*, 3* max cost
+      vehicle: "compact",
+      skyTop: "#38bdf8",
+      skyBot: "#e0f2fe",
+      hillColor1: "#93c5fd",
+      hillColor2: "#60a5fa",
+      rockColor: "#78716c",
+      rockDark: "#57534e",
+      grassColor: "#22c55e",
+      anchors: [
+        { x: 480, y: 380 },
+        { x: 720, y: 380 },
+        { x: 480, y: 460 },
+        { x: 720, y: 460 }
+      ]
+    },
+    {
+      id: 2,
+      name: "Pine Gorge",
+      hint: "Wider gap with no lower rock pins — build an overhead truss or tie back to the upper anchors!",
+      leftEdgeX: 420,
+      leftY: 360,
+      rightEdgeX: 780,
+      rightY: 360,
+      budget: 2500,
+      stars: [2500, 2150, 1800],
+      vehicle: "suv",
+      skyTop: "#60a5fa",
+      skyBot: "#fef9c3",
+      hillColor1: "#86efac",
+      hillColor2: "#4ade80",
+      rockColor: "#64748b",
+      rockDark: "#475569",
+      grassColor: "#16a34a",
+      pedestals: [
+        { x: 380, y: 280, side: "left", baseY: 360 },
+        { x: 820, y: 280, side: "right", baseY: 360 }
+      ],
+      anchors: [
+        { x: 420, y: 360 },
+        { x: 780, y: 360 },
+        { x: 380, y: 280 },
+        { x: 820, y: 280 }
+      ]
+    },
+    {
+      id: 3,
+      name: "Iron Canyon",
+      hint: "Heavy Dump Truck & uphill climb! Use Steel beams on high-load arch struts or bottom chords.",
+      leftEdgeX: 400,
+      leftY: 400,
+      rightEdgeX: 800,
+      rightY: 360,
+      budget: 3300,
+      stars: [3300, 2850, 2350],
+      vehicle: "dumpTruck",
+      skyTop: "#fb923c",
+      skyBot: "#fef08a",
+      hillColor1: "#fdba74",
+      hillColor2: "#f97316",
+      rockColor: "#9a3412",
+      rockDark: "#7c2d12",
+      grassColor: "#65a30d",
+      anchors: [
+        { x: 400, y: 400 },
+        { x: 800, y: 360 },
+        { x: 400, y: 500 },
+        { x: 800, y: 480 }
+      ]
+    },
+    {
+      id: 4,
+      name: "Twin Abyss",
+      hint: "560m chasm! Build a strong Steel or Wood V-pier up from the central canyon rock.",
+      leftEdgeX: 320,
+      leftY: 360,
+      rightEdgeX: 880,
+      rightY: 360,
+      budget: 3800,
+      stars: [3800, 3350, 2900],
+      vehicle: "rescueTruck",
+      skyTop: "#0ea5e9",
+      skyBot: "#cffafe",
+      hillColor1: "#67e8f9",
+      hillColor2: "#22d3ee",
+      rockColor: "#52525b",
+      rockDark: "#3f3f46",
+      grassColor: "#10b981",
+      centerRock: { x: 600, y: 500 },
+      anchors: [
+        { x: 320, y: 360 },
+        { x: 880, y: 360 },
+        { x: 600, y: 500 }
+      ]
+    },
+    {
+      id: 5,
+      name: "Titan's Crossing",
+      hint: "Final Test: Extreme 4-axle Titan Truck & tight budget. Combine a Steel arch with a light Wood web!",
+      leftEdgeX: 340,
+      leftY: 360,
+      rightEdgeX: 860,
+      rightY: 360,
+      budget: 3950,
+      stars: [3950, 3600, 3250],
+      vehicle: "titanHauler",
+      skyTop: "#6366f1",
+      skyBot: "#fde68a",
+      hillColor1: "#a5b4fc",
+      hillColor2: "#818cf8",
+      rockColor: "#475569",
+      rockDark: "#334155",
+      grassColor: "#059669",
+      anchors: [
+        { x: 340, y: 360 },
+        { x: 860, y: 360 },
+        { x: 340, y: 500 },
+        { x: 860, y: 500 }
+      ]
+    }
+  ];
+
+  // ============================================================================
+  // PROCEDURAL WEB AUDIO SYNTHESIZER (No external assets!)
+  // ============================================================================
+  class SoundFX {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+    }
+
+    init() {
+      if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume();
+      }
+    }
+
+    tone(freq, dur, type = "sine", vol = 0.12, slideTo = null) {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+      }
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
+
+    noise(dur, vol = 0.18, filterFreq = 900) {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const len = Math.floor(this.ctx.sampleRate * dur);
+      const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+      }
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = filterFreq;
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      src.start(now);
+    }
+
+    playPlace(mat) {
+      if (mat === "steel") {
+        this.tone(520, 0.09, "triangle", 0.13, 680);
+      } else if (mat === "road") {
+        this.tone(240, 0.08, "sine", 0.15, 310);
+      } else {
+        this.tone(360, 0.07, "triangle", 0.13, 430);
+      }
+    }
+
+    playDelete() {
+      this.tone(280, 0.08, "sine", 0.1, 150);
+    }
+
+    playSnap(mat) {
+      if (mat === "steel") {
+        this.noise(0.35, 0.25, 1400);
+        this.tone(190, 0.32, "sawtooth", 0.14, 55);
+      } else {
+        this.noise(0.28, 0.24, 650);
+        this.tone(150, 0.24, "square", 0.12, 48);
+      }
+    }
+
+    playSplash() {
+      this.noise(0.55, 0.22, 420);
+    }
+
+    playWin() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, idx) => {
+        setTimeout(() => this.tone(f, 0.28, "triangle", 0.15), idx * 95);
+      });
+    }
+  }
+
+  const sfx = new SoundFX();
+
+  // ============================================================================
+  // GAME STATE
+  // ============================================================================
+  const canvas = document.getElementById("game-canvas");
+  const ctx = canvas.getContext("2d");
+
+  let currentLevelIdx = 0;
+  let mode = "build"; // "build" | "test"
+  let selectedTool = "road"; // "road" | "wood" | "steel" | "delete"
+  let snapToGrid = true;
+
+  // Blueprint structure (persisted across Test runs)
+  let bpNodes = []; // { id, x, y, pinned }
+  let bpBeams = []; // { id, a, b, mat }
+  let nextNodeId = 1;
+  let nextBeamId = 1;
+  let undoStack = [];
+  const levelDesigns = new Map(); // Save player's bridge per level
+  const levelBestStars = [0, 0, 0, 0, 0];
+
+  // Simulation state (cloned from blueprint when Test starts)
+  let simNodes = [];
+  let simBeams = [];
+  let vehicle = null;
+  let brokenPieces = [];
+  let particles = [];
+  let confetti = [];
+  let waterRipples = [];
+
+  // Timing & Slow-Motion
+  let slowMoTimer = 0;
+  let timeScale = 1.0;
+  let peakStressRecorded = 0;
+  let testOutcome = "running"; // "running" | "won" | "failed"
+  let winDelayTimer = 0;
+  let failDelayTimer = 0;
+  let globalTime = 0;
+
+  // Build interaction state
+  let pointer = { x: 0, y: 0, down: false, button: 0 };
+  let dragStartNode = null;
+  let hoverNode = null;
+  let hoverBeam = null;
+
+  // Background clouds & trees (deterministic per level)
+  const clouds = [
+    { x: 140, y: 88, s: 1.0, v: 9 },
+    { x: 480, y: 64, s: 0.8, v: 6.5 },
+    { x: 830, y: 102, s: 1.15, v: 8 },
+    { x: 1090, y: 74, s: 0.72, v: 5.5 }
+  ];
+
+  // ============================================================================
+  // LEVEL INITIALIZATION & BLUEPRINT MANAGEMENT
+  // ============================================================================
+  function currentLevel() {
+    return LEVELS[currentLevelIdx];
+  }
+
+  function saveCurrentDesignToMemory() {
+    levelDesigns.set(currentLevelIdx, {
+      nodes: bpNodes.map(n => ({ ...n })),
+      beams: bpBeams.map(b => ({ ...b })),
+      nextNodeId,
+      nextBeamId
+    });
+  }
+
+  function loadLevel(idx, forceClear = false) {
+    if (mode === "test") {
+      stopTest();
+    }
+    saveCurrentDesignToMemory();
+    currentLevelIdx = idx;
+    const lvl = currentLevel();
+    undoStack = [];
+    hideWinModal();
+
+    if (!forceClear && levelDesigns.has(idx)) {
+      const saved = levelDesigns.get(idx);
+      bpNodes = saved.nodes.map(n => ({ ...n }));
+      bpBeams = saved.beams.map(b => ({ ...b }));
+      nextNodeId = saved.nextNodeId;
+      nextBeamId = saved.nextBeamId;
+    } else {
+      initFreshLevelBlueprint(lvl);
+    }
+
+    updateLevelHUD();
+    updateBudgetHUD();
+  }
+
+  function initFreshLevelBlueprint(lvl) {
+    bpNodes = [];
+    bpBeams = [];
+    nextNodeId = 1;
+    nextBeamId = 1;
+    for (const anc of lvl.anchors) {
+      bpNodes.push({
+        id: nextNodeId++,
+        x: anc.x,
+        y: anc.y,
+        pinned: true
+      });
+    }
+  }
+
+  function pushUndoSnapshot() {
+    undoStack.push({
+      nodes: bpNodes.map(n => ({ ...n })),
+      beams: bpBeams.map(b => ({ ...b })),
+      nextNodeId,
+      nextBeamId
+    });
+    if (undoStack.length > 40) undoStack.shift();
+  }
+
+  function performUndo() {
+    if (mode === "test") stopTest();
+    if (undoStack.length === 0) return;
+    const snap = undoStack.pop();
+    bpNodes = snap.nodes;
+    bpBeams = snap.beams;
+    nextNodeId = snap.nextNodeId;
+    nextBeamId = snap.nextBeamId;
+    sfx.playDelete();
+    updateBudgetHUD();
+  }
+
+  function cleanupOrphanNodes() {
+    const used = new Set();
+    for (const b of bpBeams) {
+      used.add(b.a);
+      used.add(b.b);
+    }
+    bpNodes = bpNodes.filter(n => n.pinned || used.has(n.id));
+  }
+
+  function computeBeamCost(ax, ay, bx, by, matId) {
+    const len = Math.hypot(bx - ax, by - ay);
+    return Math.round(len * MATERIALS[matId].costPerPx);
+  }
+
+  function getTotalCost() {
+    let total = 0;
+    const nodeMap = new Map(bpNodes.map(n => [n.id, n]));
+    for (const b of bpBeams) {
+      const na = nodeMap.get(b.a);
+      const nb = nodeMap.get(b.b);
+      if (na && nb) {
+        total += computeBeamCost(na.x, na.y, nb.x, nb.y, b.mat);
+      }
+    }
+    return total;
+  }
+
+  // ============================================================================
+  // TERRAIN & COLLISION GEOMETRY HELPERS
+  // ============================================================================
+  function isPointInsideSolidTerrain(x, y, lvl) {
+    // Allow slight tolerance around anchor points so players can connect cleanly
+    for (const anc of lvl.anchors) {
+      if (Math.hypot(x - anc.x, y - anc.y) < 12) return false;
+    }
+    // Left cliff solid block
+    if (x < lvl.leftEdgeX - 4 && y > lvl.leftY + 4) return true;
+    // Right cliff solid block
+    if (x > lvl.rightEdgeX + 4 && y > lvl.rightY + 4) return true;
+    // Below river floor
+    if (y > WATER_Y + 25) return true;
+    return false;
+  }
+
+  function getTerrainCollisionSegments(lvl) {
+    const segs = [
+      // Left cliff driving surface & cliff wall
+      { ax: -120, ay: lvl.leftY, bx: lvl.leftEdgeX, by: lvl.leftY, isCliff: true },
+      { ax: lvl.leftEdgeX, ay: lvl.leftY, bx: lvl.leftEdgeX - 18, by: WATER_Y + 60, isCliff: true },
+      // Right cliff driving surface & cliff wall
+      { ax: lvl.rightEdgeX, ay: lvl.rightY, bx: LOGICAL_W + 160, by: lvl.rightY, isCliff: true },
+      { ax: lvl.rightEdgeX, ay: lvl.rightY, bx: lvl.rightEdgeX + 18, by: WATER_Y + 60, isCliff: true }
+    ];
+    if (lvl.centerRock) {
+      const cr = lvl.centerRock;
+      segs.push(
+        { ax: cr.x - 24, ay: WATER_Y + 40, bx: cr.x, by: cr.y, isCliff: true },
+        { ax: cr.x, ay: cr.y, bx: cr.x + 24, by: WATER_Y + 40, isCliff: true }
+      );
+    }
+    return segs;
+  }
+
+  // ============================================================================
+  // PHYSICS ENGINE (Spring-Damper Truss + Sprung Multi-Axle Rigid Vehicle)
+  // ============================================================================
+  function startTest() {
+    if (mode === "test") return;
+    sfx.init();
+    mode = "test";
+    hideWinModal();
+    document.getElementById("fail-toast").style.display = "none";
+    document.getElementById("slowmo-badge").style.display = "none";
+
+    const lvl = currentLevel();
+    slowMoTimer = 0;
+    timeScale = 1.0;
+    peakStressRecorded = 0;
+    testOutcome = "running";
+    winDelayTimer = 0;
+    failDelayTimer = 0;
+    brokenPieces = [];
+    particles = [];
+    confetti = [];
+    waterRipples = [];
+
+    // Clone nodes
+    const idToIndex = new Map();
+    simNodes = bpNodes.map((n, idx) => {
+      idToIndex.set(n.id, idx);
+      return {
+        id: n.id,
+        x: n.x,
+        y: n.y,
+        vx: 0,
+        vy: 0,
+        fx: 0,
+        fy: 0,
+        mass: n.pinned ? 1e9 : 1.5,
+        pinned: n.pinned,
+        splashed: false
+      };
+    });
+
+    // Clone beams and distribute beam mass to endpoint nodes
+    simBeams = [];
+    for (const b of bpBeams) {
+      const ia = idToIndex.get(b.a);
+      const ib = idToIndex.get(b.b);
+      if (ia === undefined || ib === undefined) continue;
+      const na = simNodes[ia];
+      const nb = simNodes[ib];
+      const restLen = Math.hypot(nb.x - na.x, nb.y - na.y);
+      if (restLen < 1) continue;
+      const mat = MATERIALS[b.mat];
+      const beamMass = restLen * mat.linearMass;
+      if (!na.pinned) na.mass += beamMass * 0.5;
+      if (!nb.pinned) nb.mass += beamMass * 0.5;
+
+      simBeams.push({
+        id: b.id,
+        ia,
+        ib,
+        matId: b.mat,
+        mat,
+        restLen,
+        force: 0,       // +tension, -compression
+        stress: 0,      // 0..1+
+        smoothStress: 0,
+        wheelLoadBend: 0, // transverse visual deflection under wheel load
+        buckleSign: ((na.x + nb.y) % 2 === 0 ? 1 : -1),
+        broken: false
+      });
+    }
+
+    // Spawn vehicle on left cliff
+    const vSpec = VEHICLES[lvl.vehicle];
+    const startX = Math.max(95, lvl.leftEdgeX - 185);
+    const suspTargetSag = 4.5;
+    const startY = lvl.leftY - vSpec.wheelY - vSpec.wheelRadius - (7 - suspTargetSag) - 2;
+
+    vehicle = {
+      spec: vSpec,
+      x: startX,
+      y: startY,
+      vx: 15,
+      vy: 0,
+      angle: 0,
+      angVel: 0,
+      mass: vSpec.mass,
+      inertia: vSpec.mass * (vSpec.bodyW * vSpec.bodyW + vSpec.bodyH * vSpec.bodyH) / 10.5,
+      wheelSpin: 0,
+      wheelCompressions: vSpec.wheels.map(() => suspTargetSag),
+      splashed: false,
+      onGround: true
+    };
+
+    updateTestButtonUI();
+  }
+
+  function stopTest() {
+    mode = "build";
+    slowMoTimer = 0;
+    timeScale = 1.0;
+    document.getElementById("slowmo-badge").style.display = "none";
+    document.getElementById("fail-toast").style.display = "none";
+    hideWinModal();
+    updateTestButtonUI();
+  }
+
+  function triggerBeamSnap(beam) {
+    if (beam.broken) return;
+    beam.broken = true;
+    sfx.playSnap(beam.matId);
+
+    // Trigger dramatic slow-motion!
+    slowMoTimer = 2.0;
+    document.getElementById("slowmo-badge").style.display = "flex";
+
+    const na = simNodes[beam.ia];
+    const nb = simNodes[beam.ib];
+    const mx = (na.x + nb.x) * 0.5;
+    const my = (na.y + nb.y) * 0.5;
+    const ang = Math.atan2(nb.y - na.y, nb.x - na.x);
+    const halfLen = beam.restLen * 0.48;
+
+    // Two tumbling half-beams
+    brokenPieces.push(
+      {
+        x: (na.x + mx) * 0.5,
+        y: (na.y + my) * 0.5,
+        vx: na.vx * 0.5 + (Math.random() - 0.5) * 70,
+        vy: na.vy * 0.5 - 35 - Math.random() * 40,
+        angle: ang,
+        angVel: (Math.random() - 0.5) * 7,
+        len: halfLen,
+        mat: beam.mat,
+        alpha: 1,
+        splashed: false
+      },
+      {
+        x: (nb.x + mx) * 0.5,
+        y: (nb.y + my) * 0.5,
+        vx: nb.vx * 0.5 + (Math.random() - 0.5) * 70,
+        vy: nb.vy * 0.5 - 35 - Math.random() * 40,
+        angle: ang,
+        angVel: (Math.random() - 0.5) * 7,
+        len: halfLen,
+        mat: beam.mat,
+        alpha: 1,
+        splashed: false
+      }
+    );
+
+    // Burst of splinters / sparks at fracture point
+    const count = beam.matId === "steel" ? 18 : 14;
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 45 + Math.random() * 170;
+      particles.push({
+        x: mx,
+        y: my,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd - 40,
+        size: beam.matId === "steel" ? 2.5 + Math.random() * 2.5 : 3 + Math.random() * 3.5,
+        color: beam.matId === "steel"
+          ? (Math.random() < 0.6 ? "#fde047" : "#fb923c")
+          : (Math.random() < 0.5 ? "#d97706" : "#92400e"),
+        life: 0.6 + Math.random() * 0.55,
+        maxLife: 1.15
+      });
+    }
+  }
+
+  function spawnWaterSplash(x, speed) {
+    sfx.playSplash();
+    waterRipples.push({ x, r: 6, alpha: 0.9 });
+    const count = Math.min(28, Math.max(10, Math.floor(speed * 0.07)));
+    for (let i = 0; i < count; i++) {
+      const ang = -Math.PI * (0.18 + Math.random() * 0.64);
+      const spd = (0.35 + Math.random() * 0.65) * Math.min(340, speed * 0.85 + 90);
+      particles.push({
+        x: x + (Math.random() - 0.5) * 24,
+        y: WATER_Y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 3 + Math.random() * 4,
+        color: Math.random() < 0.5 ? "#e0f2fe" : "#7dd3fc",
+        life: 0.65 + Math.random() * 0.5,
+        maxLife: 1.15
+      });
+    }
+  }
+
+  function closestPointOnSegment(px, py, ax, ay, bx, by) {
+    const abx = bx - ax;
+    const aby = by - ay;
+    const lenSq = abx * abx + aby * aby;
+    if (lenSq < 1e-6) return { x: ax, y: ay, t: 0 };
+    let t = ((px - ax) * abx + (py - ay) * aby) / lenSq;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    return { x: ax + t * abx, y: ay + t * aby, t };
+  }
+
+  function stepPhysics(realDt) {
+    const lvl = currentLevel();
+
+    // Smooth slow-motion transitions
+    if (slowMoTimer > 0) {
+      slowMoTimer -= realDt;
+      const targetScale = 0.24;
+      timeScale += (targetScale - timeScale) * Math.min(1, realDt * 14);
+      if (slowMoTimer <= 0) {
+        document.getElementById("slowmo-badge").style.display = "none";
+      }
+    } else {
+      timeScale += (1.0 - timeScale) * Math.min(1, realDt * 5);
+    }
+
+    const dt = Math.min(0.025, realDt) * timeScale;
+    const SUBSTEPS = 24;
+    const subDt = dt / SUBSTEPS;
+    const terrainSegs = getTerrainCollisionSegments(lvl);
+    const flagX = lvl.rightEdgeX + 132;
+
+    // Reset visual wheel load bend accumulators
+    for (const b of simBeams) {
+      b.wheelLoadBend *= Math.pow(0.05, dt);
+    }
+
+    for (let step = 0; step < SUBSTEPS; step++) {
+      // 1. Clear node forces & apply gravity
+      for (let i = 0; i < simNodes.length; i++) {
+        const n = simNodes[i];
+        if (n.pinned) {
+          n.fx = 0;
+          n.fy = 0;
+        } else {
+          n.fx = -n.vx * 0.25 * n.mass; // slight air drag
+          n.fy = n.mass * GRAVITY - n.vy * 0.25 * n.mass;
+        }
+      }
+
+      // 2. Axial spring-damper forces in active beams
+      for (let i = 0; i < simBeams.length; i++) {
+        const b = simBeams[i];
+        if (b.broken) continue;
+        const na = simNodes[b.ia];
+        const nb = simNodes[b.ib];
+        const dx = nb.x - na.x;
+        const dy = nb.y - na.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 1e-4) continue;
+
+        const nx = dx / len;
+        const ny = dy / len;
+        const stretch = len - b.restLen;
+        const k = b.mat.ea / b.restLen;
+
+        // Relative axial velocity for structural damping
+        const rvx = nb.vx - na.vx;
+        const rvy = nb.vy - na.vy;
+        const relVelAxial = rvx * nx + rvy * ny;
+        const mEff = (na.pinned && nb.pinned)
+          ? 10
+          : (na.pinned ? nb.mass : (nb.pinned ? na.mass : (na.mass * nb.mass) / (na.mass + nb.mass)));
+        const c = Math.min(0.45 * mEff / subDt, 1.05 * Math.sqrt(k * mEff));
+
+        const springForce = k * stretch;
+        const totalAxialForce = springForce + c * relVelAxial;
+
+        b.force = springForce;
+        b.stress = Math.abs(springForce) / b.mat.maxForce;
+
+        const fx = totalAxialForce * nx;
+        const fy = totalAxialForce * ny;
+        if (!na.pinned) {
+          na.fx += fx;
+          na.fy += fy;
+        }
+        if (!nb.pinned) {
+          nb.fx -= fx;
+          nb.fy -= fy;
+        }
+      }
+
+      // 3. Vehicle dynamics & two-way wheel-bridge coupling
+      if (vehicle) {
+        const v = vehicle;
+        const spec = v.spec;
+        let vfx = 0;
+        let vfy = v.mass * GRAVITY;
+        let vTorque = 0;
+        let anyWheelContact = false;
+
+        const cosA = Math.cos(v.angle);
+        const sinA = Math.sin(v.angle);
+        const numWheels = spec.wheels.length;
+        const suspRest = 7.0;
+        const roadHalfThick = 4.5;
+        const kSusp = ((v.mass * GRAVITY) / numWheels) / 4.5;
+        const cSusp = 1.2 * 2 * Math.sqrt(kSusp * (v.mass / numWheels));
+
+        const targetDriveSpeed = (testOutcome === "won" || v.x >= flagX) ? 0 : spec.speed;
+
+        for (let wi = 0; wi < numWheels; wi++) {
+          const lx = spec.wheels[wi];
+          const ly = spec.wheelY;
+          // World hub coordinates
+          const rx = lx * cosA - ly * sinA;
+          const ry = lx * sinA + ly * cosA;
+          const wx = v.x + rx;
+          const wy = v.y + ry;
+
+          const contactRadius = spec.wheelRadius + suspRest;
+          const contacts = [];
+
+          // Check cliff terrain segments
+          for (let si = 0; si < terrainSegs.length; si++) {
+            const s = terrainSegs[si];
+            const cp = closestPointOnSegment(wx, wy, s.ax, s.ay, s.bx, s.by);
+            const dx = wx - cp.x;
+            const dy = wy - cp.y;
+            const dist = Math.hypot(dx, dy);
+            const effR = contactRadius + 2;
+            if (dist < effR && dist > 1e-4) {
+              contacts.push({
+                pen: effR - dist,
+                nx: dx / dist,
+                ny: dy / dist,
+                qx: cp.x,
+                qy: cp.y,
+                t: cp.t,
+                beam: null
+              });
+            }
+          }
+
+          // Check unbroken Road beams (wood & steel trusses allow vehicle to pass through!)
+          for (let bi = 0; bi < simBeams.length; bi++) {
+            const b = simBeams[bi];
+            if (b.broken || !b.mat.isRoad) continue;
+            const na = simNodes[b.ia];
+            const nb = simNodes[b.ib];
+            const cp = closestPointOnSegment(wx, wy, na.x, na.y, nb.x, nb.y);
+            const dx = wx - cp.x;
+            const dy = wy - cp.y;
+            const dist = Math.hypot(dx, dy);
+            const effR = contactRadius + roadHalfThick;
+            if (dist < effR && dist > 1e-4) {
+              contacts.push({
+                pen: effR - dist,
+                nx: dx / dist,
+                ny: dy / dist,
+                qx: cp.x,
+                qy: cp.y,
+                t: cp.t,
+                beam: b
+              });
+            }
+          }
+
+          if (contacts.length === 0) {
+            v.wheelCompressions[wi] += (0 - v.wheelCompressions[wi]) * Math.min(1, subDt * 22);
+            continue;
+          }
+
+          // Sort contacts deepest first & deduplicate shared joint endpoints to avoid joint bumps
+          contacts.sort((a, b) => b.pen - a.pen);
+          const filtered = [];
+          for (const c of contacts) {
+            let duplicate = false;
+            for (const f of filtered) {
+              if (Math.hypot(c.qx - f.qx, c.qy - f.qy) < 4.5) {
+                duplicate = true;
+                break;
+              }
+            }
+            if (!duplicate) filtered.push(c);
+            if (filtered.length >= 2) break;
+          }
+
+          let maxPenSeen = 0;
+          for (const c of filtered) {
+            if (c.pen > maxPenSeen) maxPenSeen = c.pen;
+            anyWheelContact = true;
+
+            // Velocity of wheel contact point
+            const crx = c.qx - v.x;
+            const cry = c.qy - v.y;
+            const vWheelX = v.vx - v.angVel * cry;
+            const vWheelY = v.vy + v.angVel * crx;
+
+            // Velocity of road/cliff at contact point
+            let vSurfX = 0;
+            let vSurfY = 0;
+            if (c.beam) {
+              const na = simNodes[c.beam.ia];
+              const nb = simNodes[c.beam.ib];
+              vSurfX = (1 - c.t) * na.vx + c.t * nb.vx;
+              vSurfY = (1 - c.t) * na.vy + c.t * nb.vy;
+            }
+
+            const relVx = vWheelX - vSurfX;
+            const relVy = vWheelY - vSurfY;
+            const relVn = relVx * c.nx + relVy * c.ny;
+
+            // Progressive suspension + bump-stop if bottomed out past suspRest
+            const extraBump = c.pen > suspRest ? (c.pen - suspRest) * kSusp * 3.6 : 0;
+            const fn = Math.max(0, kSusp * c.pen + extraBump - cSusp * relVn);
+
+            // Drive tangent (+x forward when normal points upward ny < 0)
+            const tx = -c.ny;
+            const ty = c.nx;
+            const relVt = relVx * tx + relVy * ty;
+
+            // Motorized all-wheel drive / braking force clamped by tire friction
+            const motorGain = (v.mass * 32) / numWheels;
+            const desiredDrive = (targetDriveSpeed - relVt) * motorGain;
+            const mu = 0.96;
+            const maxFriction = mu * fn;
+            const ft = Math.max(-maxFriction, Math.min(maxFriction, desiredDrive));
+
+            const totalFx = fn * c.nx + ft * tx;
+            const totalFy = fn * c.ny + ft * ty;
+
+            vfx += totalFx;
+            vfy += totalFy;
+            vTorque += crx * totalFy - cry * totalFx;
+
+            // Action-Reaction: push equal & opposite force onto bridge road nodes!
+            if (c.beam) {
+              const na = simNodes[c.beam.ia];
+              const nb = simNodes[c.beam.ib];
+              const wA = 1 - c.t;
+              const wB = c.t;
+              if (!na.pinned) {
+                na.fx -= totalFx * wA;
+                na.fy -= totalFy * wA;
+              }
+              if (!nb.pinned) {
+                nb.fx -= totalFx * wB;
+                nb.fy -= totalFy * wB;
+              }
+              // Record local transverse beam deflection under wheel load (greatest near mid-beam t=0.5)
+              const midFactor = 4 * c.t * (1 - c.t);
+              const bendTarget = Math.min(7.5, (fn / 18000) * 4.2 * midFactor);
+              if (bendTarget > c.beam.wheelLoadBend) {
+                c.beam.wheelLoadBend = bendTarget;
+              }
+            }
+          }
+
+          v.wheelCompressions[wi] = Math.min(suspRest + 3, maxPenSeen);
+        }
+
+        // Chassis corner hull collision (bumpers & roof) against cliffs & roads
+        const hw = spec.bodyW * 0.48;
+        const hh = spec.bodyH * 0.48;
+        const hullCorners = [
+          { lx: hw, ly: hh * 0.5 },
+          { lx: -hw, ly: hh * 0.5 },
+          { lx: hw * 0.72, ly: -hh },
+          { lx: -hw * 0.72, ly: -hh }
+        ];
+        const cornerR = 5;
+        for (let ci = 0; ci < hullCorners.length; ci++) {
+          const hc = hullCorners[ci];
+          const crx = hc.lx * cosA - hc.ly * sinA;
+          const cry = hc.lx * sinA + hc.ly * cosA;
+          const cx = v.x + crx;
+          const cy = v.y + cry;
+
+          for (let si = 0; si < terrainSegs.length; si++) {
+            const s = terrainSegs[si];
+            const cp = closestPointOnSegment(cx, cy, s.ax, s.ay, s.bx, s.by);
+            const dx = cx - cp.x;
+            const dy = cy - cp.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < cornerR && dist > 1e-4) {
+              const pen = cornerR - dist;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const pvx = v.vx - v.angVel * cry;
+              const pvy = v.vy + v.angVel * crx;
+              const vn = pvx * nx + pvy * ny;
+              const fn = Math.max(0, pen * v.mass * 420 - vn * v.mass * 18);
+              const fx = fn * nx - pvx * v.mass * 1.5;
+              const fy = fn * ny - pvy * v.mass * 1.5;
+              vfx += fx;
+              vfy += fy;
+              vTorque += crx * fy - cry * fx;
+            }
+          }
+        }
+
+        v.onGround = anyWheelContact;
+
+        // Water buoyancy / drag when car falls into river
+        if (v.y > WATER_Y - 8) {
+          if (!v.splashed) {
+            v.splashed = true;
+            spawnWaterSplash(v.x, Math.hypot(v.vx, v.vy));
+          }
+          vfx -= v.vx * v.mass * 3.8;
+          vfy -= v.vy * v.mass * 4.5;
+          vfy -= v.mass * GRAVITY * 0.55;
+          vTorque -= v.angVel * v.inertia * 3.5;
+        }
+
+        // Integrate vehicle state (symplectic Euler)
+        v.vx += (vfx / v.mass) * subDt;
+        v.vy += (vfy / v.mass) * subDt;
+        v.angVel += (vTorque / v.inertia) * subDt;
+        v.angVel *= Math.pow(0.65, subDt);
+
+        v.x += v.vx * subDt;
+        v.y += v.vy * subDt;
+        v.angle += v.angVel * subDt;
+        v.wheelSpin += (v.vx / spec.wheelRadius) * subDt;
+      }
+
+      // 4. Integrate bridge nodes & check cliff wall collisions
+      for (let i = 0; i < simNodes.length; i++) {
+        const n = simNodes[i];
+        if (n.pinned) continue;
+
+        if (n.y > WATER_Y) {
+          if (!n.splashed) {
+            n.splashed = true;
+            if (Math.hypot(n.vx, n.vy) > 90) {
+              waterRipples.push({ x: n.x, r: 3, alpha: 0.65 });
+            }
+          }
+          n.fx -= n.vx * n.mass * 4.0;
+          n.fy -= n.vy * n.mass * 4.0;
+        }
+
+        n.vx += (n.fx / n.mass) * subDt;
+        n.vy += (n.fy / n.mass) * subDt;
+        n.x += n.vx * subDt;
+        n.y += n.vy * subDt;
+
+        // Keep collapsing free nodes out of cliff side walls
+        if (n.x < lvl.leftEdgeX && n.y > lvl.leftY + 6) {
+          const dxEdge = lvl.leftEdgeX - n.x;
+          const dyTop = n.y - lvl.leftY;
+          if (dxEdge < dyTop) {
+            n.x = lvl.leftEdgeX;
+            if (n.vx < 0) n.vx *= -0.25;
+          } else {
+            n.y = lvl.leftY;
+            if (n.vy > 0) n.vy *= -0.25;
+          }
+        }
+        if (n.x > lvl.rightEdgeX && n.y > lvl.rightY + 6) {
+          const dxEdge = n.x - lvl.rightEdgeX;
+          const dyTop = n.y - lvl.rightY;
+          if (dxEdge < dyTop) {
+            n.x = lvl.rightEdgeX;
+            if (n.vx > 0) n.vx *= -0.25;
+          } else {
+            n.y = lvl.rightY;
+            if (n.vy > 0) n.vy *= -0.25;
+          }
+        }
+      }
+
+      // 5. Check overloaded beams & snap!
+      for (let i = 0; i < simBeams.length; i++) {
+        const b = simBeams[i];
+        if (b.broken) continue;
+        if (b.stress > peakStressRecorded) {
+          peakStressRecorded = Math.min(1.0, b.stress);
+        }
+        if (b.stress >= 1.0) {
+          triggerBeamSnap(b);
+        }
+      }
+    } // end substeps
+
+    // Smooth beam stress display values
+    for (const b of simBeams) {
+      b.smoothStress += (b.stress - b.smoothStress) * Math.min(1, realDt * 18);
+    }
+
+    // Update broken tumbling debris
+    for (let i = brokenPieces.length - 1; i >= 0; i--) {
+      const p = brokenPieces[i];
+      p.vy += GRAVITY * dt;
+      if (p.y > WATER_Y) {
+        if (!p.splashed) {
+          p.splashed = true;
+          waterRipples.push({ x: p.x, r: 4, alpha: 0.7 });
+        }
+        p.vx *= 0.92;
+        p.vy *= 0.88;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.angle += p.angVel * dt;
+      if (p.y > LOGICAL_H + 80) {
+        brokenPieces.splice(i, 1);
+      }
+    }
+
+    // Update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.vy += GRAVITY * 0.75 * dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+
+    // Update confetti (unscaled realDt so celebration stays lively)
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const c = confetti[i];
+      c.vy += 210 * realDt;
+      c.vx *= Math.pow(0.4, realDt);
+      c.x += c.vx * realDt;
+      c.y += c.vy * realDt;
+      c.rot += c.vrot * realDt;
+      c.life -= realDt;
+      if (c.life <= 0) confetti.splice(i, 1);
+    }
+
+    // Update water ripples
+    for (let i = waterRipples.length - 1; i >= 0; i--) {
+      const wr = waterRipples[i];
+      wr.r += 48 * realDt;
+      wr.alpha -= 0.55 * realDt;
+      if (wr.alpha <= 0) waterRipples.splice(i, 1);
+    }
+
+    // Check Win / Failure Conditions
+    if (vehicle && testOutcome === "running") {
+      const upright = Math.cos(vehicle.angle) > 0.45;
+      if (vehicle.x >= flagX && vehicle.y <= lvl.rightY + 15 && upright) {
+        testOutcome = "won";
+        winDelayTimer = 0.95;
+        sfx.playWin();
+        spawnWinConfetti(flagX, lvl.rightY - 45);
+      } else if (vehicle.y > WATER_Y - 4 || vehicle.y > LOGICAL_H + 40) {
+        testOutcome = "failed";
+        failDelayTimer = 0.55;
+      } else if (!upright && Math.hypot(vehicle.vx, vehicle.vy) < 12) {
+        failDelayTimer += realDt;
+        if (failDelayTimer > 1.8) {
+          testOutcome = "failed";
+          document.getElementById("fail-toast").style.display = "flex";
+        }
+      }
+    } else if (testOutcome === "won") {
+      if (winDelayTimer > 0) {
+        winDelayTimer -= realDt;
+        if (winDelayTimer <= 0) {
+          showWinModal();
+        }
+      }
+    } else if (testOutcome === "failed") {
+      if (failDelayTimer > 0) {
+        failDelayTimer -= realDt;
+        if (failDelayTimer <= 0) {
+          document.getElementById("fail-toast").style.display = "flex";
+        }
+      }
+    }
+  }
+
+  function spawnWinConfetti(x, y) {
+    const palette = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"];
+    for (let i = 0; i < 65; i++) {
+      const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+      const spd = 120 + Math.random() * 280;
+      confetti.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 60,
+        w: 6 + Math.random() * 5,
+        h: 4 + Math.random() * 4,
+        color: palette[i % palette.length],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 12,
+        life: 2.2 + Math.random() * 1.2
+      });
+    }
+  }
+
+  // ============================================================================
+  // COLOR & RENDERING HELPERS
+  // ============================================================================
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function stressToColor(s) {
+    const t = Math.max(0, Math.min(1, s));
+    let r, g, b;
+    if (t < 0.45) {
+      const k = t / 0.45;
+      // Emerald green (#22c55e) -> Bright yellow (#eab308)
+      r = Math.round(lerp(34, 234, k));
+      g = Math.round(lerp(197, 179, k));
+      b = Math.round(lerp(94, 8, k));
+    } else {
+      const k = (t - 0.45) / 0.55;
+      // Bright yellow (#eab308) -> Crimson red (#ef4444)
+      r = Math.round(lerp(234, 239, k));
+      g = Math.round(lerp(179, 38, k));
+      b = Math.round(lerp(8, 38, k));
+    }
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function renderScene(dt) {
+    globalTime += dt;
+    const lvl = currentLevel();
+
+    // 1. Sky Gradient
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, LOGICAL_H);
+    skyGrad.addColorStop(0, lvl.skyTop);
+    skyGrad.addColorStop(0.75, lvl.skyBot);
+    skyGrad.addColorStop(1, "#f8fafc");
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+    // Sun / Glow
+    ctx.save();
+    const sunX = 960;
+    const sunY = 105;
+    const sunGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 110);
+    sunGlow.addColorStop(0, "rgba(255, 251, 235, 0.95)");
+    sunGlow.addColorStop(0.35, "rgba(254, 240, 138, 0.45)");
+    sunGlow.addColorStop(1, "rgba(254, 240, 138, 0)");
+    ctx.fillStyle = sunGlow;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, 110, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Drifting Clouds
+    for (const c of clouds) {
+      c.x += c.v * dt;
+      if (c.x > LOGICAL_W + 130) c.x = -130;
+      drawCloud(c.x, c.y, c.s);
+    }
+
+    // Distant Layered Mountains / Hills
+    drawDistantMountains(lvl);
+
+    // 2. Blueprint Grid in Build Mode
+    if (mode === "build") {
+      drawBuildGrid();
+    }
+
+    // 3. Animated Canyon River (back layer)
+    drawWaterBack();
+
+    // 4. Cliffs, Trees, Anchors & Finish Flag
+    drawCliffsAndScenery(lvl);
+
+    // 5. Ghost Vehicle Preview in Build Mode
+    if (mode === "build") {
+      drawBuildVehiclePreview(lvl);
+      if (bpBeams.length === 0) {
+        drawLevelHintBanner(lvl);
+      }
+    }
+
+    // 6. Bridge Structure (Truss beams behind vehicle or Road deck, let's layer cleanly:
+    //    Wood/Steel back -> Vehicle -> Road deck surface -> Joint pins so car tires sit right on road!)
+    if (mode === "build") {
+      drawBlueprintBridge();
+      drawBuildInteractionOverlay(lvl);
+    } else {
+      drawSimulatedTrussBeams();
+      drawSimulatedVehicle();
+      drawSimulatedRoadBeams();
+      drawBrokenDebris();
+      drawSimulatedJoints();
+    }
+
+    // 7. Front Water Shimmer, Ripples & Particles
+    drawWaterFront();
+    drawParticlesAndConfetti();
+
+    // 8. Subtle Slow-Motion Cinematic Vignette
+    if (mode === "test" && slowMoTimer > 0) {
+      const vig = ctx.createRadialGradient(
+        LOGICAL_W * 0.5, LOGICAL_H * 0.5, LOGICAL_W * 0.28,
+        LOGICAL_W * 0.5, LOGICAL_H * 0.5, LOGICAL_W * 0.68
+      );
+      vig.addColorStop(0, "rgba(220, 38, 38, 0)");
+      vig.addColorStop(1, "rgba(185, 28, 28, 0.22)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    }
+  }
+
+  function drawCloud(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, Math.PI * 2);
+    ctx.arc(24, -8, 32, 0, Math.PI * 2);
+    ctx.arc(54, 0, 24, 0, Math.PI * 2);
+    ctx.arc(-22, 4, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDistantMountains(lvl) {
+    ctx.save();
+    ctx.fillStyle = lvl.hillColor1;
+    ctx.globalAlpha = 0.42;
+    ctx.beginPath();
+    ctx.moveTo(0, LOGICAL_H);
+    ctx.lineTo(0, 340);
+    ctx.lineTo(190, 215);
+    ctx.lineTo(390, 320);
+    ctx.lineTo(620, 195);
+    ctx.lineTo(860, 330);
+    ctx.lineTo(1060, 210);
+    ctx.lineTo(LOGICAL_W, 290);
+    ctx.lineTo(LOGICAL_W, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = lvl.hillColor2;
+    ctx.globalAlpha = 0.35;
+    ctx.beginPath();
+    ctx.moveTo(0, LOGICAL_H);
+    ctx.lineTo(0, 390);
+    ctx.lineTo(270, 275);
+    ctx.lineTo(510, 410);
+    ctx.lineTo(760, 265);
+    ctx.lineTo(990, 395);
+    ctx.lineTo(LOGICAL_W, 315);
+    ctx.lineTo(LOGICAL_W, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBuildGrid() {
+    ctx.save();
+    ctx.strokeStyle = "rgba(15, 23, 42, 0.06)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= LOGICAL_W; x += GRID_SIZE) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, LOGICAL_H);
+    }
+    for (let y = 0; y <= LOGICAL_H; y += GRID_SIZE) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(LOGICAL_W, y);
+    }
+    ctx.stroke();
+
+    // Accent major 100px grid lines
+    ctx.strokeStyle = "rgba(15, 23, 42, 0.11)";
+    ctx.beginPath();
+    for (let x = 0; x <= LOGICAL_W; x += 100) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, LOGICAL_H);
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 100) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(LOGICAL_W, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawWaterBack() {
+    const waterGrad = ctx.createLinearGradient(0, WATER_Y, 0, LOGICAL_H);
+    waterGrad.addColorStop(0, "#0284c7");
+    waterGrad.addColorStop(1, "#0369a1");
+    ctx.fillStyle = waterGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, LOGICAL_H);
+    for (let x = 0; x <= LOGICAL_W; x += 30) {
+      const wy = WATER_Y + Math.sin(x * 0.025 + globalTime * 2.6) * 3.5;
+      ctx.lineTo(x, wy);
+    }
+    ctx.lineTo(LOGICAL_W, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawWaterFront() {
+    ctx.save();
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.moveTo(0, LOGICAL_H);
+    for (let x = 0; x <= LOGICAL_W; x += 25) {
+      const wy = WATER_Y + 5 + Math.cos(x * 0.032 - globalTime * 3.2) * 3.5;
+      ctx.lineTo(x, wy);
+    }
+    ctx.lineTo(LOGICAL_W, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Surface highlight line
+    ctx.globalAlpha = 0.7;
+    ctx.strokeStyle = "#bae6fd";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x <= LOGICAL_W; x += 25) {
+      const wy = WATER_Y + Math.sin(x * 0.025 + globalTime * 2.6) * 3.5;
+      if (x === 0) ctx.moveTo(x, wy);
+      else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+
+    // Expanding splash ripples
+    for (const wr of waterRipples) {
+      ctx.globalAlpha = Math.max(0, wr.alpha);
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(wr.x, WATER_Y + 4, wr.r, wr.r * 0.24, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPineTree(x, groundY, scale) {
+    ctx.save();
+    ctx.translate(x, groundY);
+    ctx.scale(scale, scale);
+    // Trunk
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(-4, -14, 8, 14);
+    // Foliage layers
+    const greens = ["#15803d", "#16a34a", "#22c55e"];
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = greens[i];
+      ctx.beginPath();
+      const base = -12 - i * 14;
+      const w = 22 - i * 4;
+      ctx.moveTo(-w, base);
+      ctx.lineTo(0, base - 24);
+      ctx.lineTo(w, base);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawCliffsAndScenery(lvl) {
+    // Decorative trees on left & right cliff tops
+    drawPineTree(46, lvl.leftY, 1.05);
+    drawPineTree(88, lvl.leftY, 0.78);
+    drawPineTree(LOGICAL_W - 52, lvl.rightY, 1.1);
+    drawPineTree(LOGICAL_W - 96, lvl.rightY, 0.82);
+
+    // Optional stone anchor towers (Level 2 upper bluff pedestals)
+    if (lvl.pedestals) {
+      for (const p of lvl.pedestals) {
+        ctx.fillStyle = lvl.rockDark;
+        ctx.beginPath();
+        ctx.moveTo(p.x - 18, p.baseY);
+        ctx.lineTo(p.x - 11, p.y - 8);
+        ctx.lineTo(p.x + 11, p.y - 8);
+        ctx.lineTo(p.x + 18, p.baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = lvl.rockColor;
+        ctx.fillRect(p.x - 13, p.y - 12, 26, 8);
+      }
+    }
+
+    // Optional central canyon rock pinnacle (Level 4)
+    if (lvl.centerRock) {
+      const cr = lvl.centerRock;
+      ctx.fillStyle = lvl.rockColor;
+      ctx.beginPath();
+      ctx.moveTo(cr.x - 42, LOGICAL_H);
+      ctx.lineTo(cr.x - 16, cr.y - 4);
+      ctx.lineTo(cr.x + 16, cr.y - 4);
+      ctx.lineTo(cr.x + 44, LOGICAL_H);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = lvl.rockDark;
+      ctx.beginPath();
+      ctx.moveTo(cr.x, cr.y - 4);
+      ctx.lineTo(cr.x + 16, cr.y - 4);
+      ctx.lineTo(cr.x + 44, LOGICAL_H);
+      ctx.lineTo(cr.x + 6, LOGICAL_H);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // LEFT CLIFF
+    ctx.fillStyle = lvl.rockColor;
+    ctx.beginPath();
+    ctx.moveTo(0, lvl.leftY);
+    ctx.lineTo(lvl.leftEdgeX, lvl.leftY);
+    ctx.lineTo(lvl.leftEdgeX + 4, lvl.leftY + 65);
+    ctx.lineTo(lvl.leftEdgeX - 8, lvl.leftY + 140);
+    ctx.lineTo(lvl.leftEdgeX - 22, LOGICAL_H);
+    ctx.lineTo(0, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Left cliff faceted rock shading
+    ctx.fillStyle = lvl.rockDark;
+    ctx.beginPath();
+    ctx.moveTo(lvl.leftEdgeX - 38, lvl.leftY + 14);
+    ctx.lineTo(lvl.leftEdgeX, lvl.leftY);
+    ctx.lineTo(lvl.leftEdgeX + 4, lvl.leftY + 65);
+    ctx.lineTo(lvl.leftEdgeX - 8, lvl.leftY + 140);
+    ctx.lineTo(lvl.leftEdgeX - 22, LOGICAL_H);
+    ctx.lineTo(lvl.leftEdgeX - 64, LOGICAL_H);
+    ctx.lineTo(lvl.leftEdgeX - 46, lvl.leftY + 110);
+    ctx.closePath();
+    ctx.fill();
+
+    // Left cliff road surface & grass strip
+    ctx.fillStyle = lvl.grassColor;
+    ctx.fillRect(0, lvl.leftY, lvl.leftEdgeX, 13);
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(0, lvl.leftY - 5, lvl.leftEdgeX, 8);
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(10, lvl.leftY - 1);
+    ctx.lineTo(lvl.leftEdgeX - 8, lvl.leftY - 1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // RIGHT CLIFF
+    ctx.fillStyle = lvl.rockColor;
+    ctx.beginPath();
+    ctx.moveTo(LOGICAL_W, lvl.rightY);
+    ctx.lineTo(lvl.rightEdgeX, lvl.rightY);
+    ctx.lineTo(lvl.rightEdgeX - 4, lvl.rightY + 65);
+    ctx.lineTo(lvl.rightEdgeX + 8, lvl.rightY + 140);
+    ctx.lineTo(lvl.rightEdgeX + 22, LOGICAL_H);
+    ctx.lineTo(LOGICAL_W, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right cliff faceted rock shading
+    ctx.fillStyle = lvl.rockDark;
+    ctx.beginPath();
+    ctx.moveTo(lvl.rightEdgeX, lvl.rightY);
+    ctx.lineTo(lvl.rightEdgeX + 40, lvl.rightY + 14);
+    ctx.lineTo(lvl.rightEdgeX + 52, lvl.rightY + 125);
+    ctx.lineTo(lvl.rightEdgeX + 66, LOGICAL_H);
+    ctx.lineTo(lvl.rightEdgeX + 22, LOGICAL_H);
+    ctx.lineTo(lvl.rightEdgeX + 8, lvl.rightY + 140);
+    ctx.lineTo(lvl.rightEdgeX - 4, lvl.rightY + 65);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right cliff road surface & grass strip
+    ctx.fillStyle = lvl.grassColor;
+    ctx.fillRect(lvl.rightEdgeX, lvl.rightY, LOGICAL_W - lvl.rightEdgeX, 13);
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(lvl.rightEdgeX, lvl.rightY - 5, LOGICAL_W - lvl.rightEdgeX, 8);
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(lvl.rightEdgeX + 8, lvl.rightY - 1);
+    ctx.lineTo(LOGICAL_W - 10, lvl.rightY - 1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Animated Finish Flag on Right Cliff
+    const flagX = lvl.rightEdgeX + 132;
+    const flagY = lvl.rightY - 5;
+    drawFinishFlag(flagX, flagY);
+  }
+
+  function drawFinishFlag(x, y) {
+    ctx.save();
+    // Base pedestal
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.roundRect(x - 10, y - 5, 20, 6, 3);
+    ctx.fill();
+
+    // Pole
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 4);
+    ctx.lineTo(x, y - 66);
+    ctx.stroke();
+
+    // Gold finial
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.arc(x, y - 68, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Waving red/gold checkered banner
+    const fw = 42;
+    const fh = 26;
+    const topY = y - 64;
+    const cols = 6;
+    const rows = 3;
+    const cw = fw / cols;
+    const ch = fh / rows;
+    for (let c = 0; c < cols; c++) {
+      const wave1 = Math.sin(globalTime * 6 - c * 0.7) * (c * 0.65);
+      const wave2 = Math.sin(globalTime * 6 - (c + 1) * 0.7) * ((c + 1) * 0.65);
+      for (let r = 0; r < rows; r++) {
+        ctx.fillStyle = (c + r) % 2 === 0 ? "#ef4444" : "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(x + 2 + c * cw, topY + r * ch + wave1);
+        ctx.lineTo(x + 2 + (c + 1) * cw, topY + r * ch + wave2);
+        ctx.lineTo(x + 2 + (c + 1) * cw, topY + (r + 1) * ch + wave2);
+        ctx.lineTo(x + 2 + c * cw, topY + (r + 1) * ch + wave1);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawLevelHintBanner(lvl) {
+    ctx.save();
+    const cx = (lvl.leftEdgeX + lvl.rightEdgeX) * 0.5;
+    const cy = Math.min(lvl.leftY, lvl.rightY) - 115;
+    ctx.font = "700 13.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    const text = "💡 " + lvl.hint;
+    const tw = ctx.measureText(text).width;
+    const padX = 18;
+    ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+    ctx.beginPath();
+    ctx.roundRect(cx - tw * 0.5 - padX, cy - 19, tw + padX * 2, 36, 999);
+    ctx.fill();
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, cy - 1);
+    ctx.restore();
+  }
+
+  // ============================================================================
+  // BEAM & JOINT DRAWING (Supports Physical Bending / Buckling + Stress Colors)
+  // ============================================================================
+  function drawBeamStyled(ax, ay, bx, by, mat, inTestMode, stress, force, wheelBend, buckleSign, isPreview = false, previewValid = true) {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len = Math.hypot(dx, dy);
+    if (len < 1) return;
+
+    const ux = dx / len;
+    const uy = dy / len;
+    // Perpendicular normal (pointing generally downward for +wheelBend when road goes left->right)
+    let px = -uy;
+    let py = ux;
+    if (py < 0) {
+      px = -px;
+      py = -py;
+    }
+
+    // Calculate visible physical bend amount (transverse deflection at midpoint!)
+    let bendOffset = 0;
+    if (inTestMode) {
+      // Compressive buckling bow + downward wheel load flex
+      let compBow = 0;
+      if (force < 0) {
+        const compRatio = Math.min(1.1, Math.abs(force) / mat.maxForce);
+        compBow = Math.pow(compRatio, 1.35) * (len * 0.085) * buckleSign;
+      }
+      bendOffset = compBow + (wheelBend || 0);
+    }
+
+    // Quadratic Bezier control point so midpoint deflects by bendOffset
+    const ctrlX = (ax + bx) * 0.5 + px * (bendOffset * 2);
+    const ctrlY = (ay + by) * 0.5 + py * (bendOffset * 2);
+
+    ctx.save();
+    if (isPreview) {
+      ctx.globalAlpha = 0.78;
+    }
+
+    let mainColor = mat.color;
+    let borderColor = "#1e293b";
+
+    if (isPreview && !previewValid) {
+      mainColor = "#ef4444";
+      borderColor = "#991b1b";
+    } else if (inTestMode) {
+      mainColor = stressToColor(stress);
+      borderColor = stress > 0.78 ? "#7f1d1d" : "rgba(15, 23, 42, 0.55)";
+    } else {
+      if (mat.id === "wood") {
+        mainColor = "#d97706";
+        borderColor = "#78350f";
+      } else if (mat.id === "steel") {
+        mainColor = "#64748b";
+        borderColor = "#1e293b";
+      } else {
+        mainColor = "#334155";
+        borderColor = "#0f172a";
+      }
+    }
+
+    // High-stress red warning glow pulse
+    if (inTestMode && stress > 0.76) {
+      const pulse = 0.45 + 0.35 * Math.sin(globalTime * 22);
+      ctx.strokeStyle = `rgba(239, 68, 68, ${pulse})`;
+      ctx.lineWidth = mat.thickness + 9;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, bx, by);
+      ctx.stroke();
+    }
+
+    // Outer casing
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = mat.thickness + 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, bx, by);
+    ctx.stroke();
+
+    // Inner material fill
+    ctx.strokeStyle = mainColor;
+    ctx.lineWidth = mat.thickness - 1;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, bx, by);
+    ctx.stroke();
+
+    // Material-specific details so Road / Wood / Steel remain visually distinct even with stress color!
+    if (mat.id === "road") {
+      ctx.strokeStyle = isPreview && !previewValid ? "#fecaca" : "#fef08a";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, bx, by);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (mat.id === "steel") {
+      // I-beam inner web highlight & rivets
+      ctx.strokeStyle = "rgba(255,255,255,0.38)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, bx, by);
+      ctx.stroke();
+    } else if (mat.id === "wood") {
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, bx, by);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawNodePin(x, y, pinned, isHovered = false) {
+    ctx.save();
+    if (pinned) {
+      // Heavy steel/red anchor bracket
+      if (isHovered) {
+        ctx.fillStyle = "rgba(239, 68, 68, 0.28)";
+        ctx.beginPath();
+        ctx.arc(x, y, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.arc(x, y, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fee2e2";
+      ctx.beginPath();
+      ctx.arc(x - 1.5, y - 1.5, 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      if (isHovered) {
+        ctx.fillStyle = "rgba(37, 99, 235, 0.28)";
+        ctx.beginPath();
+        ctx.arc(x, y, 14, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.arc(x, y, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawBlueprintBridge() {
+    const nodeMap = new Map(bpNodes.map(n => [n.id, n]));
+
+    // Truss beams first, Road second so road sits cleanly on top
+    for (const pass of [false, true]) {
+      for (const b of bpBeams) {
+        const mat = MATERIALS[b.mat];
+        if (mat.isRoad !== pass) continue;
+        const na = nodeMap.get(b.a);
+        const nb = nodeMap.get(b.b);
+        if (!na || !nb) continue;
+
+        const isDelHover = hoverBeam && hoverBeam.id === b.id && selectedTool === "delete";
+        if (isDelHover) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(239, 68, 68, 0.55)";
+          ctx.lineWidth = mat.thickness + 10;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(na.x, na.y);
+          ctx.lineTo(nb.x, nb.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawBeamStyled(na.x, na.y, nb.x, nb.y, mat, false, 0, 0, 0, 1);
+      }
+    }
+
+    for (const n of bpNodes) {
+      const hovered = (hoverNode && hoverNode.id === n.id) || (dragStartNode && dragStartNode.id === n.id);
+      drawNodePin(n.x, n.y, n.pinned, hovered);
+    }
+  }
+
+  function drawBuildInteractionOverlay(lvl) {
+    if (!dragStartNode || selectedTool === "delete") return;
+    const mat = MATERIALS[selectedTool];
+    const target = computeDragTarget(dragStartNode, pointer.x, pointer.y, mat, lvl);
+
+    // Subtle max-reach radius guide around start node
+    ctx.save();
+    ctx.strokeStyle = "rgba(37, 99, 235, 0.25)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.arc(dragStartNode.x, dragStartNode.y, mat.maxLength, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    if (target.len >= 6) {
+      drawBeamStyled(
+        dragStartNode.x,
+        dragStartNode.y,
+        target.x,
+        target.y,
+        mat,
+        false,
+        0,
+        0,
+        0,
+        1,
+        true,
+        target.valid
+      );
+      drawNodePin(target.x, target.y, target.snapNode ? target.snapNode.pinned : false, true);
+
+      // Floating live cost badge near cursor
+      const midX = (dragStartNode.x + target.x) * 0.5;
+      const midY = (dragStartNode.y + target.y) * 0.5 - 22;
+      const label = target.reason
+        ? `${target.reason}`
+        : `$${target.cost}`;
+      ctx.save();
+      ctx.font = "800 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      const w = ctx.measureText(label).width + 18;
+      ctx.fillStyle = target.valid ? "rgba(15, 23, 42, 0.88)" : "rgba(220, 38, 38, 0.92)";
+      ctx.beginPath();
+      ctx.roundRect(midX - w * 0.5, midY - 13, w, 24, 8);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, midX, midY - 1);
+      ctx.restore();
+    }
+  }
+
+  function drawSimulatedTrussBeams() {
+    for (const b of simBeams) {
+      if (b.broken || b.mat.isRoad) continue;
+      const na = simNodes[b.ia];
+      const nb = simNodes[b.ib];
+      drawBeamStyled(na.x, na.y, nb.x, nb.y, b.mat, true, b.smoothStress, b.force, 0, b.buckleSign);
+    }
+  }
+
+  function drawSimulatedRoadBeams() {
+    for (const b of simBeams) {
+      if (b.broken || !b.mat.isRoad) continue;
+      const na = simNodes[b.ia];
+      const nb = simNodes[b.ib];
+      drawBeamStyled(na.x, na.y, nb.x, nb.y, b.mat, true, b.smoothStress, b.force, b.wheelLoadBend, b.buckleSign);
+    }
+  }
+
+  function drawSimulatedJoints() {
+    for (const n of simNodes) {
+      drawNodePin(n.x, n.y, n.pinned, false);
+    }
+  }
+
+  function drawBrokenDebris() {
+    for (const p of brokenPieces) {
+      const dx = Math.cos(p.angle) * p.len * 0.5;
+      const dy = Math.sin(p.angle) * p.len * 0.5;
+      drawBeamStyled(p.x - dx, p.y - dy, p.x + dx, p.y + dy, p.mat, true, 0.98, 0, 0, 1);
+    }
+  }
+
+  // ============================================================================
+  // PROCEDURAL VEHICLE DRAWING (5 Distinct Colorful Vehicles!)
+  // ============================================================================
+  function drawBuildVehiclePreview(lvl) {
+    const spec = VEHICLES[lvl.vehicle];
+    const x = Math.max(95, lvl.leftEdgeX - 185);
+    const y = lvl.leftY - spec.wheelY - spec.wheelRadius - 2.5;
+    ctx.save();
+    ctx.globalAlpha = 0.72;
+    drawVehicleGraphics(x, y, 0, spec, 0, spec.wheels.map(() => 4.5));
+    ctx.restore();
+  }
+
+  function drawSimulatedVehicle() {
+    if (!vehicle) return;
+    drawVehicleGraphics(
+      vehicle.x,
+      vehicle.y,
+      vehicle.angle,
+      vehicle.spec,
+      vehicle.wheelSpin,
+      vehicle.wheelCompressions
+    );
+  }
+
+  function drawVehicleGraphics(x, y, angle, spec, spin, compressions) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    const w = spec.bodyW;
+    const h = spec.bodyH;
+
+    // Suspension struts
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 3;
+    for (let i = 0; i < spec.wheels.length; i++) {
+      const wx = spec.wheels[i];
+      const comp = compressions ? compressions[i] : 4.5;
+      const wy = spec.wheelY + (7 - comp);
+      ctx.beginPath();
+      ctx.moveTo(wx, 4);
+      ctx.lineTo(wx, wy);
+      ctx.stroke();
+    }
+
+    // Vehicle Body by Type
+    if (spec.type === "car" || spec.type === "suv") {
+      // Lower chassis
+      ctx.fillStyle = spec.color;
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-w * 0.5, -h * 0.25, w, h * 0.7, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cabin roof & windows
+      const cabW = spec.type === "suv" ? w * 0.68 : w * 0.56;
+      const cabX = spec.type === "suv" ? -w * 0.36 : -w * 0.28;
+      ctx.beginPath();
+      ctx.moveTo(cabX, -h * 0.22);
+      ctx.lineTo(cabX + 8, -h * 0.85);
+      ctx.lineTo(cabX + cabW - 10, -h * 0.85);
+      ctx.lineTo(cabX + cabW + 4, -h * 0.22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Window glass
+      ctx.fillStyle = "#bae6fd";
+      ctx.beginPath();
+      ctx.moveTo(cabX + 5, -h * 0.25);
+      ctx.lineTo(cabX + 11, -h * 0.74);
+      ctx.lineTo(cabX + cabW - 12, -h * 0.74);
+      ctx.lineTo(cabX + cabW - 1, -h * 0.25);
+      ctx.closePath();
+      ctx.fill();
+
+      // Headlight
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(w * 0.5 - 5, -h * 0.12, 5, 7);
+    } else if (spec.type === "dump") {
+      // Heavy Dump Truck: gravel pile + tilted dump bed + front cab
+      ctx.fillStyle = "#9ca3af";
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.44, -h * 0.42);
+      ctx.lineTo(-w * 0.22, -h * 0.76);
+      ctx.lineTo(w * 0.02, -h * 0.42);
+      ctx.closePath();
+      ctx.fill();
+
+      // Steel chassis rail
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(-w * 0.48, h * 0.14, w * 0.96, 7);
+
+      // Dump bed
+      ctx.fillStyle = spec.color;
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.5, -h * 0.55);
+      ctx.lineTo(w * 0.12, -h * 0.55);
+      ctx.lineTo(w * 0.12, h * 0.16);
+      ctx.lineTo(-w * 0.44, h * 0.16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Ribs on dump bed
+      ctx.strokeStyle = "rgba(15,23,42,0.28)";
+      for (let rx = -w * 0.34; rx <= w * 0.02; rx += 14) {
+        ctx.beginPath();
+        ctx.moveTo(rx, -h * 0.5);
+        ctx.lineTo(rx, h * 0.13);
+        ctx.stroke();
+      }
+
+      // Front truck cab
+      ctx.fillStyle = "#d97706";
+      ctx.strokeStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(w * 0.15, -h * 0.62, w * 0.33, h * 0.8, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#bae6fd";
+      ctx.fillRect(w * 0.25, -h * 0.52, w * 0.19, h * 0.35);
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(w * 0.48 - 4, -2, 4, 7);
+    } else if (spec.type === "fire" || spec.type === "titan") {
+      // Heavy Freight / Rescue Truck
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(-w * 0.49, h * 0.15, w * 0.98, 7);
+
+      // Cargo box / Tanker body
+      ctx.fillStyle = spec.type === "titan" ? "#e2e8f0" : spec.color;
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-w * 0.5, -h * 0.72, w * 0.68, h * 0.9, spec.type === "titan" ? 10 : 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Stripe
+      ctx.fillStyle = spec.type === "titan" ? spec.color : "#fef08a";
+      ctx.fillRect(-w * 0.48, -h * 0.32, w * 0.64, 7);
+
+      // Cab
+      ctx.fillStyle = spec.color;
+      ctx.beginPath();
+      ctx.roundRect(w * 0.21, -h * 0.58, w * 0.29, h * 0.76, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#bae6fd";
+      ctx.fillRect(w * 0.31, -h * 0.48, w * 0.16, h * 0.32);
+
+      // Roof beacon
+      ctx.fillStyle = spec.type === "fire" ? "#38bdf8" : "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(w * 0.32, -h * 0.64, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(w * 0.5 - 4, -2, 4, 7);
+    }
+
+    // Draw Wheels with rotating spokes
+    for (let i = 0; i < spec.wheels.length; i++) {
+      const wx = spec.wheels[i];
+      const comp = compressions ? compressions[i] : 4.5;
+      const wy = spec.wheelY + (7 - comp);
+      const r = spec.wheelRadius;
+
+      ctx.save();
+      ctx.translate(wx, wy);
+      ctx.rotate(spin);
+
+      // Tire
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hubcap
+      ctx.fillStyle = "#cbd5e1";
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.54, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Spokes to visualize wheel rotation
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.48, 0);
+      ctx.lineTo(r * 0.48, 0);
+      ctx.moveTo(0, -r * 0.48);
+      ctx.lineTo(0, r * 0.48);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawParticlesAndConfetti() {
+    for (const pt of particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    for (const c of confetti) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.globalAlpha = Math.min(1, c.life);
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+      ctx.restore();
+    }
+  }
+
+  // ============================================================================
+  // BUILD MODE INTERACTION (Click & Drag Placement, Magnetic Snapping, Deletion)
+  // ============================================================================
+  function findNearestNode(x, y, maxDist = 24) {
+    let best = null;
+    let bestD = maxDist;
+    for (const n of bpNodes) {
+      const d = Math.hypot(n.x - x, n.y - y);
+      if (d <= bestD) {
+        bestD = d;
+        best = n;
+      }
+    }
+    return best;
+  }
+
+  function findNearestBeam(x, y, maxDist = 13) {
+    const nodeMap = new Map(bpNodes.map(n => [n.id, n]));
+    let best = null;
+    let bestD = maxDist;
+    for (const b of bpBeams) {
+      const na = nodeMap.get(b.a);
+      const nb = nodeMap.get(b.b);
+      if (!na || !nb) continue;
+      const cp = closestPointOnSegment(x, y, na.x, na.y, nb.x, nb.y);
+      const d = Math.hypot(x - cp.x, y - cp.y);
+      if (d <= bestD) {
+        bestD = d;
+        best = b;
+      }
+    }
+    return best;
+  }
+
+  function computeDragTarget(startNode, rawX, rawY, mat, lvl) {
+    let tx = rawX;
+    let ty = rawY;
+
+    // Clamp to material max length first
+    let dx = tx - startNode.x;
+    let dy = ty - startNode.y;
+    let rawLen = Math.hypot(dx, dy);
+    if (rawLen > mat.maxLength) {
+      tx = startNode.x + (dx / rawLen) * mat.maxLength;
+      ty = startNode.y + (dy / rawLen) * mat.maxLength;
+    }
+
+    // Check magnetic snap to an existing joint within reach
+    let snapNode = null;
+    let bestSnapDist = 22;
+    for (const n of bpNodes) {
+      if (n.id === startNode.id) continue;
+      const distFromStart = Math.hypot(n.x - startNode.x, n.y - startNode.y);
+      if (distFromStart <= mat.maxLength + 4) {
+        const dCursor = Math.hypot(n.x - tx, n.y - ty);
+        if (dCursor <= bestSnapDist) {
+          bestSnapDist = dCursor;
+          snapNode = n;
+        }
+      }
+    }
+
+    if (snapNode) {
+      tx = snapNode.x;
+      ty = snapNode.y;
+    } else if (snapToGrid && !window.__shiftHeld) {
+      const gx = Math.round(tx / GRID_SIZE) * GRID_SIZE;
+      const gy = Math.round(ty / GRID_SIZE) * GRID_SIZE;
+      if (Math.hypot(gx - startNode.x, gy - startNode.y) <= mat.maxLength + 1) {
+        tx = gx;
+        ty = gy;
+      }
+      // Re-check if grid point matches an existing node
+      for (const n of bpNodes) {
+        if (n.id !== startNode.id && Math.hypot(n.x - tx, n.y - ty) < 6) {
+          snapNode = n;
+          tx = n.x;
+          ty = n.y;
+          break;
+        }
+      }
+    }
+
+    const len = Math.hypot(tx - startNode.x, ty - startNode.y);
+    const cost = computeBeamCost(startNode.x, startNode.y, tx, ty, mat.id);
+    const currentSpent = getTotalCost();
+
+    // Check if an identical or upgradeable beam already connects startNode and snapNode
+    let existingDuplicate = null;
+    if (snapNode) {
+      existingDuplicate = bpBeams.find(
+        b => (b.a === startNode.id && b.b === snapNode.id) || (b.a === snapNode.id && b.b === startNode.id)
+      );
+    }
+    const existingRefund = existingDuplicate
+      ? computeBeamCost(startNode.x, startNode.y, tx, ty, existingDuplicate.mat)
+      : 0;
+
+    let valid = true;
+    let reason = "";
+
+    if (len < mat.minLength) {
+      valid = false;
+      reason = "Too short";
+    } else if (existingDuplicate && existingDuplicate.mat === mat.id) {
+      valid = false;
+      reason = "Already placed";
+    } else if (!snapNode && isPointInsideSolidTerrain(tx, ty, lvl)) {
+      valid = false;
+      reason = "Inside rock";
+    } else if (currentSpent - existingRefund + cost > lvl.budget) {
+      valid = false;
+      reason = `Over budget ($${cost})`;
+    }
+
+    return { x: tx, y: ty, len, cost, snapNode, existingDuplicate, valid, reason };
+  }
+
+  function deleteBeamById(beamId) {
+    const idx = bpBeams.findIndex(b => b.id === beamId);
+    if (idx === -1) return;
+    pushUndoSnapshot();
+    bpBeams.splice(idx, 1);
+    cleanupOrphanNodes();
+    sfx.playDelete();
+    updateBudgetHUD();
+  }
+
+  function getCanvasCoords(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = LOGICAL_W / rect.width;
+    const scaleY = LOGICAL_H / rect.height;
+    return {
+      x: (evt.clientX - rect.left) * scaleX,
+      y: (evt.clientY - rect.top) * scaleY
+    };
+  }
+
+  canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+  canvas.addEventListener("pointerdown", e => {
+    sfx.init();
+    if (mode !== "build") return;
+    const pt = getCanvasCoords(e);
+    pointer.x = pt.x;
+    pointer.y = pt.y;
+    pointer.down = true;
+    pointer.button = e.button;
+
+    // Right-click or Delete tool removes hovered beam
+    if (e.button === 2 || selectedTool === "delete") {
+      const targetBeam = findNearestBeam(pt.x, pt.y, 15);
+      if (targetBeam) {
+        deleteBeamById(targetBeam.id);
+      }
+      dragStartNode = null;
+      return;
+    }
+
+    // Start dragging from nearest anchor or joint
+    const start = findNearestNode(pt.x, pt.y, 30);
+    if (start) {
+      dragStartNode = start;
+      canvas.setPointerCapture(e.pointerId);
+    }
+  });
+
+  canvas.addEventListener("pointermove", e => {
+    const pt = getCanvasCoords(e);
+    pointer.x = pt.x;
+    pointer.y = pt.y;
+    if (mode !== "build") return;
+
+    hoverNode = findNearestNode(pt.x, pt.y, 24);
+    hoverBeam = findNearestBeam(pt.x, pt.y, 13);
+  });
+
+  canvas.addEventListener("pointerup", e => {
+    if (mode !== "build") return;
+    const pt = getCanvasCoords(e);
+    pointer.x = pt.x;
+    pointer.y = pt.y;
+    pointer.down = false;
+
+    if (dragStartNode && selectedTool !== "delete" && e.button === 0) {
+      const lvl = currentLevel();
+      const mat = MATERIALS[selectedTool];
+      const target = computeDragTarget(dragStartNode, pt.x, pt.y, mat, lvl);
+      if (target.valid) {
+        pushUndoSnapshot();
+        let endNode = target.snapNode;
+        if (!endNode) {
+          endNode = {
+            id: nextNodeId++,
+            x: target.x,
+            y: target.y,
+            pinned: false
+          };
+          bpNodes.push(endNode);
+        }
+        if (target.existingDuplicate) {
+          target.existingDuplicate.mat = mat.id;
+        } else {
+          bpBeams.push({
+            id: nextBeamId++,
+            a: dragStartNode.id,
+            b: endNode.id,
+            mat: mat.id
+          });
+        }
+        sfx.playPlace(mat.id);
+        updateBudgetHUD();
+      }
+    }
+    dragStartNode = null;
+  });
+
+  // ============================================================================
+  // UI BINDINGS, HUD UPDATES & LEVEL COMPLETE MODAL
+  // ============================================================================
+  function renderLevelPills() {
+    const wrap = document.getElementById("level-pills");
+    wrap.innerHTML = "";
+    LEVELS.forEach((lvl, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "level-pill" + (idx === currentLevelIdx ? " active" : "");
+      const earned = levelBestStars[idx];
+      const starStr = earned > 0 ? "★".repeat(earned) : "";
+      btn.innerHTML = `<span>L${lvl.id}</span>${starStr ? `<span class="pill-stars">${starStr}</span>` : ""}`;
+      btn.title = `${lvl.id}. ${lvl.name}`;
+      btn.addEventListener("click", () => loadLevel(idx));
+      wrap.appendChild(btn);
+    });
+  }
+
+  function fmtMoney(n) {
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  function updateLevelHUD() {
+    const lvl = currentLevel();
+    const vSpec = VEHICLES[lvl.vehicle];
+    document.getElementById("hud-level-name").textContent = `${lvl.id}. ${lvl.name}`;
+    document.getElementById("hud-vehicle-info").textContent = `${vSpec.name} (${vSpec.weightLabel})`;
+    document.getElementById("hud-budget").textContent = fmtMoney(lvl.budget);
+
+    // Position 3-star and 2-star tick marks on budget bar
+    const pct3 = (lvl.stars[2] / lvl.budget) * 100;
+    const pct2 = (lvl.stars[1] / lvl.budget) * 100;
+    document.getElementById("tick-3star").style.left = `${pct3}%`;
+    document.getElementById("label-3star").style.left = `${pct3}%`;
+    document.getElementById("tick-2star").style.left = `${pct2}%`;
+    document.getElementById("label-2star").style.left = `${pct2}%`;
+
+    renderLevelPills();
+  }
+
+  function updateBudgetHUD() {
+    const lvl = currentLevel();
+    const cost = getTotalCost();
+    const costEl = document.getElementById("hud-cost");
+    const fillEl = document.getElementById("budget-bar-fill");
+
+    costEl.textContent = fmtMoney(cost);
+    const pct = Math.min(100, (cost / lvl.budget) * 100);
+    fillEl.style.width = `${pct}%`;
+
+    costEl.classList.remove("warning", "danger");
+    if (cost <= lvl.stars[2]) {
+      fillEl.style.background = "linear-gradient(90deg, #22c55e, #16a34a)";
+    } else if (cost <= lvl.stars[1]) {
+      fillEl.style.background = "linear-gradient(90deg, #facc15, #f59e0b)";
+      costEl.classList.add("warning");
+    } else {
+      fillEl.style.background = "linear-gradient(90deg, #f97316, #ef4444)";
+      costEl.classList.add("danger");
+    }
+  }
+
+  function updateTestButtonUI() {
+    const btn = document.getElementById("btn-test");
+    const icon = document.getElementById("btn-test-icon");
+    const label = document.getElementById("btn-test-label");
+    const bottomHud = document.getElementById("bottom-hud");
+
+    if (mode === "test") {
+      btn.classList.add("testing");
+      icon.textContent = "■";
+      label.textContent = "Edit";
+      bottomHud.style.opacity = "0.55";
+    } else {
+      btn.classList.remove("testing");
+      icon.textContent = "▶";
+      label.textContent = "Test";
+      bottomHud.style.opacity = "1";
+    }
+  }
+
+  function selectTool(tool) {
+    selectedTool = tool;
+    document.querySelectorAll(".mat-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.mat === tool);
+    });
+  }
+
+  function showWinModal() {
+    const lvl = currentLevel();
+    const cost = getTotalCost();
+    let stars = 1;
+    if (cost <= lvl.stars[2]) stars = 3;
+    else if (cost <= lvl.stars[1]) stars = 2;
+
+    if (stars > levelBestStars[currentLevelIdx]) {
+      levelBestStars[currentLevelIdx] = stars;
+      renderLevelPills();
+    }
+
+    const totalEarned = levelBestStars.reduce((a, b) => a + b, 0);
+    const isLastLevel = currentLevelIdx === LEVELS.length - 1;
+
+    document.getElementById("modal-tag").textContent = isLastLevel
+      ? `All 5 Levels Complete · ${totalEarned}/15 ★`
+      : `Level ${lvl.id} Complete`;
+    document.getElementById("modal-title").textContent = `${lvl.name} Cleared!`;
+    document.getElementById("modal-subtitle").textContent =
+      stars === 3
+        ? "Master Engineer! Ultra-efficient 3-star bridge design!"
+        : stars === 2
+        ? "Great job! Trim a little cost for a 3-star rating."
+        : "Bridge held! Try a lighter truss to earn more stars.";
+
+    document.getElementById("stat-cost").textContent = fmtMoney(cost);
+    document.getElementById("stat-saved").textContent = fmtMoney(Math.max(0, lvl.budget - cost));
+    document.getElementById("stat-stress").textContent = `${Math.round(peakStressRecorded * 100)}%`;
+    document.getElementById("stat-thresholds").innerHTML =
+      `★★★ ≤ ${fmtMoney(lvl.stars[2])} &nbsp;·&nbsp; ★★ ≤ ${fmtMoney(lvl.stars[1])} &nbsp;·&nbsp; ★ ≤ ${fmtMoney(lvl.stars[0])}`;
+
+    const nextBtn = document.getElementById("btn-next-level");
+    nextBtn.textContent = isLastLevel ? "↺ Play Level 1" : `Level ${lvl.id + 1} →`;
+
+    const starEls = [
+      document.getElementById("win-star-1"),
+      document.getElementById("win-star-2"),
+      document.getElementById("win-star-3")
+    ];
+    starEls.forEach(el => el.classList.remove("earned"));
+
+    document.getElementById("win-modal").classList.add("visible");
+
+    for (let i = 0; i < stars; i++) {
+      setTimeout(() => {
+        starEls[i].classList.add("earned");
+        sfx.tone(580 + i * 160, 0.18, "triangle", 0.13);
+      }, 140 + i * 190);
+    }
+  }
+
+  function hideWinModal() {
+    document.getElementById("win-modal").classList.remove("visible");
+  }
+
+  // Button event listeners
+  document.querySelectorAll(".mat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (mode === "test") stopTest();
+      selectTool(btn.dataset.mat);
+    });
+  });
+
+  document.getElementById("btn-test").addEventListener("click", () => {
+    if (mode === "build") startTest();
+    else stopTest();
+  });
+
+  document.getElementById("btn-edit-retry").addEventListener("click", () => {
+    stopTest();
+  });
+
+  document.getElementById("btn-undo").addEventListener("click", () => {
+    performUndo();
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    if (mode === "test") {
+      stopTest();
+      return;
+    }
+    if (bpBeams.length > 0) {
+      pushUndoSnapshot();
+      initFreshLevelBlueprint(currentLevel());
+      sfx.playDelete();
+      updateBudgetHUD();
+    }
+  });
+
+  document.getElementById("btn-grid").addEventListener("click", e => {
+    snapToGrid = !snapToGrid;
+    e.currentTarget.style.opacity = snapToGrid ? "1" : "0.45";
+  });
+
+  document.getElementById("btn-sound").addEventListener("click", e => {
+    sfx.enabled = !sfx.enabled;
+    e.currentTarget.textContent = sfx.enabled ? "🔊" : "🔇";
+  });
+
+  document.getElementById("btn-improve").addEventListener("click", () => {
+    stopTest();
+  });
+
+  document.getElementById("btn-next-level").addEventListener("click", () => {
+    stopTest();
+    const nextIdx = (currentLevelIdx + 1) % LEVELS.length;
+    loadLevel(nextIdx);
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", e => {
+    if (e.key === "Shift") window.__shiftHeld = true;
+    if (e.code === "Space") {
+      e.preventDefault();
+      if (mode === "build") startTest();
+      else stopTest();
+    } else if (e.key === "1") {
+      selectTool("road");
+    } else if (e.key === "2") {
+      selectTool("wood");
+    } else if (e.key === "3") {
+      selectTool("steel");
+    } else if (e.key === "4" || e.key === "x" || e.key === "X") {
+      selectTool("delete");
+    } else if (e.key === "g" || e.key === "G") {
+      snapToGrid = !snapToGrid;
+      document.getElementById("btn-grid").style.opacity = snapToGrid ? "1" : "0.45";
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+      e.preventDefault();
+      performUndo();
+    } else if (e.key === "r" || e.key === "R") {
+      if (mode === "test") stopTest();
+    }
+  });
+
+  window.addEventListener("keyup", e => {
+    if (e.key === "Shift") window.__shiftHeld = false;
+  });
+
+  // ============================================================================
+  // RESPONSIVE CANVAS SCALING & MAIN ANIMATION LOOP
+  // ============================================================================
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxW = window.innerWidth - 20;
+    const maxH = window.innerHeight - 20;
+    const aspect = LOGICAL_W / LOGICAL_H;
+
+    let cssW = maxW;
+    let cssH = cssW / aspect;
+    if (cssH > maxH) {
+      cssH = maxH;
+      cssW = cssH * aspect;
+    }
+
+    canvas.style.width = `${Math.floor(cssW)}px`;
+    canvas.style.height = `${Math.floor(cssH)}px`;
+    canvas.width = Math.floor(LOGICAL_W * dpr);
+    canvas.height = Math.floor(LOGICAL_H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  loadLevel(0, true);
+
+  let lastTimestamp = performance.now();
+  function loop(now) {
+    const realDt = Math.min(0.05, Math.max(0.001, (now - lastTimestamp) / 1000));
+    lastTimestamp = now;
+
+    if (mode === "test") {
+      stepPhysics(realDt);
+    }
+    renderScene(realDt);
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
           source: '/experiments/crowd-titan',
           destination: '/experiments/crowd-titan/play.html',
         },
+        {
+          // SpanCraft, the bridge game Gemini 4 Carbon made for Raghad's video, unchanged.
+          source: '/experiments/spancraft',
+          destination: '/experiments/spancraft/index.html',
+        },
       ],
       afterFiles: [],
       fallback: [],
